@@ -256,7 +256,7 @@ export default function ApercuModification({ donnees }: { donnees: DonneesApercu
               style={{ display: 'block', width: '100%', marginTop: 12, padding: 0, border: 0, background: 'transparent', fontFamily: 'inherit' }}>
               <span style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
                 {[0, 1, 2].map(i => (
-                  <span key={i} style={{ aspectRatio: '4 / 5', borderRadius: 10, border: `1.5px dashed ${ACCENT}${i === 0 ? '80' : '40'}`, background: `${ACCENT}${i === 0 ? '0D' : '08'}`,
+                  <span key={i} style={{ height: 96, borderRadius: 10, border: `1.5px dashed ${ACCENT}${i === 0 ? '80' : '40'}`, background: `${ACCENT}${i === 0 ? '0D' : '08'}`,
                     color: ACCENT_TEXTE, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {i === 0 && <Plus size={24} strokeWidth={2.2} />}
                   </span>
