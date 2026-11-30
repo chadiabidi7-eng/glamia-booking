@@ -952,5 +952,14 @@
     "payeTitre": "La tua prestazione è pagata",
     "payeTexte": "Grazie! Riceverai la conferma del pagamento via e-mail.",
     "fermeTexte": "Contatta %{pro} per pagare la tua prestazione."
+  },
+  "apercu": {
+    "ajouterCouverture": "Aggiungi la tua foto di copertina",
+    "changerCouverture": "Cambia la tua foto di copertina",
+    "changerLogo": "Cambia la tua foto profilo",
+    "ajouterMessage": "Aggiungi il tuo messaggio di benvenuto",
+    "modifierMessage": "Modifica il tuo messaggio di benvenuto",
+    "ajouterRealisations": "Aggiungi i tuoi lavori",
+    "ajouterRealisation": "Aggiungi un lavoro"
   }
 }

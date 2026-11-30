@@ -952,5 +952,14 @@
     "payeTitre": "Ta prestation est payée",
     "payeTexte": "Merci ! Tu recevras la confirmation du paiement par e-mail.",
     "fermeTexte": "Contacte %{pro} pour régler ta prestation."
+  },
+  "apercu": {
+    "ajouterCouverture": "Ajouter ta photo de couverture",
+    "changerCouverture": "Changer ta photo de couverture",
+    "changerLogo": "Changer ta photo de profil",
+    "ajouterMessage": "Ajoute ton message d'accueil",
+    "modifierMessage": "Modifier ton message d'accueil",
+    "ajouterRealisations": "Ajoute tes réalisations",
+    "ajouterRealisation": "Ajouter une réalisation"
   }
 }

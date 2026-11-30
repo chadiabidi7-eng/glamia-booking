@@ -53,5 +53,14 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(`https://glamia.fr${pathname}${search}`, 308)
   }
 
+  // L'APERÇU DE LA PRO DANS SON APP (30 nov. 2026) : jamais dans Google, jamais
+  // gardé en cache — l'app le recharge après chaque photo ou texte enregistré.
+  if (pathname.startsWith('/reserve/') && req.nextUrl.searchParams.get('modification') === '1') {
+    const rep = NextResponse.next()
+    rep.headers.set('X-Robots-Tag', 'noindex, nofollow')
+    rep.headers.set('Cache-Control', 'private, no-store, max-age=0')
+    return rep
+  }
+
   return NextResponse.next()
 }

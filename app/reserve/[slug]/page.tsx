@@ -25,6 +25,7 @@ import { User, Calendar, Clock, CreditCard, Lock, MapPin, CheckCircle, AlertCirc
 import { QUESTIONS_RESA_ACTIVES } from '@/lib/chantiers'
 import { langueActuelle, poserLangue, traduire } from '@/lib/i18n'
 import RetourMollie from './RetourMollie'
+import ApercuModification from '@/components/reserve/ApercuModification'
 import { ChampCodeParrainage, RecompenseParrainage, TicketParrainage, texteGain as texteGainParrainage, type Gain as GainParrainage } from '@/components/reserve/Parrainage'
 import { lisibleSurBlanc } from '@/lib/couleur-lisible'
 import { poserPays, moisLongs, etiquette, formatHeure, joursCourtsLundi, casseDate, premiereCapitale } from '@/lib/heures-dates'
@@ -616,6 +617,10 @@ export default function ReservationPage() {
   const params  = useParams()
   const rechercheUrl = useSearchParams()
   const slug    = params.slug as string
+  // LE MODE MODIFICATION (30 nov. 2026) : l'app de la pro affiche le haut de
+  // sa page pendant l'onboarding, avec des boutons pour la modifier dessus.
+  // Sans ce paramètre, rien ne change (voir components/reserve/ApercuModification.tsx).
+  const modeModification = rechercheUrl.get('modification') === '1'
   const todayJs = new Date()
 
   // ── Pro & catalogue ──────────────────────────
@@ -1774,7 +1779,8 @@ export default function ReservationPage() {
   const visiteComptee = useRef(false)
   useEffect(() => {
     if (!pro?.id) return
-    const compter = !visiteComptee.current
+    // L'aperçu de la pro dans son app n'est pas une visite.
+    const compter = !visiteComptee.current && !modeModification
     visiteComptee.current = true
     fetch('/api/pro/vitrine', {
       method: 'POST',
@@ -1786,7 +1792,7 @@ export default function ReservationPage() {
       // Une vitrine qui ne charge pas ne doit pas empêcher de réserver.
       .catch(e => console.error('[vitrine]', e))
       .finally(() => setVitrinePrete(true))
-  }, [pro?.id])
+  }, [pro?.id, modeModification])
 
   // ── LA PROCHAINE DISPONIBILITÉ ──
   // C'est la question que se pose une cliente avant toute autre : est-ce que
@@ -1932,7 +1938,7 @@ export default function ReservationPage() {
       // Le serveur ne réveille QUE cette pro-là, seulement si elle a relié son
       // calendrier, et au plus une fois toutes les cinq minutes. On ne regarde
       // même pas la réponse : la page de résa ne doit jamais dépendre de ça.
-      reveillerLaPro(slug)
+      if (!modeModification) reveillerLaPro(slug)
     } catch (e) {
       console.error('[loadPro]', e)
       setPageState('notfound')
@@ -3621,6 +3627,42 @@ export default function ReservationPage() {
   // ─────────────────────────────────────────────
   // Render states
   // ─────────────────────────────────────────────
+  // LE MODE MODIFICATION : le haut de la page seulement, rien d'autre — ni
+  // étapes, ni formulaire, ni bandeau, ni pied. Rien tant que tout n'est pas là.
+  if (modeModification) {
+    const pret = pageState === 'ready' && vitrinePrete && !!pro
+    return (
+      <ApercuModification donnees={pret ? {
+        nom: (pro?.pseudo || pro?.prenom || '').trim(),
+        photoProfil: pro?.photo_url || null,
+        couverture: vitrine?.couverture ?? null,
+        bio: vitrine?.bio ?? (pro?.message_accueil?.trim() || null),
+        note: vitrine?.avis_actifs && vitrine?.note ? Number(vitrine.note) : null,
+        nbAvis: vitrine?.nb_avis ?? 0,
+        ville: vitrine?.ville ?? vitrine?.adresse?.ville ?? null,
+        reseaux: <>
+          {pro?.instagram && <SocialLink reseau="instagram" pseudo={pro.instagram} size={22} />}
+          {pro?.tiktok && <SocialLink reseau="tiktok" pseudo={pro.tiktok} size={22} />}
+          {pro?.snapchat && <SocialLink reseau="snapchat" pseudo={pro.snapchat} size={22} />}
+        </>,
+        photos: vitrine?.photos ?? [],
+        categories: specialitesActives.map(sp => ({
+          nom: sp.nom,
+          libelle: nomSpecialiteAffiche(sp.nom, pro?.categorie_autre_nom),
+          icone: <IconeCategorie categorie={sp.nom} icone={pro?.categorie_autre_icone} perso={iconesPerso} photo={pro?.categorie_autre_photo} photos={photosPerso} size={22} />,
+          soins: sp.techniques.map(t => ({
+            cle: t.id ?? `${sp.nom}-${t.nom}`,
+            nom: nomSoinAffiche(t.nom, sp.nom),
+            photos: (t.photos ?? []).filter(u => typeof u === 'string' && u.trim() !== '').slice(0, 1),
+            duree: formatDuree(t.duree),
+            prix: t.prix_type === 'a_partir_de' ? traduire('resa.aPartirDe', { prix: formatPrix(t.prix, pro?.devise) }) : (t.prix > 0 ? formatPrix(t.prix, pro?.devise) : traduire('resa.gratuit')),
+          })),
+        })),
+        couleurPage: couleurValide(vitrine?.style?.page),
+      } : null} />
+    )
+  }
+
   if (pageState === 'loading') {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fff' }}>

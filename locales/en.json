@@ -958,5 +958,14 @@
     "payeTitre": "Your service is paid",
     "payeTexte": "Thank you! You will receive the payment confirmation by email.",
     "fermeTexte": "Contact %{pro} to pay for your service."
+  },
+  "apercu": {
+    "ajouterCouverture": "Add your cover photo",
+    "changerCouverture": "Change your cover photo",
+    "changerLogo": "Change your profile photo",
+    "ajouterMessage": "Add your welcome message",
+    "modifierMessage": "Edit your welcome message",
+    "ajouterRealisations": "Add photos of your work",
+    "ajouterRealisation": "Add a photo of your work"
   }
 }

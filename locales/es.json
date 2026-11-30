@@ -955,5 +955,14 @@
     "payeTitre": "Tu servicio está pagado",
     "payeTexte": "¡Gracias! Recibirás la confirmación del pago por correo.",
     "fermeTexte": "Contacta con %{pro} para pagar tu servicio."
+  },
+  "apercu": {
+    "ajouterCouverture": "Añade tu foto de portada",
+    "changerCouverture": "Cambiar tu foto de portada",
+    "changerLogo": "Cambiar tu foto de perfil",
+    "ajouterMessage": "Añade tu mensaje de bienvenida",
+    "modifierMessage": "Editar tu mensaje de bienvenida",
+    "ajouterRealisations": "Añade tus trabajos",
+    "ajouterRealisation": "Añadir un trabajo"
   }
 }
