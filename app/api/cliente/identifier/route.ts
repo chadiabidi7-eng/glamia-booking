@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
 import { normaliserTelephone } from '@/lib/telephone'
 import { parrainageDe } from '@/lib/parrainage-serveur'
+import { CHAMPS_FORMULE, proActive } from '@/lib/formule'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Guichet serveur — reconnaître une cliente à son numéro, ou la créer.
@@ -72,6 +73,9 @@ export async function POST(req: NextRequest) {
     }
     if (trouvee) {
       const { bloquee_le: _b, ...publique } = trouvee as Record<string, unknown>
+      // Règle unique (lib/formule.ts) : les réductions personnelles sont une fonction Pro.
+      const { data: f } = await supabaseAdmin.from('profiles').select(CHAMPS_FORMULE).eq('id', pro_id).maybeSingle()
+      if (!proActive(f)) { publique.reduction_type = null; publique.reduction_valeur = null; publique.reduction_rdv_restants = null }
       // LE PARRAINAGE (Ultra, 7 nov. 2026) : une cliente connue voit son code,
       // ce qu'il rapporte, et ce qui l'attend chez la pro.
       return NextResponse.json({ cliente: publique, creee: false, parrainage: await parrainageDe(pro_id, trouvee.id as string) })

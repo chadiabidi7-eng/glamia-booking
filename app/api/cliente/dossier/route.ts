@@ -6,6 +6,7 @@ import { prestationsLisibles } from '@/lib/nomsPrestations'
 import { avisFenetreMs } from '@/lib/reglages'
 import { normaliserTelephone } from '@/lib/telephone'
 import { COLONNES_DELAI_MODIF, delaiModifDepasse, infosDelaiModif } from '@/lib/delai-modif'
+import { CHAMPS_FORMULE, proActive } from '@/lib/formule'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Guichet serveur — ce qui appartient à UNE cliente : ses rendez-vous à venir
@@ -192,12 +193,16 @@ export async function POST(req: NextRequest) {
       }
     })
 
-    const { data: fidelite } = await supabaseAdmin
-      .from('fidelite_clientes')
-      .select('tampons, cartes_completees, recompense_disponible')
-      .eq('pro_id', pro_id)
-      .eq('cliente_id', cliente_id)
-      .maybeSingle()
+    // Règle unique (lib/formule.ts) : la carte de fidélité est une fonction Pro.
+    const { data: formulePro } = await supabaseAdmin.from('profiles').select(CHAMPS_FORMULE).eq('id', pro_id).maybeSingle()
+    const { data: fidelite } = proActive(formulePro)
+      ? await supabaseAdmin
+        .from('fidelite_clientes')
+        .select('tampons, cartes_completees, recompense_disponible')
+        .eq('pro_id', pro_id)
+        .eq('cliente_id', cliente_id)
+        .maybeSingle()
+      : { data: null }
 
     return NextResponse.json({
       rdvs: rdvsAvecPaiement,

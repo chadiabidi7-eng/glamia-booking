@@ -105,6 +105,7 @@ export async function POST(req: NextRequest) {
     profil.formule = formule
     if (!aPro(formule)) profil.planning_variable = false
     // La carte de fidélité est une fonction Pro (règle unique, lib/formule.ts).
+    if (!aPro(formule)) profil.questions_resa = null
     profil.fidelite_config = fideliteEffective(profil.fidelite_config as { active?: boolean } | null, pro as Record<string, unknown>)
     // Les majorations (Ultra) : fériés résolus en dates, rien si elle n'est pas Ultra.
     profil.majorations = resoudreMajorations(profil.majorations, profil.pays as string | null, formule === 'ultra')

@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
 import { creneauReservable, minToTime, delaiEntreClientes } from '@/lib/creneaux'
 import { tenusCommeRdv } from '@/lib/equipe'
+import { CHAMPS_FORMULE, proActive } from '@/lib/formule'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Guichet serveur — un créneau est-il encore réservable ?
@@ -40,7 +41,7 @@ export async function POST(req: NextRequest) {
 
     const { data: pro, error: errPro } = await supabaseAdmin
       .from('profiles')
-      .select('horaires, horaires_specifiques, jours_differents, creneaux_bloques, planning_variable, creneaux_a_la_suite, temps_preparation, temps_preparation_habituel, timezone')
+      .select(`${CHAMPS_FORMULE}, horaires, horaires_specifiques, jours_differents, creneaux_bloques, planning_variable, creneaux_a_la_suite, temps_preparation, temps_preparation_habituel, timezone`)
       .eq('id', pro_id)
       .maybeSingle()
 
@@ -77,7 +78,7 @@ export async function POST(req: NextRequest) {
       rdvExistants,
       bloques: Array.isArray(pro.creneaux_bloques) ? pro.creneaux_bloques : [],
       horairesSpec: (pro.horaires_specifiques ?? {}) as never,
-      planningVar: pro.planning_variable === true,
+      planningVar: pro.planning_variable === true && proActive(pro),
       joursDifferents: ((pro as any).jours_differents ?? {}) as never,
       aLaSuite: (pro as any).creneaux_a_la_suite === true,
       preparation: delaiEntreClientes(pro as any),

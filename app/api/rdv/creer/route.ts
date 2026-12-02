@@ -10,6 +10,7 @@ import { gardeReservation } from '@/lib/garde-reservations'
 import { prendreLaCopiePourLaPage } from '@/lib/reservation-attente'
 import { adressePourEtape } from '@/lib/adresse-due'
 import { appelerMollieAcompte, prixEtCliente, SECRET_MOLLIE } from '@/lib/mollie-reservation'
+import { CHAMPS_FORMULE, proActive } from '@/lib/formule'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Guichet serveur — créer une réservation.
@@ -142,11 +143,13 @@ export async function POST(req: NextRequest) {
 
     const { data: pro } = await supabaseAdmin
       .from('profiles')
-      .select('horaires, horaires_specifiques, jours_differents, creneaux_bloques, planning_variable, creneaux_a_la_suite, temps_preparation, temps_preparation_habituel, timezone, delai_resa_min, resa_jour_meme, resa_horizon_jours, adresse, adresse_moment')
+      .select(`${CHAMPS_FORMULE}, horaires, horaires_specifiques, jours_differents, creneaux_bloques, planning_variable, creneaux_a_la_suite, temps_preparation, temps_preparation_habituel, timezone, delai_resa_min, resa_jour_meme, resa_horizon_jours, adresse, adresse_moment`)
       .eq('id', pro_id)
       .maybeSingle()
 
     if (!pro) return NextResponse.json({ error: 'pro_introuvable' }, { status: 404 })
+    // Règle unique (lib/formule.ts) : en gratuit, aucune fonction de Pro.
+    const formulePro = proActive(pro)
 
     // Les heures de celle qui recevra, et ses rendez-vous à elle.
     const heures = praticienneId ? await profilHorairesPour(supabaseAdmin, pro_id, praticienneId) : pro
@@ -163,7 +166,7 @@ export async function POST(req: NextRequest) {
       rdvExistants,
       bloques: Array.isArray(heures.creneaux_bloques) ? heures.creneaux_bloques : [],
       horairesSpec: (heures.horaires_specifiques ?? {}) as never,
-      planningVar: heures.planning_variable === true,
+      planningVar: heures.planning_variable === true && formulePro,
       aLaSuite: (heures as any).creneaux_a_la_suite === true,
       delai: delaiDe(pro as any),
       preparation: delaiEntreClientes(heures as any),
@@ -231,11 +234,11 @@ export async function POST(req: NextRequest) {
         statut: 'en_attente',
         notes: body.notes || null,
         demande_rappel: body.demande_rappel === true,
-        fidelite_appliquee: remises ? remises.fidelite : (body.fidelite_appliquee ?? null),
-        reponses_questions: Array.isArray(body.reponses_questions) && body.reponses_questions.length > 0
+        fidelite_appliquee: remises ? remises.fidelite : formulePro ? (body.fidelite_appliquee ?? null) : null,
+        reponses_questions: formulePro && Array.isArray(body.reponses_questions) && body.reponses_questions.length > 0
           ? body.reponses_questions
           : null,
-        reduction_appliquee: remises ? remises.reduction : (body.reduction_appliquee ?? null),
+        reduction_appliquee: remises ? remises.reduction : formulePro ? (body.reduction_appliquee ?? null) : null,
         majoration_appliquee: majoration,
         parrainage_applique: parrainage?.parrainage ?? null,
         source: 'booking',
