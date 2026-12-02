@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-import { aPro, formuleDe } from '@/lib/formule'
+import { aPro, CHAMPS_FORMULE, fideliteEffective, formuleDe, proActive } from '@/lib/formule'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LE PRIX SE CALCULE ICI, PAS DANS LE NAVIGATEUR.
@@ -173,6 +173,9 @@ async function offreValide(
     .eq('pro_id', proId)
     .maybeSingle()
   if (!data || data.active !== true || data.archived_at) return null
+  // Les packs et promos sont une fonction Pro (règle unique, lib/formule.ts).
+  const { data: f } = await supabaseAdmin.from('profiles').select(CHAMPS_FORMULE).eq('id', proId).maybeSingle()
+  if (!proActive(f)) return null
 
   // LES DATES D'UNE OFFRE SONT CELLES DES RENDEZ-VOUS (26 oct. 2026), plus la
   // période où l'on peut réserver : une offre du 15 au 25 décembre se réserve
@@ -264,10 +267,12 @@ export async function remisesVerifiees(
       : Promise.resolve({ data: null }),
     supabaseAdmin
       .from('profiles')
-      .select('fidelite_config')
+      .select(`fidelite_config, ${CHAMPS_FORMULE}`)
       .eq('id', proId)
       .maybeSingle(),
   ])
+  // Règle unique (lib/formule.ts) : chez une pro gratuite, ni fidélité ni réduction.
+  const formulePro = proActive(pro)
 
   // ── DEUX FAÇONS D'AVOIR DROIT À SA RÉCOMPENSE ────────────────────────────
   // Je n'en avais vu qu'une, et le rendez-vous offert s'est retrouvé à payer un
@@ -275,21 +280,20 @@ export async function remisesVerifiees(
   // que CE rendez-vous fait gagner — le 10e tampon donne droit au 10e
   // rendez-vous, pas au suivant. La page applique les deux ; le serveur n'en
   // vérifiait qu'une, donc il facturait ce qui était offert.
-  const config = (pro?.fidelite_config ?? null) as
-    { active?: boolean; paliers?: { position?: number; type?: string; valeur?: number }[] } | null
+  const config = fideliteEffective((pro?.fidelite_config ?? null) as
+    { active?: boolean; paliers?: { position?: number; type?: string; valeur?: number }[] } | null, pro)
   const prochainTampon = ((fiche?.tampons as number | null) ?? 0) + 1
   const palierAtteint = config?.active
     ? (config.paliers ?? []).find(p => p.position === prochainTampon) ?? null
     : null
 
-  const fidelite: Remise = veutFidelite
+  const fidelite: Remise = veutFidelite && formulePro
     ? ((fiche?.recompense_disponible ?? null) as Remise)
       ?? (palierAtteint ? { type: palierAtteint.type, valeur: palierAtteint.valeur } : null)
     : null
 
   // Les réductions personnelles sont une fonction Pro (4 oct. 2026).
-  const { data: f } = await supabaseAdmin.from('profiles').select('abonnement_actif, pro_pay_actif, trial_ends_at').eq('id', proId).maybeSingle()
-  const reductionsPro = aPro(formuleDe(f))
+  const reductionsPro = formulePro
   const reduction: Remise = veutReduction
     && reductionsPro
     && cliente?.reduction_type

@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
 import { adressePourEtape } from '@/lib/adresse-due'
 import { assistantesDe } from '@/lib/equipe'
-import { aPro, formuleDe } from '@/lib/formule'
+import { aPro, fideliteEffective, formuleDe } from '@/lib/formule'
 import { resoudreMajorations } from '@/lib/majoration-serveur'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -104,6 +104,9 @@ export async function POST(req: NextRequest) {
     const formule = formuleDe(pro as Record<string, unknown>)
     profil.formule = formule
     if (!aPro(formule)) profil.planning_variable = false
+    // La carte de fidélité est une fonction Pro (règle unique, lib/formule.ts).
+    if (!aPro(formule)) profil.questions_resa = null
+    profil.fidelite_config = fideliteEffective(profil.fidelite_config as { active?: boolean } | null, pro as Record<string, unknown>)
     // Les majorations (Ultra) : fériés résolus en dates, rien si elle n'est pas Ultra.
     profil.majorations = resoudreMajorations(profil.majorations, profil.pays as string | null, formule === 'ultra')
 

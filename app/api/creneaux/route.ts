@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { generateSlots, minToTime, type Slot, delaiEntreClientes, delaiDe } from '@/lib/creneaux'
 import { creneauxDe, fusionner } from '@/lib/equipe'
 import { creneauxFusionnes, personnesDuRdv, selonChoix, techniquesPropres } from '@/lib/deplacement'
+import { CHAMPS_FORMULE, proActive } from '@/lib/formule'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Guichet serveur — les créneaux libres d'une ou plusieurs journées.
@@ -86,7 +87,7 @@ export async function POST(req: NextRequest) {
 
     const { data: pro } = await supabaseAdmin
       .from('profiles')
-      .select('horaires, horaires_specifiques, jours_differents, creneaux_bloques, planning_variable, creneaux_a_la_suite, temps_preparation, temps_preparation_habituel, timezone, delai_resa_min, resa_jour_meme, resa_horizon_jours')
+      .select(`${CHAMPS_FORMULE}, horaires, horaires_specifiques, jours_differents, creneaux_bloques, planning_variable, creneaux_a_la_suite, temps_preparation, temps_preparation_habituel, timezone, delai_resa_min, resa_jour_meme, resa_horizon_jours`)
       .eq('id', pro_id)
       .maybeSingle()
 
@@ -139,7 +140,8 @@ export async function POST(req: NextRequest) {
         parJour.get(date) ?? [],
         Array.isArray(pro.creneaux_bloques) ? pro.creneaux_bloques : [],
         (pro.horaires_specifiques ?? {}) as never,
-        pro.planning_variable === true,
+        // Règle unique (lib/formule.ts) : le planning libre est une fonction Pro.
+        pro.planning_variable === true && proActive(pro),
         // Idem : c'est l'heure CHEZ LA PRO qui décide, pas celle du serveur.
         pro.timezone ?? undefined,
         pro.creneaux_a_la_suite === true,

@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
 import { normaliserTelephone } from '@/lib/telephone'
+import { CHAMPS_FORMULE, fideliteEffective } from '@/lib/formule'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Guichet serveur — mise à jour de la carte de fidélité lors d'une NOUVELLE
@@ -50,8 +51,9 @@ export async function POST(req: NextRequest) {
   if (!cId) return NextResponse.json({ success: true, skipped: 'sans_cliente' })
 
   const { data: profil } = await supabaseAdmin
-    .from('profiles').select('fidelite_config').eq('id', proId).maybeSingle()
-  const config = (profil?.fidelite_config ?? {}) as Config
+    .from('profiles').select(`fidelite_config, ${CHAMPS_FORMULE}`).eq('id', proId).maybeSingle()
+  // Pas de tampon chez une pro gratuite (règle unique, lib/formule.ts).
+  const config = (fideliteEffective(profil?.fidelite_config as Config | null, profil) ?? {}) as Config
   if (!config.active) return NextResponse.json({ success: true, skipped: 'inactif' })
   const nbRonds = config.nb_ronds ?? 10
   const paliers = config.paliers ?? []
