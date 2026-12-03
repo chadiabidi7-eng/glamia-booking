@@ -4,6 +4,8 @@ import en from '@/locales/en.json';
 import es from '@/locales/es.json';
 import fr from '@/locales/fr.json';
 import it from '@/locales/it.json';
+import de from '@/locales/de.json';
+import pt from '@/locales/pt.json';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA LANGUE DE LA PAGE DE RÉSERVATION.
@@ -35,10 +37,10 @@ import it from '@/locales/it.json';
 // manque.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const LANGUES = ['fr', 'en', 'es', 'it'] as const;
+export const LANGUES = ['fr', 'en', 'es', 'it', 'de', 'pt'] as const;
 export type Langue = (typeof LANGUES)[number];
 
-const i18n = new I18n({ fr, en, es, it });
+const i18n = new I18n({ fr, en, es, it, de, pt });
 i18n.defaultLocale = 'fr';
 i18n.enableFallback = true;
 

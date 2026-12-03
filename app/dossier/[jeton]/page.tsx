@@ -27,7 +27,7 @@ function appareilLisible(ua: string | null): string | null {
 export default async function DossierPage({ params, searchParams }: { params: Promise<{ jeton: string }>; searchParams: Promise<{ lang?: string }> }) {
   const { jeton } = await params
   const { lang } = await searchParams
-  const langue: Langue = (['fr', 'en', 'es', 'it'] as const).includes(lang as Langue) ? lang as Langue : 'fr'
+  const langue: Langue = (['fr', 'en', 'es', 'it', 'de', 'pt'] as const).includes(lang as Langue) ? lang as Langue : 'fr'
   const t = textesDossier(langue)
   const rdvId = verifierJeton(jeton)
   const d = rdvId ? await lireDossier(rdvId) : null

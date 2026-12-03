@@ -56,7 +56,7 @@ export const prosReferencees = unstable_cache(async (): Promise<ProReferencee[]>
 
 /** « Cils à Marseille » dans la langue de la page. */
 export function libellePro(p: ProReferencee, langue: string): string {
-  const a = langue === 'en' ? 'in' : langue === 'es' ? 'en' : langue === 'it' ? 'a' : 'à'
+  const a = langue === 'en' || langue === 'de' ? 'in' : langue === 'es' ? 'en' : langue === 'pt' ? 'em' : langue === 'it' ? 'a' : 'à'
   const quoi = [p.metier, p.ville ? `${a} ${p.ville}` : ''].filter(Boolean).join(' ')
   return quoi ? `${p.nom} — ${quoi}` : p.nom
 }

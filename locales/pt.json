@@ -1,0 +1,956 @@
+{
+  "resa": {
+    "avisDeMesClientes": "Avaliações das minhas clientes",
+    "bioDe": "A bio de",
+    "lesSoins": "Os serviços",
+    "voirTousLesSoins": "Ver todos os serviços",
+    "photos": "Fotos",
+    "voirTout": "Ver tudo",
+    "avisDeSesClientes": "Avaliações das clientes dela",
+    "voirTousLesAvis": "Ver todas as avaliações",
+    "emplacementTitre": "Localização",
+    "conditionsTitre": "Condições",
+    "sesPrestations": "Os serviços dela",
+    "reserver": "Marcar",
+    "avisImporte": "importada",
+    "reglement": "Regras",
+    "refusDefaut": "Não te posso receber para este pedido.",
+    "ecrivezLui": "Escreve-lhe, falam diretamente sobre isso:",
+    "modifierReponses": "Alterar as minhas respostas",
+    "repondreFormulaire": "Responder ao formulário",
+    "facultatif": " · opcional",
+    "pageIntrouvable": "Página não encontrada",
+    "pageIntrouvableDetail": "Este link de marcação não existe ou foi desativado.",
+    "indisponible": "As marcações online estão indisponíveis de momento.",
+    "contactez": "Contacta",
+    "surSesReseaux": "nas redes sociais dela.",
+    "rdvEnregistre": "A tua marcação está registada",
+    "prestations": "Serviços",
+    "fidelite": "FIDELIZAÇÃO",
+    "reduction": "DESCONTO",
+    "total": "Total",
+    "empreinteRassure": "Nada foi cobrado. O teu cartão fica apenas registado e só será cobrado em caso de falta ou cancelamento tardio.",
+    "inspirationsNonEnvoyees": "Não foi possível enviar as tuas fotos de inspiração.",
+    "mailAvant": "Vais receber um e-mail 24 h antes da tua marcação para confirmares a tua presença.",
+    "verifiezSpams": "Se não receberes o e-mail, verifica a pasta de spam.",
+    "aBientot": "Até breve!",
+    "signatureGlamia": "Glamia, a app das profissionais de beleza por conta própria",
+    "reservationEnLigne": "Marcação online",
+    "bonjour": "Olá!",
+    "entrezNumero": "Introduz o teu número para começar.",
+    "telephone": "Telemóvel",
+    "continuer": "Continuar →",
+    "verification": "A verificar...",
+    "reconnue": "Já te reconhecemos.",
+    "laisserAvis": "Deixar uma avaliação",
+    "chargementRdv": "A carregar as tuas marcações...",
+    "vosRdv": "As tuas próximas marcações",
+    "rdvReprogramme": "Marcação alterada!",
+    "prestationsModifiees": "Serviços alterados!",
+    "modifierPrestations": "Alterar os serviços",
+    "prendre": "Marcar",
+    "vosPrestations": "Os teus serviços",
+    "fermer": "✕ Fechar",
+    "nouvelleDate": "Nova data",
+    "carteFidelite": "Cartão de fidelização",
+    "premiereVisite": "Primeira visita? Muito prazer!",
+    "prenom": "Nome próprio",
+    "nom": "Apelido",
+    "email": "E-mail",
+    "emailDetail": "Para receberes a confirmação da tua marcação",
+    "fideliteDetail": "Junta carimbos a cada marcação e aproveita descontos!",
+    "quellesPrestations": "Que serviços?",
+    "choisirTechniques": "Escolhe um ou mais serviços.",
+    "aucunePrestation": "Nenhum serviço disponível de momento.",
+    "choisissezDate": "Escolhe uma data",
+    "rechercheCreneau": "A procurar o próximo horário livre...",
+    "prochainCreneau": "Próximo horário livre",
+    "prendreCeRdv": "Marcar este horário →",
+    "selectionne": "Selecionado",
+    "jourOff": "Dia de folga",
+    "complet": "Esgotado —",
+    "cliquezPourEtrePrevenue": "toca para seres avisada",
+    "passe": "Passado",
+    "choisissezHeure": "Escolhe uma hora",
+    "chargementCreneaux": "A carregar os horários...",
+    "cestNote": "Está anotado",
+    "attenteConfirmee": "Vais receber um e-mail se uma vaga for libertada nesse dia. A vaga fica para a primeira que marcar.",
+    "etrePrevenue": "Ser avisada se uma vaga for libertada",
+    "verifiezCoordonnees": "Verifica o nome, o telemóvel e o e-mail e tenta outra vez.",
+    "coordonneesEffacees": "Os teus contactos servem só para te avisar sobre esse dia e são apagados depois.",
+    "mePrevenir": "Avisar-me se uma vaga for libertada",
+    "choisirAutreDate": "← Escolher outra data",
+    "confirmation": "Confirmação",
+    "verifiezDetails": "Verifica os detalhes da tua marcação.",
+    "recapitulatif": "Resumo",
+    "tesInspirations": "As tuas inspirações 💅",
+    "unInstant": "Um momento…",
+    "regleeMaintenant": "Pago agora, nada a pagar no local.",
+    "payeMaintenant": "Pago agora, descontado do preço do teu serviço.",
+    "fraisCouvrent": "Cobrem o serviço de marcação online:",
+    "fraisRappels": "os lembretes automáticos antes da tua marcação",
+    "fraisDecaler": "remarcar, alterar ou cancelar sozinha, sem telefonar",
+    "fraisInspirations": "enviar as tuas fotos de inspiração à tua profissional",
+    "fraisFidelite": "o teu cartão de fidelização, que se preenche sozinho",
+    "paiementSecurise": "Pagamento seguro através da Stripe — o dinheiro vai diretamente para a tua profissional, a Glamia nunca detém os fundos.",
+    "conditionsUtilisation": "termos de utilização",
+    "fraisCarteEtrangere": "Um cartão emitido num país diferente do da tua profissional pode ter taxas mais elevadas. Ao pagar, aceitas os ",
+    "confidentialite": "Política de privacidade",
+    "proAccroche": "Também és profissional de beleza por conta própria? 💅",
+    "proRejoindre": "Junta-te à Glamia",
+    "proPourLesPros": "Para profissionais",
+    "proBaseline": "A tua agenda, os teus sinais, os teus lembretes",
+    "proBadgeLigne1": "Descarregar na",
+    "questionAuDessus": "Há uma pergunta à tua espera mais acima",
+    "lectureImpossible": "Não foi possível ler o ficheiro",
+    "uneQuestion": "uma pergunta",
+    "confirmerPlace": "Confirmar esta vaga",
+    "prendreRdv": "Fazer uma marcação",
+    "taPraticienne": "A tua profissional",
+    "taPraticienneMinuscule": "a tua profissional",
+    "troisPhotosTransmises": "As tuas 3 fotos foram enviadas 💅",
+    "choisirAuMoinsUne": "Escolhe pelo menos um serviço",
+    "confirmerModification": "Confirmar a alteração",
+    "confirmerPourLe": "Confirmar para",
+    "reprogrammerAu": "Remarcar para",
+    "masquerDetails": "Ocultar os detalhes",
+    "voirDetails": "Ver os detalhes",
+    "verificationJours": "A verificar os dias esgotados…",
+    "verifiezEtValidez": "Verifica os teus contactos e confirma.",
+    "laissezCoordonnees": "Deixa os teus contactos, escrevemos-te assim que uma vaga for libertada.",
+    "contacteeAvant": "Queres ser contactada antes da tua marcação?",
+    "contacteeAvantPar": "Queres ser contactada por %{pro} antes da tua marcação?",
+    "tonPaiement": "o teu pagamento",
+    "tonAcompte": "o teu sinal",
+    "confirmerReservation": "Confirmar a minha marcação",
+    "repondsQuestion": "Responde à pergunta acima",
+    "glisserDefiler": "Desliza para percorrer · toca para fechar",
+    "toucherFermer": "Toca para fechar",
+    "completPrevenir": "Esgotado — ser avisada se uma vaga for libertada",
+    "retirerPhoto": "Retirar esta foto",
+    "supprimerPhoto": "Eliminar esta foto",
+    "photoPrestation": "Foto do serviço",
+    "cocheAcompte": "Assinala a caixa de aceitação do sinal antes de pagar.",
+    "cochePaiement": "Assinala a caixa de aceitação do pagamento antes de pagar.",
+    "paiementInjoignable": "O pagamento está temporariamente indisponível. Tenta outra vez daqui a pouco — o teu horário não se perde.",
+    "cocheEmpreinte": "Assinala a caixa de autorização do cartão como garantia antes de pagar.",
+    "photosTransmises": {
+      "one": "A tua foto de inspiração foi enviada",
+      "other": "As tuas %{count} fotos de inspiração foram enviadas"
+    },
+    "photoTransmise": "A tua foto de inspiração foi enviada",
+    "montreInspiration": "Mostra a %{pro} o que tens em mente — ela vai receber uma notificação.",
+    "paliersDansNRdv": "%{label} na tua %{count}.ª marcação",
+    "prochainRdv": "Próxima marcação: %{label}",
+    "auProchainRdv": "%{label} na próxima marcação",
+    "montreInspirationAjoute": "Mostra a %{pro} o que tens em mente — adiciona até 3 fotos (opcional).",
+    "reductionPersonnelle": "%{pro} oferece-te um desconto pessoal de %{valeur}",
+    "reductionTousRdv": ", aplicado automaticamente a todas as tuas marcações.",
+    "reductionProchainsRdv": {
+      "one": ", aplicado automaticamente à tua próxima marcação.",
+      "other": ", aplicado automaticamente às tuas %{count} próximas marcações."
+    },
+    "offresEnCours": "Ofertas em curso",
+    "offrePeriode": "Para marcações de %{debut} a %{fin}",
+    "offreJusquau": "Para marcações até %{fin}",
+    "offreAPartirDu": "Para marcações a partir de %{debut}",
+    "voirMoins": "Ver menos",
+    "voirPlus": "Ver mais",
+    "reprogrammer": "Remarcar",
+    "commentaireOptionnel": "Comentário (opcional)",
+    "importer": "Importar",
+    "prendrePhoto": "Tirar",
+    "annulTardEmpreinte": "Estás a cancelar com menos de %{delai} h de antecedência: podem ser cobrados %{somme} no teu cartão.",
+    "annulTotEmpreinte": "Estás a cancelar com mais de %{delai} h de antecedência: nada será cobrado e a garantia do teu cartão é libertada.",
+    "annulTardAcompte": "Estás a cancelar com menos de %{delai} h de antecedência: os teus %{somme} não serão reembolsados.",
+    "annulTotAcompte": "Estás a cancelar com mais de %{delai} h de antecedência: os teus %{somme} serão reembolsados.",
+    "confirmerAnnulation": "Cancelar a tua marcação de %{date} às %{heure} (%{prestation})?%{avertissement}",
+    "paiementAnnule": "O teu pagamento acabou de ser cancelado.",
+    "annulationImpossible": "Não é possível cancelar esta marcação.",
+    "modificationImpossible": "Não é possível alterar esta marcação.",
+    "troisDecalages": "Esta marcação já foi remarcada 3 vezes. Para uma nova alteração, contacta diretamente a tua profissional.",
+    "decalageTropTard": "A menos de 24 h da marcação, já não é possível remarcar online. Contacta diretamente a tua profissional.",
+    "delaiModifInstagram": "Menos de %{heures} h antes da tua marcação: contacta %{pro} no Instagram",
+    "delaiModifDirect": "Menos de %{heures} h antes da tua marcação: contacta %{pro} diretamente",
+    "annulerRdv": "Cancelar",
+    "reprogrammationImpossible": "Não é possível remarcar esta marcação.",
+    "photoRefusee": "Não foi possível adicionar esta foto. Tenta com outra imagem.",
+    "photosNonEnvoyees": "Não foi possível enviar as tuas fotos. Tenta outra vez.",
+    "unePhotoRefusee": "Não foi possível adicionar uma foto. Tenta com outra imagem.",
+    "photosRefusees": {
+      "one": "Não foi possível adicionar uma foto. Tenta com outra imagem.",
+      "other": "Não foi possível adicionar %{count} fotos. Tenta com outras imagens."
+    },
+    "cocheAcompteResa": "Assinala a caixa de aceitação do sinal para marcar.",
+    "cocheEmpreinteResa": "Assinala a caixa de autorização do cartão como garantia para marcar.",
+    "tropDeResaPaye": "Demasiadas marcações a partir deste aparelho em pouco tempo. O teu pagamento acabou de ser cancelado — tenta outra vez daqui a uma hora ou telefona diretamente à tua profissional.",
+    "tropDeResa": "Demasiadas marcações a partir deste aparelho em pouco tempo. Tenta outra vez daqui a uma hora ou telefona diretamente à tua profissional.",
+    "creneauPrisPaye": "Este horário já não está disponível. O teu pagamento acabou de ser cancelado — escolhe outro horário.",
+    "paiementPasPret": "O módulo de pagamento ainda não está pronto. Espera um segundo e tenta outra vez.",
+    "carteRefusee": "Não foi possível validar o cartão.",
+    "mesInspirationsPleines": "As minhas inspirações (3/3)",
+    "ajouterInspirations": "Adicionar as minhas inspirações",
+    "emailPlaceholder": "o.teu@email.com",
+    "fraisReservation": "Taxa de marcação",
+    "fraisEnPlus": "+ %{somme} de taxa de marcação",
+    "dontFrais": "Inclui %{somme} de taxa de marcação.",
+    "libelleCliente": "Cliente",
+    "libelleDate": "Data",
+    "libelleHeure": "Hora",
+    "etapeIdentification": "Identificação",
+    "etapeTechniques": "Serviços",
+    "etapeDate": "Data",
+    "etapeHeure": "Hora",
+    "envoiEnCours": "A enviar…",
+    "decalageEnCours": "A remarcar...",
+    "enregistrementEnCours": "A guardar…",
+    "jourDeRepos": "Dia de descanso",
+    "nouvelleInspiration": "Nova inspiração",
+    "bonjourPrenom": "Olá %{prenom}!",
+    "aucunCreneauDuree": "Nenhum horário livre de %{duree} neste dia.",
+    "condEmpreinteTitre": "Cancelamento gratuito até %{delai} h antes da marcação",
+    "condEmpreinteSuite": " — depois desse prazo ou em caso de falta, podem ser cobrados %{total} (%{empreinte} de garantia + %{frais} de taxa).",
+    "condPaiementRembourse": "Pagamento reembolsado",
+    "condAcompteRembourse": "Sinal reembolsado",
+    "condRembourseTitre": "%{quoi} a 100 % até %{delai} h antes da marcação",
+    "condRembourseSuite": " — mudaste de planos? Cancela com mais de %{delai} h de antecedência e %{leTien} de %{somme} é-te devolvido na totalidade (a taxa de marcação não é reembolsada). Com menos de %{delai} h, o valor fica com a profissional.",
+    "consentEmpreinte": "Autorizo a cobrança de %{somme} em caso de falta ou de cancelamento com menos de %{delai} h de antecedência.",
+    "consentPaiement": "Aceito pagar %{somme} agora, valor retido em caso de falta ou de cancelamento com menos de %{delai} h de antecedência.",
+    "adresseALaReservation": "A morada exata é-te enviada assim que fizeres a marcação.",
+    "adresseALaConfirmation": "A morada exata é-te enviada quando confirmares a tua presença, na véspera.",
+    "adressePorLaPro": "A morada exata é-te enviada diretamente pela tua profissional.",
+    "blocPrestation": "Serviço",
+    "blocAcompte": "Sinal",
+    "blocEmpreinte": "Cartão como garantia",
+    "rienDebiteAujourdhui": "Nada é cobrado hoje — só em caso de falta ou de cancelamento com menos de %{delai} h de antecedência.",
+    "prochaineDispo": "Próximo horário livre: %{date} às %{heure}",
+    "questionsAvant": {
+      "one": "%{pro} tem uma pergunta para ti antes de confirmar a tua marcação.",
+      "other": "%{pro} tem %{count} perguntas para ti antes de confirmar a tua marcação."
+    },
+    "etapeSur": "Passo %{n}/%{total} — %{nom}",
+    "ongletAccueil": "Início",
+    "ongletAvis": "Avaliações",
+    "ongletAdresse": "Morada",
+    "reponseOui": "Sim",
+    "reponseNon": "Não",
+    "dureeAuTotal": "%{duree} no total",
+    "dispoPourDuree": "Disponibilidade para uma duração de %{duree}.",
+    "inspiPlusTard": " Não tens inspirações à mão? Também as podes adicionar mais tarde, a partir do link de gestão da tua marcação.",
+    "commentairePlaceholder": "Informações adicionais para a tua profissional…",
+    "consentementDonnees": "Ao confirmar, aceitas que os teus dados sejam usados apenas no âmbito da tua marcação.",
+    "offert": "Oferta",
+    "gratuit": "Grátis",
+    "aPartirDe": "A partir de %{prix}",
+    "empreinteBancaire": "Cartão como garantia",
+    "prestationReglee": "Serviço pago",
+    "acompteVerse": "Sinal pago",
+    "deduitDuPrix": "Descontado do preço do teu serviço. Faltam %{reste} a pagar no local.",
+    "aucunCreneauCeJour": "Nenhum horário livre de %{duree} neste dia.",
+    "messageDe": "Mensagem de %{pro}",
+    "vousAvezRepondu": "%{question} — respondeste «%{reponse}»",
+    "exemplePrenom": "Inês",
+    "exempleNom": "Ferreira",
+    "ligneAcompte": "Sinal",
+    "ligneSolde": "Restante",
+    "lignePrestation": "Serviço",
+    "erreurConfirmation": "Não foi possível registar a tua marcação. Nada foi cobrado. Tenta outra vez daqui a pouco ou escreve à tua profissional.",
+    "nouvellesFermees": "%{pro} não está a aceitar novas clientes de momento 🌸",
+    "suivreInsta": "Segue-a no Instagram para seres avisada",
+    "numeroIndisponible": "As marcações online não estão disponíveis para este número. Podes contactar diretamente a tua profissional.",
+    "avec": "com %{prenom}",
+    "avecQui": "Com quem?",
+    "peuImporte": "Tanto faz",
+    "avecMaj": "Com %{prenom}",
+    "continuerAvec": "Continuar com %{heure} →",
+    "proBadgeApp": "Descarregar a app",
+    "creneauLibereCourt": "A vaga libertada só tinha %{duree}: os teus serviços duram %{choisie}. Escolhe outro horário.",
+    "enSupplement": "Extra",
+    "avecUneAutre": "Este serviço só se marca junto com outro.",
+    "offres": "Ofertas",
+    "nouvellesClientesUniquement": "Só para novas clientes",
+    "placesRestantes": {
+      "one": "Só resta uma vaga",
+      "other": "Só restam %{count} vagas"
+    },
+    "offreToucher": "Toca numa oferta e introduz o teu número para a aproveitares.",
+    "offreReserveeNouvelles": "Esta oferta é só para novas clientes. Podes escolher os teus serviços abaixo.",
+    "offrePlusDisponible": "Esta oferta já não está disponível. Podes escolher os teus serviços abaixo.",
+    "voirToutesLesOffres": {
+      "one": "Ver a oferta",
+      "other": "Ver as %{count} ofertas"
+    },
+    "offreAutresJours": "Os outros dias continuam disponíveis para marcação, sem a oferta.",
+    "offreRetirer": "Ver todos os dias sem a oferta",
+    "offreRetirerPack": "Escolher outro serviço",
+    "paiementSecuriseMollie": "Pagamento seguro através da Mollie — o dinheiro vai diretamente para a tua profissional, a Glamia nunca detém os fundos.",
+    "redirigeeMollie": "Vais pagar na página segura da Mollie (cartão, Apple Pay, Google Pay) e depois voltas aqui.",
+    "consentMollie": "Aceito pagar %{somme} a %{pro} (%{acompte} de sinal + %{frais} de taxa de marcação) e as %{conditions}. Cancelamento com mais de %{delai} h de antecedência: sinal reembolsado, taxa não reembolsada. Cancelamento com menos de %{delai} h de antecedência ou falta: o sinal fica retido.",
+    "payerAcompte": "Pagar %{somme}",
+    "emailPourPaiement": "O teu e-mail, para receberes a confirmação do pagamento",
+    "identitePaiement": "Para pagar o sinal, precisamos do teu nome, do teu apelido e de um e-mail válido.",
+    "horizonMessage": "%{pro} aceita marcações com até %{duree} de antecedência, não mais: datas abertas até %{date}.",
+    "horizonDuree": {
+      "14": "2 semanas",
+      "30": "1 mês",
+      "60": "2 meses",
+      "90": "3 meses",
+      "180": "6 meses",
+      "365": "1 ano"
+    },
+    "horizonPro": "a tua profissional",
+    "paiementProMollie": "Pagamento feito diretamente a %{pro}, que te reembolsa segundo as regras de cancelamento dela, com segurança da Mollie (cartão, Apple Pay, Google Pay). A Glamia nunca detém o teu dinheiro.",
+    "conditionsClientes": "condições para clientes",
+    "condMollieTitre": "Cancelamento gratuito até %{delai} h antes",
+    "condMollieTexte": ": o teu sinal de %{somme} é-te devolvido (a taxa de marcação não). Depois desse prazo, ou se faltares, o sinal fica retido.",
+    "emailPourContinuer": "Indica o teu e-mail para continuar",
+    "paiementJourMollie": "Pagamento feito diretamente a %{pro}, com segurança da Mollie (cartão, Apple Pay, Google Pay). A Glamia nunca detém o teu dinheiro.",
+    "consentJourMollie": "Aceito pagar %{somme} a %{pro} pelo meu serviço de %{date} (%{montant} + %{frais} de taxa de marcação) e as %{conditions}."
+  },
+  "commun": {
+    "chargement": "A carregar...",
+    "retour": "← Voltar",
+    "erreur": "Erro"
+  },
+  "confirmation": {
+    "lienExpire": "Link expirado",
+    "lienExpireDetail": "Este link de confirmação já não é válido.",
+    "demanderNouveauLien": "Contacta a tua profissional para receberes um novo link.",
+    "dejaConfirme": "Marcação já confirmada",
+    "votreRdvChez": "A tua marcação com",
+    "estDejaConfirme": "já está confirmada.",
+    "rdvAnnule": "Marcação cancelada",
+    "rdvAnnuleDetail": "Esta marcação foi cancelada.",
+    "votreRdv": "A tua marcação",
+    "decaler": "Remarcar",
+    "choisirNouvelleDate": "Escolhe uma nova data",
+    "aucunCreneau": "Nenhum horário livre neste dia.",
+    "confirme": "Marcação confirmada!",
+    "estConfirme": "está confirmada.",
+    "fermerPage": "Podes fechar esta página.",
+    "bienAnnule": "A tua marcação foi cancelada.",
+    "decale": "Marcação remarcada!",
+    "bienDecale": "A tua marcação foi remarcada.",
+    "nouvelEmail": "Vais receber um novo e-mail de confirmação.",
+    "erreurDetail": "Ocorreu um erro. Tenta outra vez ou contacta a tua profissional.",
+    "confirmerMonRdv": "Confirmar a minha marcação",
+    "annulerMonRdv": "Cancelar a minha marcação",
+    "creneauPris": "Este horário já não está disponível. Escolhe outro.",
+    "troisPhotosMax": {
+      "one": "3 fotos no máximo: só a primeira foi guardada",
+      "other": "3 fotos no máximo: só as %{count} primeiras foram guardadas"
+    },
+    "instructions": "Instruções para a tua marcação",
+    "emailAJour": "enviámos-te um e-mail de confirmação atualizado",
+    "dureeTotale": "Duração total: %{duree}",
+    "envoiPhoto": "A enviar…",
+    "troisPhotosEnvoyees": "As tuas 3 fotos foram enviadas.",
+    "ajouterPhotos": {
+      "one": "Mostra o que tens em mente — adiciona até %{count} foto (opcional).",
+      "other": "Mostra o que tens em mente — adiciona até %{count} fotos (opcional)."
+    },
+    "prendrePhoto": "Tirar",
+    "importerPhoto": "Importar",
+    "confirmationEnCours": "A confirmar...",
+    "annulationEnCours": "A cancelar..."
+  },
+  "merci": {
+    "introuvable": "Pagamento não encontrado",
+    "lienExpire": "O link pode ter expirado. Fala com a tua profissional.",
+    "verification": "A verificar o pagamento…",
+    "enCours": "Pagamento em curso",
+    "recharge": "Atualiza esta página daqui a alguns segundos.",
+    "valide": "Pagamento confirmado",
+    "prevenue": "Obrigada! A tua profissional já foi avisada 💅",
+    "facture": "Guardar o meu recibo (PDF)"
+  },
+  "payer": {
+    "lienIndisponible": "Link indisponível",
+    "dejaRegle": "Já pago",
+    "dejaRegleDetail": "Este pagamento já foi feito. Obrigada 💅",
+    "voirFacture": "Ver o meu recibo",
+    "indisponible": "Pagamento indisponível",
+    "paiementSecurise": "Pagamento seguro · Mollie",
+    "echec": "O pagamento não foi concluído. Tenta outra vez.",
+    "echecCourt": "O pagamento não foi concluído.",
+    "regleEnSecuriteAvecPrenom": "Olá %{prenom}, paga o teu serviço em segurança.",
+    "regleEnSecurite": "Paga o teu serviço em segurança.",
+    "enCours": "A pagar…",
+    "payerMontant": "Pagar %{montant}",
+    "fraisCarteEtrangere": "Um cartão emitido num país diferente do da tua profissional pode ter taxas mais elevadas.",
+    "securiseAvecPrenom": "Olá %{prenom}, garante a tua marcação.",
+    "securise": "Garante a tua marcação.",
+    "rienDebite": "Nada é cobrado hoje. Em caso de falta ou cancelamento tardio, podem ser cobrados %{total}.",
+    "enregistrerCarte": "Registar o meu cartão",
+    "acompteRegle": "Sinal pago",
+    "empreinteEnregistree": "Cartão registado",
+    "rdvSecurise": "A tua marcação está garantida. Até breve 💅"
+  },
+  "avis": {
+    "merci": "Obrigada!",
+    "merciDetail": "A tua avaliação chegou. Vai ajudar outras clientes a decidir.",
+    "titre": "A tua avaliação desta marcação",
+    "prenomInitiale": "A tua avaliação vai aparecer com o teu nome e a inicial do teu apelido.",
+    "rdvAnnule": "Marcação cancelada",
+    "tropTot": "Ainda é cedo",
+    "delaiPasse": "O prazo já passou",
+    "envoyer": "Enviar a minha avaliação",
+    "lienInconnu": "Este link não corresponde a nenhuma marcação.",
+    "rdvAnnuleDetail": "Esta marcação foi cancelada, não há avaliação a deixar.",
+    "tropTotDetail": "Podes deixar a tua avaliação depois da marcação.",
+    "delaiPasseDetail": "Esta marcação é demasiado antiga para receber uma avaliação.",
+    "dejaLaisse": "A tua avaliação foi registada. Obrigada!",
+    "photoIllisible": "Não foi possível ler uma das fotos. Tenta com outra.",
+    "envoiRate": "O envio não foi concluído. Tenta outra vez daqui a pouco.",
+    "envoiRateConnexion": "O envio não foi concluído. Verifica a tua ligação.",
+    "placeholder": "O que achaste do resultado, do atendimento… (opcional)",
+    "photo": "Foto",
+    "lienIntrouvable": "Link não encontrado",
+    "dejaEnvoye": "Já enviada"
+  },
+  "stripe": {
+    "reprise": "Ligação a retomar",
+    "repriseDetail": "O link expirou. Volta a abrir o ecrã «Sinais e pagamentos»",
+    "repriseDetail2": "na Glamia para continuares onde ficaste.",
+    "ouvrirGlamia": "Abrir a Glamia",
+    "compteValide": "Conta validada!",
+    "paiementsActifs": "Os teus pagamentos estão ativos. Vamos levar-te",
+    "versLaCaisse": "para a tua caixa Glamia…",
+    "ouvrirMaCaisse": "Abrir a minha caixa",
+    "ouvertureGlamia": "A abrir a Glamia...",
+    "telechargerApp": "descarrega a app na App Store"
+  },
+  "notif": {
+    "uneCliente": "Uma cliente",
+    "uneClienteMinuscule": "uma cliente",
+    "taPraticienne": "a tua profissional",
+    "rdvDecaleTitre": "📅 Marcação remarcada",
+    "rdvDecale": "%{prenom} remarcou a marcação de %{avant} às %{heureAvant} para %{apres} às %{heure}",
+    "rdvConfirme": "%{prenom} confirmou a marcação de %{date} às %{heure}",
+    "rdvAnnule": "%{prenom} cancelou a marcação de %{date} às %{heure}",
+    "avisAvecPrestation": "%{auteur} deixou-te uma avaliação sobre %{prestation}.",
+    "avis": "%{auteur} deixou-te uma avaliação.",
+    "attenteTitre": "🌸 Uma cliente está à espera de vaga",
+    "attente": "%{nom} gostava de vir no dia %{jour} (%{duree}). Será avisada se uma vaga for libertada.",
+    "litige": "Uma cliente contesta uma cobrança de %{montant}. Consulta o teu espaço Stripe para responder à contestação.",
+    "virementRateTitre": "A tua transferência não foi feita",
+    "virementRate": "O teu banco recusou a transferência da tua caixa. Verifica o teu IBAN na tua Caixa — o teu dinheiro continua lá.",
+    "compteBloque": "A tua conta Stripe já não aceita pagamentos. Regulariza-a na tua Caixa para continuares a receber pagamentos.",
+    "caissePreteTitre": "A tua caixa está pronta 🎉",
+    "caissePrete": "As tuas clientes já podem pagar online. Abre a tua caixa para veres as tuas definições.",
+    "pieceRequiseTitre": "É pedido um documento de identificação",
+    "pieceRequise": "A Stripe não conseguiu verificar a tua identidade automaticamente. Adiciona um documento de identificação para ativares os teus pagamentos.",
+    "compteBloqueTitre": "Conta Stripe a regularizar",
+    "litigeTitre": "Sinal contestado ⚠️",
+    "taCliente": "A tua cliente",
+    "inspirationsTitre": "Novas inspirações 💅",
+    "inspirations": {
+      "one": "%{nom} adicionou uma foto de inspiração para a marcação de %{date}.",
+      "other": "%{nom} adicionou %{count} fotos de inspiração para a marcação de %{date}."
+    },
+    "paiementRecuTitre": "Pagamento recebido 💸",
+    "paiementRecu": "%{montant} de %{prenom} — a tua caixa foi creditada",
+    "paiementRecuSansNom": "%{montant} — a tua caixa foi creditada",
+    "prestationsModifiees": "%{prenom} alterou os serviços da marcação de %{date} às %{heure}: %{prestations}",
+    "nouveauRdvNom": "%{prenom} %{nom} marcou %{prestations} para %{date} às %{heure}%{appel}",
+    "nouveauRdv": "%{prenom} marcou %{prestations} para %{date} às %{heure}%{appel}",
+    "rdvReprogramme": "%{prenom} remarcou para %{date} às %{heure}",
+    "rdvConfirmeTitre": "✅ Marcação confirmada",
+    "rdvAnnuleTitre": "❌ Marcação cancelada",
+    "nouvelAvisTitre": "Nova avaliação %{etoiles}",
+    "rdvModifieTitre": "🌸 Marcação alterada",
+    "rdvReprogrammeTitre": "📅 Marcação remarcada",
+    "nouvelleClienteTitre": "🌸 Nova cliente!",
+    "nouvelleClienteContactTitre": "🌸 Nova cliente · 📞 A contactar",
+    "nouveauRdvTitre": "🌸 Nova marcação",
+    "nouveauRdvContactTitre": "🌸 Nova marcação · 📞 A contactar",
+    "souhaiteEtreContactee": "📞 %{prenom} quer ser contactada!"
+  },
+  "creneaux": {
+    "jourIndisponible": "Este dia já não está disponível. Escolhe outra data.",
+    "jourFerme": "Este dia já não está aberto a marcações. Escolhe outra data.",
+    "creneauRetire": "Este horário já não está disponível. Escolhe outro.",
+    "creneauPris": "Este horário acabou de ser marcado 😔 Escolhe outro."
+  },
+  "aide": {
+    "titre": "Ajuda e apoio",
+    "intro": "Uma pergunta, um problema, uma ideia? Estamos aqui para te ajudar. Lemos e respondemos a tudo, normalmente em 24 a 48 horas (dias úteis).",
+    "nousContacter": "Contactar-nos",
+    "ecrireEmail": "Escrever para contact@glamia.pro",
+    "ecrireInstagram": "Escrever-nos no Instagram (@glamia.officiel)",
+    "essaiDebut": "Ao instalares, descobres",
+    "essaiQuatorzeJours": "toda a Glamia grátis durante 14 dias",
+    "abonnementApple": "As subscrições Glamia são geridas pela Apple. Para alterar ou cancelar: abre",
+    "gererAbonnement": "Gerir ou cancelar a minha subscrição",
+    "bug": "Tenho um erro ou um problema de ligação",
+    "supprimerCompte": "Eliminar a minha conta e os meus dados",
+    "vousEtesCliente": "És cliente e fizeste uma marcação?",
+    "description": "Precisas de ajuda com a Glamia? Contacta-nos por e-mail ou no Instagram e encontra as respostas às perguntas mais frequentes.",
+    "reglages": "Definições",
+    "abonnements": "Subscrições",
+    "cheminApple": " no teu iPhone → toca no teu nome no topo → ",
+    "resiliationEffet": "O cancelamento produz efeito no fim do período já pago; manténs o acesso até lá.",
+    "metaTitre": "Ajuda e apoio — Glamia",
+    "essaiTitre": "Como funciona o período experimental gratuito?",
+    "essaiSuite": "No fim do período experimental, podes ficar na versão gratuita ou passar para a Glamia Pro, com clientes ilimitadas e estatísticas avançadas. Nada é cobrado enquanto não escolheres uma subscrição.",
+    "payTitre": "Pagamentos: como receber?",
+    "payTexte": "Na app, podes receber pagamentos das tuas clientes por cartão, sem terminal (o cartão encosta-se ao teu iPhone), pedir um sinal ou um cartão como garantia na marcação e enviar um link de pagamento por SMS. Tudo fica registado na tua caixa Glamia. Se tiveres dúvidas sobre um pagamento ou um reembolso, escreve-nos: vemos isso contigo.",
+    "bugTexte": "Fecha a app por completo e volta a abri-la; se o problema continuar, termina a sessão e volta a iniciá-la. Se não chegar, escreve-nos para contact@glamia.pro a descrever o que acontece (e, se possível, com uma captura de ecrã): respondemos-te rapidamente.",
+    "supprimerCompteTexte": "Podes pedir a eliminação definitiva da tua conta e de todos os teus dados a qualquer momento, escrevendo-nos para contact@glamia.pro a partir do e-mail da tua conta. A eliminação é feita em poucos dias, em conformidade com o RGPD.",
+    "clienteTexte": "Para alterar ou cancelar uma marcação, usa o link de marcação que a tua profissional partilhou contigo ou contacta-a diretamente. Para um problema técnico com a marcação online, escreve-nos para contact@glamia.pro."
+  },
+  "cgu": {
+    "titre": "Termos e Condições de Utilização",
+    "maj": "Última atualização: 24 de novembro de 2026",
+    "contact": "Para qualquer questão:",
+    "sections": [
+      {
+        "titre": "1. Quem somos e o que estes termos abrangem",
+        "paragraphes": [
+          "A Glamia é uma aplicação de gestão de marcações, acompanhamento de clientes e receção de pagamentos, destinada a profissionais de beleza. Os presentes termos constituem um contrato entre ti e a Glamia e aplicam-se sempre que usas a aplicação, a página de marcações que ela publica para ti ou qualquer serviço associado (adiante «o Serviço»).",
+          "Se não aceitas estes termos, não uses o Serviço."
+        ]
+      },
+      {
+        "titre": "2. Quem pode usar o Serviço",
+        "paragraphes": [
+          "O Serviço destina-se exclusivamente a uso profissional por profissionais de beleza. Ao registares-te, declaras ter pelo menos 18 anos, ter poderes para vincular a tua atividade e usar o Serviço no âmbito da tua atividade profissional.",
+          "As tuas clientes não têm conta: usam apenas a página de marcações que publicas."
+        ]
+      },
+      {
+        "titre": "3. A tua conta",
+        "paragraphes": [
+          "És responsável pela confidencialidade das tuas credenciais e por tudo o que é feito a partir da tua conta. Avisa-nos de imediato se achares que foi usada sem a tua autorização.",
+          "Comprometes-te a fornecer informações exatas no registo e a mantê-las atualizadas. Podemos suspender uma conta cujas informações sejam falsas ou enganosas."
+        ]
+      },
+      {
+        "titre": "4. Utilização autorizada",
+        "paragraphes": [
+          "Comprometes-te a usar o Serviço para aquilo a que se destina: gerir as tuas marcações, acompanhar as tuas clientes e receber pagamentos por serviços que realmente prestas.",
+          "Não podes:"
+        ],
+        "liste": [
+          "usar o Serviço de forma ilícita, ou para organizar seja o que for de ilícito;",
+          "publicar nele conteúdos ilícitos, injuriosos ou que violem direitos de terceiros;",
+          "tentar aceder aos dados de outras profissionais ou das clientes delas;",
+          "copiar, revender, descompilar ou tentar extrair o código do Serviço;",
+          "usá-lo para enviar mensagens comerciais não solicitadas em violação da lei."
+        ]
+      },
+      {
+        "titre": "5. Os dados das tuas clientes — o teu papel e o nosso",
+        "paragraphes": [
+          "És tu quem decide que informações registas sobre as tuas clientes, e porquê. Nos termos do RGPD, és o RESPONSÁVEL PELO TRATAMENTO desses dados, e a Glamia atua como teu SUBCONTRATANTE: tratamo-los segundo as tuas instruções, para fazer funcionar o Serviço.",
+          "És responsável por ter um fundamento jurídico para recolher e usar esses dados e por informar as tuas clientes. Nós somos responsáveis pela segurança deles e por usá-los apenas para fazer funcionar o Serviço.",
+          "Já para os TEUS PRÓPRIOS dados de conta — o teu registo, a tua subscrição, a tua utilização da aplicação — a Glamia é responsável pelo tratamento.",
+          "O detalhe desta partilha, exigido pelo artigo 28.º do RGPD, consta da nossa {confidentialite}."
+        ]
+      },
+      {
+        "titre": "6. Os pagamentos",
+        "paragraphes": [
+          "A Glamia permite-te pedir um sinal no momento da marcação, enviar um link de sinal para uma marcação já feita e enviar um link de pagamento no dia da marcação. Estes pagamentos são processados pela Mollie B.V., Keizersgracht 126, 1015 CW Amsterdam, Países Baixos, instituição de pagamento autorizada e supervisionada pelo De Nederlandsche Bank.",
+          "Para receber pagamentos, abres a partir da aplicação a tua própria conta Mollie, em teu nome. Esta conta rege-se pelo contrato que celebras diretamente com a Mollie. A Glamia não é um banco e nunca detém o teu dinheiro: cada pagamento chega diretamente à tua conta Mollie, e és tu quem gere as transferências para a tua conta bancária.",
+          "Ao ativares os pagamentos, autorizas a Glamia a agir por ti na tua conta Mollie, dentro dos limites do que aceitaste na aplicação: consultar os pagamentos das tuas marcações, cobrar a parte da Glamia sobre as taxas de marcação e reembolsar as tuas clientes segundo a política de cancelamento que definiste e que elas aceitaram. Podes retirar esta autorização a qualquer momento na tua conta Mollie; os pagamentos online param nesse momento.",
+          "As tuas clientes pagam uma taxa de marcação além do sinal, e recebes o teu sinal na totalidade. A Mollie cobra do teu saldo as suas próprias taxas, nomeadamente por cada reembolso e por certos cartões (cartões empresariais ou emitidos fora da Europa), segundo os valores indicados na aplicação. As taxas da Mollie já cobradas sobre um pagamento não são devolvidas em caso de reembolso.",
+          "Quando é devido um reembolso a uma cliente (cancelamento dentro dos prazos da tua política, cancelamento da tua parte ou horário já ocupado no momento do pagamento), a Glamia processa-o a partir da tua conta Mollie, o que pressupõe que o teu saldo o cubra. A Glamia recomenda-te que mantenhas na tua conta os valores necessários para os reembolsos futuros. Se o teu saldo não chegar, o reembolso fica à espera de que carregues a tua conta, e os novos sinais ficam em pausa até ele ser feito.",
+          "Continuas responsável pelos preços que fixas, pelas condições de cancelamento e de falta que apresentas às tuas clientes, pelos reembolsos que deves e pelas tuas obrigações fiscais e contabilísticas.",
+          "Os rendimentos que recebes através da Glamia são tributáveis e têm de ser declarados. Em França, tens de os declarar à administração fiscal (impots.gouv.fr) e declarar as tuas contribuições sociais à Urssaf (urssaf.fr; para microempresários: autoentrepreneur.urssaf.fr). Se exerces fora de França, estas obrigações cumprem-se junto das administrações do teu país. Nos termos do artigo 242 bis do Código Geral dos Impostos francês, lembramos-te estas obrigações e, quando a lei o exige (artigos 1649 ter A e seguintes do mesmo código), comunicamos à administração fiscal os valores que recebeste através da Glamia.",
+          "As contestações bancárias são entre ti e a tua cliente. A Glamia entrega-te as provas de que dispõe, nomeadamente as condições aceites pela tua cliente com a data e a hora, para te ajudar a responder. Em caso de contestações repetidas, os sinais podem ser postos em pausa na tua página de marcações.",
+          "Se, na sequência de um reembolso ou de uma contestação relativa a um pagamento recebido na tua conta Mollie através da Glamia, a Glamia tiver de pagar um valor à Mollie por o teu saldo não o cobrir, comprometes-te a reembolsar esse valor à Glamia no prazo de 30 dias."
+        ]
+      },
+      {
+        "titre": "7. Subscrição e faturação",
+        "paragraphes": [
+          "As subscrições pagas são vendidas pela App Store e faturadas pela Apple. As renovações, cancelamentos e reembolsos seguem as regras da Apple e as definições da tua conta App Store, não as nossas.",
+          "Se a tua subscrição for interrompida, a tua conta passa para modo restrito: os teus dados são mantidos, mas algumas funções deixam de estar disponíveis. Avisamos-te antes."
+        ]
+      },
+      {
+        "titre": "8. O Serviço é fornecido tal como está",
+        "paragraphes": [
+          "Fazemos tudo para que o Serviço esteja disponível e seja exato, sem podermos garantir um funcionamento ininterrupto nem isento de erros. Estamos sujeitos a uma obrigação de meios.",
+          "O Serviço depende de terceiros — Apple, Mollie, alojamento, prestador de envio de e-mails, redes móveis. Não respondemos pelas falhas deles, mas fazemos o que estiver razoavelmente ao nosso alcance para limitar o efeito sobre ti."
+        ]
+      },
+      {
+        "titre": "9. A nossa responsabilidade perante ti",
+        "paragraphes": [
+          "Nada nestes termos limita ou exclui a nossa responsabilidade em caso de danos corporais, dolo ou culpa grave, nem nos casos em que a lei o proíbe.",
+          "Com esta ressalva, e na medida permitida por lei:"
+        ],
+        "liste": [
+          "não respondemos por perdas indiretas: lucros cessantes, perda de clientela, danos à imagem, marcações perdidas, poupanças esperadas;",
+          "só respondemos pela perda ou alteração de dados até ao limite da reposição da última cópia de segurança em nosso poder;",
+          "a nossa responsabilidade total, para o conjunto das reclamações surgidas num período de doze meses, está limitada ao valor que nos pagaste nesse período, ou a 100 euros se esse valor for superior."
+        ]
+      },
+      {
+        "titre": "10. O que nos garantes",
+        "paragraphes": [
+          "Garantes-nos contra qualquer reclamação, condenação, coima ou despesa razoável que venhamos a suportar devido à tua utilização do Serviço — em particular uma reclamação de uma das tuas clientes, um incumprimento do RGPD da tua parte, ou uma obrigação fiscal ou de direito do consumo que não tenhas respeitado."
+        ]
+      },
+      {
+        "titre": "11. Propriedade intelectual",
+        "paragraphes": [
+          "O Serviço — a sua conceção, o seu código, a sua marca, os seus conteúdos — pertence à Glamia. Estes termos dão-te o direito de o usar enquanto a tua conta estiver aberta; não transferem qualquer propriedade.",
+          "O que pões na Glamia continua a ser teu: os nomes dos teus serviços, os teus preços, as tuas fotos, as fichas das tuas clientes. Só nos dás a autorização necessária para os mostrar e tratar, de forma a fazer funcionar o Serviço para ti.",
+          "Garantes que tens os direitos sobre as fotos e os textos que publicas, e o consentimento das pessoas identificáveis nas tuas fotos. Se nos for comunicado um conteúdo que viole direitos de terceiros, podemos retirá-lo sem aviso prévio. Para nos comunicar um conteúdo: contact@glamia.pro."
+        ]
+      },
+      {
+        "titre": "12. Suspensão e encerramento da conta",
+        "paragraphes": [
+          "Podes encerrar a tua conta a qualquer momento. Podes exportar o teu ficheiro de clientes antes de saíres, mesmo que a tua subscrição tenha expirado.",
+          "Podemos suspender ou encerrar uma conta que viole estes termos, que ponha em risco outras utilizadoras ou as clientes delas, ou quando a lei o impõe. Sempre que seja razoavelmente possível, avisamos-te primeiro."
+        ]
+      },
+      {
+        "titre": "13. Alterações",
+        "paragraphes": [
+          "Podemos fazer evoluir o Serviço e estes termos. Quando uma alteração afeta substancialmente os teus direitos, informamos-te na aplicação ou por e-mail antes da sua entrada em vigor. Continuar a usar o Serviço depois dessa data equivale a aceitá-la."
+        ]
+      },
+      {
+        "titre": "14. Lei aplicável e tribunal competente",
+        "paragraphes": [
+          "Estes termos regem-se pela lei francesa.",
+          "Qualquer litígio relativo à sua celebração, execução ou interpretação é da competência exclusiva dos tribunais de Paris, incluindo em caso de pluralidade de réus ou de chamamento em garantia. Esta cláusula é celebrada entre profissionais, nos termos do artigo 48 do Código de Processo Civil francês.",
+          "Antes de qualquer ação, comprometemo-nos mutuamente a procurar uma solução amigável: escreve-nos, nós respondemos."
+        ]
+      },
+      {
+        "titre": "15. Contacto",
+        "paragraphes": [
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "confidentialite": {
+    "titre": "Política de privacidade",
+    "maj": "Última atualização: 21 de novembro de 2026",
+    "contact": "Para exerceres os teus direitos, escreve-nos para:",
+    "sections": [
+      {
+        "titre": "1. Quem é responsável pelos teus dados",
+        "paragraphes": [
+          "A Glamia é uma aplicação de gestão de marcações e de receção de pagamentos para profissionais de beleza.",
+          "Coexistem duas situações diferentes, e a distinção importa:",
+          "Quando fazes uma marcação com uma profissional, é ELA quem decide o que regista sobre ti e porquê. Ela é a responsável pelo tratamento. A Glamia atua como sua subcontratante, nos termos do artigo 28.º do RGPD: guardamos e tratamos esses dados segundo as instruções dela, para fazer funcionar a página de marcações e a agenda dela. Um pedido sobre a tua ficha dirige-se primeiro a ela; nós ajudamo-la a responder.",
+          "Quando uma profissional cria uma conta Glamia, a Glamia é responsável pelo tratamento dos dados da conta dela."
+        ]
+      },
+      {
+        "titre": "2. O que recolhemos",
+        "paragraphes": [
+          "Quando fazes uma marcação online, recolhemos:"
+        ],
+        "liste": [
+          "nome próprio e apelido;",
+          "endereço de e-mail;",
+          "número de telemóvel;",
+          "serviços escolhidos, data e hora da marcação;",
+          "comentários e fotos de inspiração que envies, se houver;",
+          "respostas às perguntas que a tua profissional faz antes da marcação."
+        ]
+      },
+      {
+        "titre": "3. Os pagamentos",
+        "paragraphes": [
+          "Se pagares online um sinal ou um pagamento, registamos o valor, o tipo e a data da transação, bem como os identificadores técnicos do pagamento.",
+          "Os dados do teu cartão são introduzidos e processados diretamente pela Mollie B.V., instituição de pagamento autorizada e supervisionada pelo De Nederlandsche Bank, certificada em conformidade com a norma PCI-DSS. Não passam pela Glamia e nunca são guardados nos nossos servidores.",
+          "Quando aceitas as condições de um pagamento online, guardamos a prova dessa aceitação: os textos apresentados, a data e a hora, o teu endereço IP e o tipo de aparelho usado. Esta prova serve apenas para responder a uma eventual contestação do pagamento (interesse legítimo, artigo 6.º, n.º 1, alínea f), do RGPD) e é guardada durante 18 meses após a marcação."
+        ]
+      },
+      {
+        "titre": "4. Porquê, e com que fundamento jurídico",
+        "paragraphes": [
+          "Os teus dados servem apenas para fazer funcionar a marcação: gerir a tua marcação, enviar confirmações e lembretes, processar pagamentos e reembolsos, e permitir que tu e a tua profissional comuniquem sobre a marcação.",
+          "Os nossos fundamentos jurídicos são a execução do serviço que pediste (artigo 6.º, n.º 1, alínea b), do RGPD), as nossas obrigações legais e contabilísticas quanto aos registos de pagamento (alínea c)) e o nosso interesse legítimo em manter o serviço seguro e funcional (alínea f))."
+        ]
+      },
+      {
+        "titre": "5. Não vendemos os teus dados",
+        "paragraphes": [
+          "Não vendemos os teus dados pessoais nem os partilhamos para fins publicitários. Nunca o fizemos.",
+          "Só estão acessíveis à profissional com quem fazes a marcação e aos prestadores técnicos indicados abaixo."
+        ]
+      },
+      {
+        "titre": "6. Quem mais os trata",
+        "paragraphes": [
+          "Recorremos a prestadores estritamente necessários ao funcionamento do serviço:"
+        ],
+        "liste": [
+          "Alojamento: Supabase, em servidores situados na União Europeia.",
+          "Pagamentos: Mollie B.V. (Amesterdão, Países Baixos), para o processamento seguro dos pagamentos.",
+          "Envio dos e-mails (confirmações, lembretes): o nosso prestador de envio de e-mails.",
+          "Notificações: Expo, para avisar a tua profissional no telemóvel dela."
+        ]
+      },
+      {
+        "titre": "7. Onde os teus dados estão alojados",
+        "paragraphes": [
+          "Os teus dados estão alojados na União Europeia.",
+          "Quando é necessária uma transferência para fora da União num dos nossos prestadores, esta assenta numa decisão de adequação ou nas cláusulas contratuais-tipo da Comissão Europeia, e exigimos o mesmo nível de proteção."
+        ]
+      },
+      {
+        "titre": "8. Durante quanto tempo os guardamos",
+        "paragraphes": [
+          "Os dados das tuas marcações são guardados enquanto durar a relação com a tua profissional e depois eliminados nos 12 meses seguintes à tua última marcação.",
+          "Os registos de pagamento e de faturação são guardados durante o tempo exigido pelas nossas obrigações legais e contabilísticas, que pode ser mais longo."
+        ]
+      },
+      {
+        "titre": "9. Os teus direitos",
+        "paragraphes": [
+          "Tens direito de acesso, retificação, apagamento, limitação e portabilidade, bem como o direito de te opores a um tratamento baseado no nosso interesse legítimo. Também podes dar instruções sobre o destino dos teus dados após a tua morte.",
+          "{contact}",
+          "Respondemos no prazo de um mês. Se o pedido disser respeito à tua ficha junto de uma profissional, transmitimo-lo a ela, que é a responsável."
+        ]
+      },
+      {
+        "titre": "10. Os menores",
+        "paragraphes": [
+          "O serviço de marcações não se destina a pessoas com menos de 16 anos, e não recolhemos conscientemente os seus dados. Se achares que foram registados dados de um menor, escreve-nos e eliminamo-los."
+        ]
+      },
+      {
+        "titre": "11. Cookies",
+        "paragraphes": [
+          "O site de marcações Glamia não usa cookies publicitários. São usados apenas cookies técnicos necessários ao funcionamento do serviço."
+        ]
+      },
+      {
+        "titre": "12. Segurança",
+        "paragraphes": [
+          "Os dados são cifrados em trânsito e em repouso. Os acessos estão limitados ao que cada parte do serviço precisa. Os dados de cartão nunca estão na nossa posse. Nenhum sistema é perfeitamente seguro: em caso de violação que afete os teus direitos, informamos sem demora injustificada a autoridade competente e, quando a lei o exige, a ti também."
+        ]
+      },
+      {
+        "titre": "13. Reclamações",
+        "paragraphes": [
+          "Se a nossa resposta não te satisfizer, podes recorrer à Commission nationale de l'informatique et des libertés (CNIL), 3 place de Fontenoy, 75007 Paris, ou à autoridade de proteção de dados do teu país de residência."
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "reserveDescription": "Faz a tua marcação de beleza online",
+    "siteDescription": "Marcação online com a tua profissional de beleza",
+    "titrePro": "%{pro} — %{metiers}",
+    "titreProVille": "%{pro} — %{metiers} em %{ville}",
+    "descriptionPro": "%{prestations} — %{pro}. Marcação online.",
+    "descriptionProVille": "%{prestations} — %{pro}, %{ville}. Marcação online."
+  },
+  "vitrine": {
+    "condAccompagnant": "Acompanhante permitido",
+    "condEnfants": "Crianças aceites",
+    "condHommes": "Homens aceites",
+    "condHandicap": "Acesso para pessoas com mobilidade reduzida",
+    "condParking": "Estacionamento nas proximidades",
+    "condAnimaux": "Animais no local"
+  },
+  "suppression": {
+    "titre": "Eliminar a tua conta Glamia",
+    "maj": "Última atualização: 1 de setembro de 2026",
+    "contact": "Uma pergunta sobre a eliminação? Escreve-nos para:",
+    "sections": [
+      {
+        "titre": "1. Na aplicação, em três passos",
+        "paragraphes": [
+          "A eliminação faz-se diretamente na Glamia, a aplicação de gestão de marcações para profissionais de beleza, editada pela Bloom Studio.",
+          "Abre a aplicação, vai ao separador Definições, desce até «Eliminar a minha conta» e confirma.",
+          "Não precisas de ninguém: a eliminação é imediata, sem passar por nós."
+        ]
+      },
+      {
+        "titre": "2. O que é eliminado, de imediato",
+        "paragraphes": [
+          "A tua conta e as tuas credenciais de acesso.",
+          "O teu perfil profissional: nome, nome de utilizador, morada, horário, foto, mensagem de boas-vindas, link de marcação.",
+          "Todas as tuas clientes, com os contactos, as notas, as fotos e o histórico delas.",
+          "Todas as tuas marcações, passadas e futuras.",
+          "Todos os teus serviços e preços.",
+          "Os dados guardados pela aplicação no teu telemóvel.",
+          "A tua página de marcações deixa logo de funcionar: ninguém mais pode marcar contigo."
+        ]
+      },
+      {
+        "titre": "3. O que é guardado, e porquê",
+        "paragraphes": [
+          "Os registos de faturação e de pagamento são guardados durante o tempo imposto pela lei contabilística e fiscal — dez anos em França. Não temos o direito de os apagar mais cedo.",
+          "Estes registos contêm apenas o necessário para a contabilidade: valores, datas, números de fatura. Não servem para mais nada.",
+          "A tua subscrição, essa, cancela-se onde a fizeste: nas definições da tua conta Google Play ou App Store. Eliminar a conta Glamia não para a cobrança."
+        ]
+      },
+      {
+        "titre": "4. Eliminar apenas uma parte",
+        "paragraphes": [
+          "Podes apagar uma cliente, uma marcação ou um serviço a qualquer momento na aplicação, sem eliminar a tua conta.",
+          "Se quiseres que apaguemos um dado específico, escreve-nos: fazemo-lo em trinta dias."
+        ]
+      },
+      {
+        "titre": "5. Se já não tens acesso à aplicação",
+        "paragraphes": [
+          "Escreve-nos a partir do e-mail da tua conta Glamia a pedir a eliminação. Verificamos que és mesmo tu e depois eliminamos tudo, em trinta dias.",
+          "Se és cliente e queres ser apagada do ficheiro de uma profissional, fala primeiro com ela: é ela quem decide o que guarda sobre ti. Podemos intervir se ela não responder."
+        ]
+      }
+    ]
+  },
+  "majoration": {
+    "titre": "Acréscimo",
+    "ferie": "Feriado",
+    "apresH": "Depois das %{heure}",
+    "avantH": "Antes das %{heure}",
+    "jours": "Este dia da semana",
+    "periode": "Este período",
+    "ceJourFerie": "Neste feriado, aplica-se um acréscimo de %{pct} %.",
+    "leJour": "Neste dia da semana (%{jour}), aplica-se um acréscimo de %{pct} %.",
+    "cettePeriode": "Neste período, aplica-se um acréscimo de %{pct} %."
+  },
+  "parrainage": {
+    "tonCode": "O teu código de recomendação",
+    "pourTonAmie": "%{gain} para a tua amiga",
+    "pourToi": "%{gain} para ti",
+    "explication": "Partilha-o: a tua amiga recebe o presente na primeira visita, e tu a tua recompensa assim que ela vier.",
+    "partager": "Partilhar o meu código",
+    "copie": "Mensagem copiada, cola-a para a tua amiga",
+    "message": "Recomendo-te %{pro} ✨ Com o meu código %{code}, tens %{gain} na tua primeira marcação: %{lien}",
+    "champ": "Tens um código de recomendação?",
+    "champExemple": "SARAH-4K7",
+    "champDetail": "Se uma amiga te deu o código dela, introduz-o aqui.",
+    "offertPar": "%{gain} oferecido por %{prenom} 🎁",
+    "codeInconnu": "Este código não existe nesta profissional.",
+    "cagnotteAppliquee": "Tens %{montant} acumulados com recomendações: são descontados nesta marcação 🎉",
+    "recompenseAppliquee": "A tua recompensa de recomendação aplica-se: %{gain} nesta marcação 🎉",
+    "badge": "RECOMENDAÇÃO",
+    "grace": "graças a %{prenom}",
+    "tamponOffert": "Um carimbo oferecido",
+    "soinOffert": "Um serviço oferecido",
+    "pourTonAmieSeul": "para a tua amiga",
+    "pourToiSeul": "para ti, por cada amiga que vier",
+    "partagerCourt": "Partilhar",
+    "copieCourt": "Copiado",
+    "pourToiCourt": "para ti"
+  },
+  "retourMollie": {
+    "verification": "Estamos a verificar o teu pagamento",
+    "verificationTexte": "Só uns segundos. Não feches esta página.",
+    "echecTitre": "O pagamento não foi concluído",
+    "echecTexte": "Nada foi cobrado e a tua marcação não foi feita.",
+    "recommencer": "Recomeçar a minha marcação",
+    "refuseTitre": "Este horário acabou de ser marcado",
+    "refuseTexte": "Alguém marcou este horário durante o teu pagamento. O teu pagamento vai ser-te reembolsado na totalidade, taxa incluída.",
+    "autreCreneau": "Escolher outro horário",
+    "longTitre": "O teu pagamento está em curso",
+    "longTexte": "O teu banco ainda não respondeu. Se o pagamento for aceite, a tua marcação fica feita e recebes um e-mail de confirmação. Caso contrário, nada é cobrado.",
+    "acompteDeduit": "O sinal é descontado do preço do teu serviço. Também recebes um e-mail de confirmação.",
+    "payeTitre": "Pagamento recebido",
+    "paye": "Pago",
+    "merciPaiement": "Obrigada, o teu pagamento chegou à tua profissional."
+  },
+  "lienAcompte": {
+    "titre": "O teu sinal para a tua marcação",
+    "bonjour": "Olá %{prenom},",
+    "chez": "Com %{pro}",
+    "acompte": "Sinal",
+    "frais": "Taxa de marcação",
+    "total": "A pagar agora",
+    "valable": "Link válido até %{date}",
+    "payer": "Pagar %{somme}",
+    "case": "Assinala a caixa para continuar",
+    "paiementInjoignable": "Não foi possível abrir o pagamento. Tenta outra vez daqui a pouco.",
+    "payeTitre": "O teu sinal está pago",
+    "payeTexte": "A tua marcação está confirmada. Vais receber a confirmação do pagamento por e-mail.",
+    "expireTitre": "Este link já não é válido",
+    "expireTexte": "Pede um novo link a %{pro}.",
+    "annuleTitre": "Esta marcação foi cancelada",
+    "annuleTexte": "Já não há nada a pagar.",
+    "fermeTitre": "O pagamento online não está disponível",
+    "fermeTexte": "Contacta %{pro} para pagares o teu sinal.",
+    "inconnuTitre": "Link não encontrado",
+    "inconnuTexte": "Verifica o link que recebeste ou pede um novo.",
+    "verification": "Estamos a verificar o teu pagamento",
+    "verificationTexte": "Só uns segundos. Não feches esta página.",
+    "echecTitre": "O pagamento não foi concluído",
+    "echecTexte": "Nada foi cobrado. Podes tentar outra vez.",
+    "reessayer": "Tentar outra vez",
+    "fourni": "Pagamento seguro fornecido pela Mollie BV"
+  },
+  "conditionsClientes": {
+    "titre": "Condições aplicáveis às clientes",
+    "maj": "Última atualização: 21 de novembro de 2026",
+    "contact": "Contacto Glamia:",
+    "sections": [
+      {
+        "titre": "1. Objeto e papel de cada parte",
+        "paragraphes": [
+          "As presentes condições aplicam-se a qualquer marcação que faças numa página de marcações Glamia. A marcação é celebrada diretamente entre ti e a profissional de beleza por conta própria cujo nome consta da página de marcações (a «profissional»). A profissional vende o serviço, fixa o preço e as condições, e presta-o.",
+          "A Glamia fornece a ferramenta de marcação online: a página de marcações, os lembretes e, quando a profissional o propõe, o pagamento online. A Glamia não é parte no contrato de prestação do serviço e não vende o serviço."
+        ]
+      },
+      {
+        "titre": "2. Pagamento",
+        "paragraphes": [
+          "Quando a profissional pede um sinal ou um pagamento online, pagas diretamente à profissional. O pagamento é processado pela Mollie B.V., Keizersgracht 126, 1015 CW Amsterdam, Países Baixos, instituição de pagamento autorizada e supervisionada pelo De Nederlandsche Bank. Os fundos são transferidos para a conta da profissional: a Glamia nunca detém os teus fundos.",
+          "Ao valor pago pode acrescer uma taxa de marcação. O seu valor é-te indicado antes do pagamento."
+        ]
+      },
+      {
+        "titre": "3. Cancelamento e reembolso",
+        "paragraphes": [
+          "As condições de cancelamento são fixadas pela profissional. São-te comunicadas antes do pagamento e repetidas na caixa que assinalas para as aceitar.",
+          "O reembolso é-te devido pela profissional quando as condições de cancelamento dela o preveem ou quando é ela própria a cancelar a marcação. A Glamia processa esse reembolso por conta da profissional, a partir da conta de pagamento dela. A taxa de marcação não é reembolsada, quer o cancelamento seja teu quer da profissional. Única exceção: se o teu pagamento for concluído quando o horário já não está disponível, és reembolsada na totalidade, taxa de marcação incluída."
+        ]
+      },
+      {
+        "titre": "4. Reclamações",
+        "paragraphes": [
+          "Qualquer questão relativa à tua marcação, a um atraso, ao serviço ou a um reembolso deve ser dirigida em primeiro lugar à profissional, cujos contactos constam da página de marcações dela e dos e-mails que recebeste.",
+          "Para qualquer dificuldade relacionada com o funcionamento da página de marcações, podes contactar a Glamia.",
+          "{contact}"
+        ]
+      },
+      {
+        "titre": "5. Dados pessoais",
+        "paragraphes": [
+          "Os teus contactos são transmitidos à profissional para a gestão da tua marcação. O seu tratamento está descrito na {confidentialite}."
+        ]
+      }
+    ],
+    "pour": "Estas condições destinam-se às clientes que fazem uma marcação com uma profissional de beleza numa página de marcações Glamia. As profissionais que usam a Glamia estão sujeitas aos termos e condições de utilização da Glamia."
+  },
+  "pageLegale": {
+    "editeur": {
+      "titre": "Quem edita a Glamia",
+      "qui": "A Glamia é editada por %{nom}, empresária em nome individual (EI), nome comercial %{commercial}.",
+      "adresse": "Morada",
+      "contact": "Contacto",
+      "publication": "Responsável pela publicação: %{nom}.",
+      "tva": "IVA não aplicável, artigo 293 B do Código Geral dos Impostos francês.",
+      "hebergement": "Alojamento do site: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, Estados Unidos. Os dados estão alojados na União Europeia."
+    },
+    "retour": "Voltar ao site Glamia",
+    "slogan": "Glamia, a app das profissionais de beleza por conta própria"
+  },
+  "lienJour": {
+    "titre": "Pagar o teu serviço",
+    "prestation": "Serviço",
+    "dejaRegle": "Já pago (sinal)",
+    "frais": "Taxa de marcação",
+    "total": "Total",
+    "valable": "Link válido até %{date} à meia-noite.",
+    "payeTitre": "O teu serviço está pago",
+    "payeTexte": "Obrigada! Vais receber a confirmação do pagamento por e-mail.",
+    "fermeTexte": "Contacta %{pro} para pagares o teu serviço."
+  }
+}
