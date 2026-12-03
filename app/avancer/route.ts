@@ -62,6 +62,24 @@ const TEXTES = {
     deja: 'Questo appuntamento è già stato anticipato.', prise: 'Questo posto è appena stato preso. Il tuo appuntamento non è cambiato.',
     annule: 'Questo appuntamento è stato annullato.', inconnu: 'Questo link non funziona più.',
   },
+  de: {
+    titre: 'Deinen Termin vorziehen',
+    actuel: (pro: string, q: string) => `Dein Termin bei ${pro} ist am <strong>${q}</strong>.`,
+    nouveau: (q: string) => `Ein früherer Termin ist frei geworden: <strong>${q}</strong>.`,
+    question: 'Möchtest du ihn auf diesen Tag vorziehen?', bouton: 'Ich ziehe meinen Termin vor', garder: 'Ich behalte meinen Termin',
+    fait: (q: string) => `Erledigt: Dein Termin ist jetzt am <strong>${q}</strong>. Du bekommst eine Bestätigung per E-Mail.`,
+    deja: 'Dieser Termin wurde schon vorgezogen.', prise: 'Dieser Termin ist gerade vergeben worden. Dein Termin bleibt, wie er ist.',
+    annule: 'Dieser Termin wurde abgesagt.', inconnu: 'Dieser Link funktioniert nicht mehr.',
+  },
+  pt: {
+    titre: 'Antecipar a tua marcação',
+    actuel: (pro: string, q: string) => `A tua marcação com ${pro} está prevista para <strong>${q}</strong>.`,
+    nouveau: (q: string) => `Ficou livre um horário mais cedo: <strong>${q}</strong>.`,
+    question: 'Queres antecipá-la para esta data?', bouton: 'Antecipo a minha marcação', garder: 'Mantenho a minha data',
+    fait: (q: string) => `Feito: a tua marcação passou para <strong>${q}</strong>. Vais receber um e-mail de confirmação.`,
+    deja: 'Esta marcação já foi antecipada.', prise: 'Este horário acabou de ser ocupado. A tua marcação não mudou.',
+    annule: 'Esta marcação foi cancelada.', inconnu: 'Este link já não funciona.',
+  },
 } as const
 type Langue = keyof typeof TEXTES
 
@@ -77,9 +95,12 @@ function page(langue: Langue, contenu: string, statut = 200) {
 /** « jeudi 15 octobre à 14:00 » — heure murale posée sur UTC, comme partout. */
 function quand(iso: string, langue: Langue, pays: string | null): string {
   const d = new Date(iso)
-  const jour = d.toLocaleDateString(etiquetteDe(langue, pays), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
-  const heure = d.toLocaleTimeString(etiquetteDe(langue, pays), { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
-  return `${jour} ${langue === 'fr' ? 'à' : langue === 'es' ? 'a las' : langue === 'it' ? 'alle' : 'at'} ${heure}`
+  // Allemand et portugais (3 déc. 2026) : leur format est posé ici, etiquetteDe ne les connaît pas encore.
+  const loc = langue === 'de' ? 'de-DE' : langue === 'pt' ? 'pt-PT' : etiquetteDe(langue, pays)
+  const jour = d.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+  const heure = d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
+  if (langue === 'de') return `${jour} um ${heure} Uhr`
+  return `${jour} ${langue === 'fr' ? 'à' : langue === 'es' ? 'a las' : langue === 'it' ? 'alle' : langue === 'pt' ? 'às' : 'at'} ${heure}`
 }
 
 async function lire(url: URL) {
@@ -93,7 +114,7 @@ async function lire(url: URL) {
   const { data: place } = await supabaseAdmin.from('desistement_places').select('jour, debut_min').eq('id', envoi.place_id).maybeSingle()
   const { data: rdv } = await supabaseAdmin.from('rendez_vous').select('id, date, duree, statut, nb_decalages, cliente_id, techniques, praticienne_id').eq('id', envoi.rdv_id).maybeSingle()
   if (!pro || !place || !rdv) return null
-  const langue: Langue = pro.langue === 'en' || pro.langue === 'es' || pro.langue === 'it' ? pro.langue : 'fr'
+  const langue: Langue = pro.langue === 'en' || pro.langue === 'es' || pro.langue === 'it' || pro.langue === 'de' || pro.langue === 'pt' ? pro.langue : 'fr'
   const nouvelle = `${place.jour}T${minToTime(place.debut_min)}:00.000Z`
   return { envoi, pro, place, rdv, langue, pays: (pro.pays as string | null) ?? null, nomPro: echapper((pro.pseudo || pro.prenom || 'Glamia') as string), nouvelle, requete: url.search }
 }

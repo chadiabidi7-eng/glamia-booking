@@ -20,7 +20,7 @@ import { nomSoinAffiche } from '@/lib/catalogue-affiche'
 
 type Prestation = { nom: string; prix: number | null; duree: number | null; aPartir: boolean }
 
-const SUIVI = /^(d[ée]pose|retrait|retirada|removal|rimozione)$/i
+const SUIVI = /^(d[ée]pose|retrait|retirada|removal|rimozione|ablösen|remoção)$/i
 
 function prestations(data: unknown, langue: string | null, max = 30): Prestation[] {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return []
@@ -56,6 +56,10 @@ const MOTS = {
     intro: 'Reserva en línea a cualquier hora: elige tu servicio y un horario disponible.' },
   it: { prestations: 'Servizi', avis: 'recensioni', aPartir: 'da', min: 'min', reserver: 'Prenota online', ville: 'Tutte le professioniste della bellezza a', avisTitre: 'Recensioni delle clienti', a: 'a',
     intro: 'Prenota online a qualsiasi ora: scegli il trattamento e un orario disponibile.' },
+  de: { prestations: 'Leistungen', avis: 'Bewertungen', aPartir: 'ab', min: 'Min.', reserver: 'Online buchen', ville: 'Alle Beauty-Expertinnen in', avisTitre: 'Bewertungen von Kundinnen', a: 'in',
+    intro: 'Buche online, rund um die Uhr: Wähl deine Behandlung und einen freien Termin.' },
+  pt: { prestations: 'Serviços', avis: 'avaliações', aPartir: 'a partir de', min: 'min', reserver: 'Marcar online', ville: 'Todas as profissionais de beleza em', avisTitre: 'Avaliações das clientes', a: 'em',
+    intro: 'Marca online, a qualquer hora: escolhe o teu serviço e um horário livre.' },
 } as const
 
 type Avis = { auteur: string; note: number; texte: string; date: string; importe: boolean }
@@ -77,11 +81,11 @@ export default function FicheServeur({ slug, nom, langue, metiers, ville, pays, 
   /** La page de sa ville dans la recherche, quand elle existe (13 oct. 2026). */
   lienVille?: { nom: string; url: string } | null
 }) {
-  const L = langue === 'en' || langue === 'es' || langue === 'it' ? langue : 'fr'
+  const L = langue === 'en' || langue === 'es' || langue === 'it' || langue === 'de' || langue === 'pt' ? langue : 'fr'
   const M = MOTS[L]
   const liste = prestations(catalogue, langue)
   const monnaie = (devise || 'EUR').toUpperCase()
-  const format = new Intl.NumberFormat(L === 'en' ? 'en-GB' : L === 'es' ? 'es-ES' : L === 'it' ? 'it-IT' : 'fr-FR', { style: 'currency', currency: monnaie, maximumFractionDigits: 2 })
+  const format = new Intl.NumberFormat(L === 'en' ? 'en-GB' : L === 'es' ? 'es-ES' : L === 'it' ? 'it-IT' : L === 'de' ? 'de-DE' : L === 'pt' ? 'pt-PT' : 'fr-FR', { style: 'currency', currency: monnaie, maximumFractionDigits: 2 })
   const url = `https://booking.glamia.pro/reserve/${slug}`
 
   // Les données structurées : un salon de beauté, sa ville, sa note, ses prestations.
@@ -126,7 +130,7 @@ export default function FicheServeur({ slug, nom, langue, metiers, ville, pays, 
       {/* UNE PHRASE QUI DIT CE QUE LA CLIENTE CHERCHE (25 oct. 2026) : son
           métier et sa ville en toutes lettres, comme on les tape dans Google. */}
       <p style={{ margin: '10px 0 0' }}>
-        {metiers ? `${nom} : ${L === 'en' ? metiers : metiers.toLowerCase()}${ville ? ` ${M.a} ${ville}` : ''}. ` : ''}{M.intro}
+        {metiers ? `${nom} : ${L === 'en' || L === 'de' ? metiers : metiers.toLowerCase()}${ville ? ` ${M.a} ${ville}` : ''}. ` : ''}{M.intro}
       </p>
       {note && <p style={{ margin: '6px 0 0' }}>★ {note.note.toFixed(1).replace('.', L === 'en' ? '.' : ',')} · {note.nombre} {M.avis}</p>}
       {bio && <p style={{ margin: '12px 0 0', whiteSpace: 'pre-line' }}>{bio}</p>}

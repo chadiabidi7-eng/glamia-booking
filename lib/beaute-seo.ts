@@ -12,7 +12,7 @@ import { SITE_RESA, siteRecherche } from '@/lib/site-recherche'
 // Google : une page vide est un mauvais signal pour tout le site.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const LOCALE_OG: Record<Langue, string> = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES', it: 'it_IT' }
+const LOCALE_OG: Record<Langue, string> = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES', it: 'it_IT', de: 'de_DE', pt: 'pt_PT' }
 
 /** Les métiers les plus présents d'abord. */
 function metiersFrequents(pros: ProTrouvee[], max: number): Metier[] {
@@ -21,10 +21,10 @@ function metiersFrequents(pros: ProTrouvee[], max: number): Metier[] {
   return [...n.entries()].sort((a, b) => b[1] - a[1]).slice(0, max).map(([m]) => m)
 }
 
-/** « Manucure, cils, coiffure » : la première en majuscule, les suivantes en minuscule (en français et en espagnol). */
+/** « Manucure, cils, coiffure » : la première en majuscule, les suivantes en minuscule (sauf en anglais et en allemand, où les noms gardent leur majuscule). */
 function listeMetiers(ms: Metier[], langue: Langue): string {
   const noms = ms.map(m => TEXTES[langue].metiers[m])
-  return noms.map((n, i) => (i === 0 || langue === 'en' ? n : n.toLowerCase())).join(', ')
+  return noms.map((n, i) => (i === 0 || langue === 'en' || langue === 'de' ? n : n.toLowerCase())).join(', ')
 }
 
 /**

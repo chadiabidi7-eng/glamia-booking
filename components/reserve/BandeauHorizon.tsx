@@ -13,7 +13,7 @@
 import { Info } from 'lucide-react'
 import { langueActuelle, traduire } from '@/lib/i18n'
 
-const LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT' }
+const LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT', de: 'de-DE', pt: 'pt-PT' }
 
 /** Le mois affiché (année, mois 0-11) contient-il des jours après la limite ? */
 export function moisAtteintLimite(annee: number, mois: number, dernier: string | null): boolean {
