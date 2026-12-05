@@ -17,7 +17,7 @@ import { SITE_RESA } from '@/lib/site-recherche'
 // pas à chaque visite : la base n'a que 60 places de connexion.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type ProReferencee = { nom: string; metier: string; ville: string; url: string }
+export type ProReferencee = { nom: string; metier: string; ville: string; url: string; pays: string | null }
 
 const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
 
@@ -33,7 +33,7 @@ export const prosReferencees = unstable_cache(async (): Promise<ProReferencee[]>
   const maintenant = new Date().toISOString()
   const { data, error } = await admin
     .from('profiles')
-    .select('slug, pseudo, prenom, nom, specialite, categorie_autre_nom, ville, ville_affichee, adresse_publique, langue')
+    .select('slug, pseudo, prenom, nom, specialite, categorie_autre_nom, ville, ville_affichee, adresse_publique, langue, pays')
     .not('slug', 'is', null)
     .neq('compte_test', true)
     .eq('referencement_google', true)
@@ -48,7 +48,8 @@ export const prosReferencees = unstable_cache(async (): Promise<ProReferencee[]>
       const premier = typeof p.specialite === 'string' ? p.specialite.split('·')[0].trim() : ''
       const metier = premier ? nomSpecialiteAffiche(premier, p.categorie_autre_nom ?? null, p.langue ?? null) : ''
       const ville = villeCourte(p.ville_affichee) || villeCourte(p.ville) || villeCourte(p.adresse_publique)
-      return { nom, metier, ville, url: `${SITE_RESA}/reserve/${p.slug}` }
+      // Le pays : glamia.pro montre, dans chaque langue, les pros des pays de cette langue (5 déc. 2026).
+      return { nom, metier, ville, url: `${SITE_RESA}/reserve/${p.slug}`, pays: typeof p.pays === 'string' ? p.pays : null }
     })
     .filter(p => p.nom)
     .sort((a, b) => a.ville.localeCompare(b.ville, 'fr') || a.nom.localeCompare(b.nom, 'fr'))
