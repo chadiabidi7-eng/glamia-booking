@@ -16,6 +16,8 @@
 // main ne met pas toujours l'accent.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import catalogueNoms from '@/lib/catalogue-noms.json';
+
 /** Un fichier par spécialité, et tous les noms qui y mènent. */
 const NOMS: Record<string, string[]> = {
   'manicure.svg':                  ['Manucure', 'Manicure', 'Manicura'],
@@ -40,6 +42,20 @@ const aplatir = (s: string) =>
 const PAR_NOM: Record<string, string> = {};
 for (const [fichier, noms] of Object.entries(NOMS)) {
   for (const nom of noms) PAR_NOM[aplatir(nom)] = fichier;
+}
+// LES SIX LANGUES DE L'APP (5 déc. 2026) : l'italien, l'allemand et le portugais manquaient
+// (« Ciglia », « Maniküre », « Sobrancelhas ») — la page montrait une lettre au lieu du dessin.
+// Les noms viennent du catalogue de l'app ; la clé du catalogue donne le dessin.
+const FICHIER_DE: Record<string, string> = {
+  manucure: 'manicure.svg', pedicure: 'pedicure.svg', cils: 'cils.svg', coiffure: 'coiffure.svg',
+  massage: 'massage.svg', sourcils: 'sourcils.svg', epilation: 'epilation.svg', maquillage: 'maquillage.svg',
+  maquillageSemi: 'maquillage_semi_permanent.svg', soinVisage: 'soin_visage.svg', bronzage: 'bronzage.svg',
+  soinDentaire: 'soin_dentaire.svg', autre: 'autre.svg',
+};
+for (const c of (catalogueNoms as { categories: { cle: string; noms?: Record<string, string> }[] }).categories) {
+  const fichier = FICHIER_DE[c.cle];
+  if (!fichier) continue;
+  for (const nom of Object.values(c.noms ?? {})) if (!PAR_NOM[aplatir(nom)]) PAR_NOM[aplatir(nom)] = fichier;
 }
 
 type Props = {
