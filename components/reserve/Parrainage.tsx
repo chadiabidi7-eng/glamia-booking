@@ -99,7 +99,7 @@ export function ChampCodeParrainage({ proId, valeur, onChange, verifie, onVerifi
     try {
       const r = await fetch('/api/parrainage/verifier', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pro_id: proId, code }) })
       const d = await r.json()
-      if (d?.ok) { onVerifie({ code: d.code, prenom: d.prenom, gain: d.gain }); setEtat('rien') }
+      if (d?.ok) { onChange(d.code); onVerifie({ code: d.code, prenom: d.prenom, gain: d.gain }); setEtat('rien') }
       else { onVerifie(null); setEtat('faux') }
     } catch { onVerifie(null); setEtat('rien') }
   }
@@ -111,7 +111,7 @@ export function ChampCodeParrainage({ proId, valeur, onChange, verifie, onVerifi
         <input
           type="text" value={valeur} autoCapitalize="characters" autoComplete="off" spellCheck={false}
           placeholder={traduire('parrainage.champExemple')}
-          onChange={e => { onChange(e.target.value.toUpperCase()); if (verifie) onVerifie(null); setEtat('rien') }}
+          onChange={e => { onChange(e.target.value.toUpperCase().replace(/\s+/g, '')); if (verifie) onVerifie(null); setEtat('rien') }}
           onBlur={e => verifier(e.target.value)}
           style={{ ...styleInput, letterSpacing: 1, fontWeight: 700, borderColor: rose, ...(verifie ? { background: '#FFF7FA' } : {}) }}
         />

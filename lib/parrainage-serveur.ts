@@ -51,11 +51,24 @@ export function appliquerGain(prix: number, g: Gain): number {
 }
 
 /** La cliente qui porte ce code chez cette pro. */
+// LE CODE SE TAPE SANS SE SOUCIER DU TIRET (Chadi, 5 déc. 2026) : « sarah4k7 », « SARAH 4K7 »
+// et « SARAH-4K7 » trouvent la même amie. Les codes de la base sont le prénom en lettres, un
+// tiret, puis 3 signes (5 dans le cas de secours) : on remet le tiret aux deux places possibles.
+export function formesDuCode(code: string): string[] {
+  const brut = code.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '')
+  if (brut.length < 4 || brut.length > 20) return []
+  const formes = new Set<string>()
+  for (const n of [3, 5]) if (brut.length > n) formes.add(`${brut.slice(0, -n)}-${brut.slice(-n)}`)
+  return [...formes]
+}
+
 export async function ambassadriceDuCode(proId: string, code: string) {
-  if (!code || code.length > 20) return null
-  const { data } = await supabaseAdmin.from('clientes').select('id, prenom')
-    .eq('pro_id', proId).ilike('code_parrainage', code.replace(/[%_]/g, '')).limit(1).maybeSingle()
-  return data as { id: string; prenom: string | null } | null
+  const formes = formesDuCode(code)
+  if (!formes.length) return null
+  const { data } = await supabaseAdmin.from('clientes').select('id, prenom, code_parrainage')
+    .eq('pro_id', proId).in('code_parrainage', formes).limit(1).maybeSingle()
+  if (!data) return null
+  return { id: data.id as string, prenom: (data.prenom as string | null) ?? null, code: data.code_parrainage as string }
 }
 
 /**

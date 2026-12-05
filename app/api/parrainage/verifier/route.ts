@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     if (!config) return NextResponse.json({ ok: false })
     const amb = await ambassadriceDuCode(pro_id, propre)
     if (!amb) return NextResponse.json({ ok: false })
-    return NextResponse.json({ ok: true, code: propre, prenom: amb.prenom ?? '', gain: config.filleule })
+    return NextResponse.json({ ok: true, code: amb.code, prenom: amb.prenom ?? '', gain: config.filleule })
   } catch {
     return NextResponse.json({ ok: false })
   }
