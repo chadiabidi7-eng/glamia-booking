@@ -40,6 +40,15 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(`https://glamia.pro${pathname}${search}`, 308)
   }
 
+  // LA PAGE DES CARTES CADEAUX (3.4, 6 déc. 2026) : /<pro>/cadeau, et le même
+  // mot dans la langue de la pro (/gift, /regalo, /geschenk, /presente), avec
+  // ou sans « /reserve/ ». L'adresse tapée reste dans la barre ; la page servie
+  // est toujours /reserve/<pro>/cadeau.
+  const cadeau = /^\/(?:reserve\/)?([a-z0-9_.-]+)\/(cadeau|gift|regalo|geschenk|presente)\/?$/i.exec(pathname)
+  if (cadeau && !PAGES_DU_SITE.has(cadeau[1].toLowerCase()) && !(pathname.startsWith('/reserve/') && cadeau[2].toLowerCase() === 'cadeau' && !pathname.endsWith('/'))) {
+    return NextResponse.rewrite(new URL(`/reserve/${cadeau[1]}/cadeau${search}`, req.url))
+  }
+
   // LES LIENS SANS « /reserve/ » (15 oct. 2026). Les mails de modification et
   // d'annulation envoyaient « booking.glamia.pro/<page> » : page introuvable.
   // Ils sont corrigés ; ceux déjà partis mènent maintenant à la page de la pro.

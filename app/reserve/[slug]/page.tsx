@@ -17,6 +17,7 @@ import { formatPrix, symboleDevise } from '@/lib/devise';
 import { conditionsAffichees, quandLAdresse } from '@/lib/vitrine';
 import Vitrine, { EnTeteVitrine, TexteReplie } from '@/components/reserve/Vitrine';
 import CarteFidelite from '@/components/reserve/CarteFidelite';
+import BlocOffrir from '@/components/cadeau/BlocOffrir';
 import {
   generateSlots, isDayBlocked, isDayWorking, timeToMin, minToTime,
   type CreneauBloque, type HorairesHebdo, type HorairesSpecifiques, type Slot, dernierJourReservable, horizonDe,
@@ -4005,6 +4006,7 @@ export default function ReservationPage() {
               reglement={aReglement ? vitrine?.reglement ?? null : null}
               ouvrirPhotos={(photos, index) => setVisionneuse({ photos, index })}
               onReserver={() => { const champ = document.getElementById('champ-telephone'); champ?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => champ?.focus(), 450) }}
+              avantSoins={typeof slug === 'string' ? <BlocOffrir slug={slug} /> : null}
               couleurPage={vitrine?.style?.page ?? null}
               couleurBouton={vitrine?.style?.page ?? null}
               texteBouton={vitrine?.style?.texte ?? null}

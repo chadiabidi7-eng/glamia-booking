@@ -242,6 +242,8 @@ export default function Vitrine(props: {
   sansEntete?: boolean
   /** Le bouton fixe n'apparaît qu'après ce défilement, en pixels (le numéro est alors hors de vue). */
   boutonApresDefilement?: number
+  /** Juste avant les soins : le bloc « Offrir une carte cadeau » (3.4), quand la vente est ouverte. */
+  avantSoins?: ReactNode
 }) {
   const ACCENT = props.couleurPage || ROSE
   const ACCENT_TEXTE = lisibleSurBlanc(ACCENT)
@@ -362,6 +364,9 @@ export default function Vitrine(props: {
           <p style={{ margin: 0, whiteSpace: 'pre-line', fontSize: 14, lineHeight: 1.55, color: '#4b5563' }}>{props.bio}</p>
         </Bloc>
       )}
+
+      {/* 2 bis. OFFRIR UNE CARTE CADEAU (3.4) : sous la bio, avant les soins. */}
+      {props.avantSoins}
 
       {/* 3. LES SOINS */}
       {nbSoins > 0 && (
