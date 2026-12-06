@@ -56,6 +56,30 @@ const EXEMPLES: Record<string, string> = {
   HR: '091 234 5678',
   BG: '087 123 4567',
 
+  MC: '06 12 34 56 78',
+  NC: '75 12 34',
+  PF: '87 12 34 56',
+  WF: '82 12 34',
+
+  // Afrique de l'Ouest et centrale, océan Indien, Caraïbes (4 déc. 2026 : manquaient)
+  SN: '77 123 45 67',
+  CI: '07 12 34 56 78',
+  TG: '90 12 34 56',
+  BJ: '01 97 12 34 56',
+  BF: '70 12 34 56',
+  CM: '6 71 23 45 67',
+  GA: '06 12 34 56',
+  CD: '081 234 5678',
+  MG: '032 12 345 67',
+  MU: '5251 2345',
+  HT: '34 12 3456',
+  DO: '(809) 234-5678',
+
+  // Moyen-Orient et Asie (4 déc. 2026 : manquaient)
+  AE: '050 123 4567',
+  TR: '0532 123 45 67',
+  TH: '081 234 5678',
+
   // Afrique du Nord
   MA: '06 12 34 56 78',
   DZ: '05 12 34 56 78',

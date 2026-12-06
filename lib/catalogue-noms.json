@@ -1,5 +1,5 @@
 {
-  "_source": "Généré depuis Glamia-3.0 : constants/prestations.ts et locales/{fr,en,es,it}.json (clé « catalogue »). Ne pas modifier à la main.",
+  "_source": "Généré depuis Glamia-3.0 (de/pt ajoutés depuis Glamia-iOS-3.4, 5 déc. 2026) : constants/prestations.ts et locales/{fr,en,es,it,de,pt}.json (clé « catalogue »). Ne pas modifier à la main.",
   "categories": [
     {
       "cle": "manucure",
@@ -12,7 +12,9 @@
             "fr": "Vernis semi-permanent",
             "en": "Gel polish",
             "es": "Esmalte semipermanente",
-            "it": "Semipermanente"
+            "it": "Semipermanente",
+            "de": "Shellac / UV-Lack",
+            "pt": "Verniz gel"
           }
         },
         {
@@ -22,7 +24,9 @@
             "fr": "Manucure simple",
             "en": "Classic manicure",
             "es": "Manicura clásica",
-            "it": "Manicure classica"
+            "it": "Manicure classica",
+            "de": "Maniküre klassisch",
+            "pt": "Manicure simples"
           }
         },
         {
@@ -32,7 +36,9 @@
             "fr": "Pose capsules gel",
             "en": "Gel tips",
             "es": "Uñas de gel con tips",
-            "it": "Ricostruzione con tip in gel"
+            "it": "Ricostruzione con tip in gel",
+            "de": "Gelnägel mit Tips",
+            "pt": "Unhas de gel com tips"
           }
         },
         {
@@ -42,7 +48,9 @@
             "fr": "Pose demi-capsules",
             "en": "Half tips",
             "es": "Medios tips",
-            "it": "Applicazione mezze tip"
+            "it": "Applicazione mezze tip",
+            "de": "Halbe Tips",
+            "pt": "Meias tips"
           }
         },
         {
@@ -52,7 +60,9 @@
             "fr": "Babyboomer",
             "en": "Baby boomer",
             "es": "Babyboomer",
-            "it": "Baby boomer"
+            "it": "Baby boomer",
+            "de": "Baby Boomer",
+            "pt": "Baby boomer"
           }
         },
         {
@@ -62,7 +72,9 @@
             "fr": "Réparation ongle cassé",
             "en": "Broken nail repair",
             "es": "Reparación de uña rota",
-            "it": "Riparazione unghia rotta"
+            "it": "Riparazione unghia rotta",
+            "de": "Reparatur abgebrochener Nagel",
+            "pt": "Reparação de unha partida"
           }
         },
         {
@@ -72,7 +84,9 @@
             "fr": "Remplissage gel",
             "en": "Gel infill",
             "es": "Relleno de gel",
-            "it": "Refill gel"
+            "it": "Refill gel",
+            "de": "Auffüllen Gel (Refill)",
+            "pt": "Manutenção de gel (refill)"
           }
         },
         {
@@ -82,7 +96,9 @@
             "fr": "Nail art simple",
             "en": "Simple nail art",
             "es": "Nail art sencillo",
-            "it": "Nail art semplice"
+            "it": "Nail art semplice",
+            "de": "Nail Art einfach",
+            "pt": "Nail art simples"
           }
         },
         {
@@ -92,7 +108,9 @@
             "fr": "Nail art élaboré",
             "en": "Detailed nail art",
             "es": "Nail art elaborado",
-            "it": "Nail art elaborata"
+            "it": "Nail art elaborata",
+            "de": "Nail Art aufwendig",
+            "pt": "Nail art elaborada"
           }
         },
         {
@@ -102,7 +120,9 @@
             "fr": "French semi-permanent",
             "en": "Gel French",
             "es": "Francesa semipermanente",
-            "it": "French semipermanente"
+            "it": "French semipermanente",
+            "de": "French Shellac",
+            "pt": "Francesinha em verniz gel"
           }
         },
         {
@@ -112,7 +132,9 @@
             "fr": "Gainage / renforcement",
             "en": "Overlay / strengthening",
             "es": "Refuerzo / endurecido",
-            "it": "Copertura in gel / rinforzo"
+            "it": "Copertura in gel / rinforzo",
+            "de": "Gelverstärkung",
+            "pt": "Reforço em gel"
           }
         },
         {
@@ -122,7 +144,9 @@
             "fr": "Dépose",
             "en": "Soak-off",
             "es": "Retirada",
-            "it": "Rimozione"
+            "it": "Rimozione",
+            "de": "Ablösen",
+            "pt": "Remoção"
           }
         }
       ],
@@ -130,7 +154,9 @@
         "fr": "Manucure",
         "en": "Manicure",
         "es": "Manicura",
-        "it": "Manicure"
+        "it": "Manicure",
+        "de": "Maniküre",
+        "pt": "Manicure"
       }
     },
     {
@@ -144,7 +170,9 @@
             "fr": "Vernis semi-permanent",
             "en": "Gel polish",
             "es": "Esmalte semipermanente",
-            "it": "Semipermanente"
+            "it": "Semipermanente",
+            "de": "Shellac / UV-Lack",
+            "pt": "Verniz gel"
           }
         },
         {
@@ -154,7 +182,9 @@
             "fr": "Beauté des pieds",
             "en": "Full pedicure",
             "es": "Belleza de pies",
-            "it": "Pedicure estetico"
+            "it": "Pedicure estetico",
+            "de": "Fußpflege",
+            "pt": "Pedicure estética"
           }
         },
         {
@@ -164,7 +194,9 @@
             "fr": "Reconstruction ongle",
             "en": "Nail reconstruction",
             "es": "Reconstrucción de uña",
-            "it": "Ricostruzione unghia"
+            "it": "Ricostruzione unghia",
+            "de": "Nagelrekonstruktion",
+            "pt": "Reconstrução de unha"
           }
         },
         {
@@ -174,7 +206,9 @@
             "fr": "French semi-permanent",
             "en": "Gel French",
             "es": "Francesa semipermanente",
-            "it": "French semipermanente"
+            "it": "French semipermanente",
+            "de": "French Shellac",
+            "pt": "Francesinha em verniz gel"
           }
         },
         {
@@ -184,7 +218,9 @@
             "fr": "Gainage / renforcement",
             "en": "Overlay / strengthening",
             "es": "Refuerzo / endurecido",
-            "it": "Copertura in gel / rinforzo"
+            "it": "Copertura in gel / rinforzo",
+            "de": "Gelverstärkung",
+            "pt": "Reforço em gel"
           }
         },
         {
@@ -194,7 +230,9 @@
             "fr": "Dépose",
             "en": "Soak-off",
             "es": "Retirada",
-            "it": "Rimozione"
+            "it": "Rimozione",
+            "de": "Ablösen",
+            "pt": "Remoção"
           }
         }
       ],
@@ -202,7 +240,9 @@
         "fr": "Pédicure",
         "en": "Pedicure",
         "es": "Pedicura",
-        "it": "Pedicure"
+        "it": "Pedicure",
+        "de": "Pediküre",
+        "pt": "Pedicure"
       }
     },
     {
@@ -216,7 +256,9 @@
             "fr": "Rehaussement de cils",
             "en": "Lash lift",
             "es": "Lifting de pestañas",
-            "it": "Laminazione ciglia"
+            "it": "Laminazione ciglia",
+            "de": "Lash Lifting",
+            "pt": "Lash lifting"
           }
         },
         {
@@ -226,7 +268,9 @@
             "fr": "Pose cil à cil",
             "en": "Classic lashes",
             "es": "Extensiones pelo a pelo",
-            "it": "Extension ciglia one to one"
+            "it": "Extension ciglia one to one",
+            "de": "Wimpernverlängerung 1:1",
+            "pt": "Extensão de pestanas fio a fio"
           }
         },
         {
@@ -236,7 +280,9 @@
             "fr": "Pose mixte",
             "en": "Hybrid lashes",
             "es": "Extensiones mixtas",
-            "it": "Extension ciglia effetto ibrido"
+            "it": "Extension ciglia effetto ibrido",
+            "de": "Wimpernverlängerung Hybrid",
+            "pt": "Extensão de pestanas mista"
           }
         },
         {
@@ -246,7 +292,9 @@
             "fr": "Volume russe",
             "en": "Russian volume",
             "es": "Volumen ruso",
-            "it": "Volume russo"
+            "it": "Volume russo",
+            "de": "Russian Volume",
+            "pt": "Volume russo"
           }
         },
         {
@@ -256,7 +304,9 @@
             "fr": "Dépose",
             "en": "Lash removal",
             "es": "Retirada de extensiones",
-            "it": "Rimozione"
+            "it": "Rimozione",
+            "de": "Ablösen",
+            "pt": "Remoção"
           }
         }
       ],
@@ -264,7 +314,9 @@
         "fr": "Cils",
         "en": "Lashes",
         "es": "Pestañas",
-        "it": "Ciglia"
+        "it": "Ciglia",
+        "de": "Wimpern",
+        "pt": "Pestanas"
       }
     },
     {
@@ -278,7 +330,9 @@
             "fr": "Brushing",
             "en": "Blow-dry",
             "es": "Brushing",
-            "it": "Piega"
+            "it": "Piega",
+            "de": "Föhnen",
+            "pt": "Brushing"
           }
         },
         {
@@ -288,7 +342,9 @@
             "fr": "Coupe + Brushing",
             "en": "Cut + blow-dry",
             "es": "Corte + brushing",
-            "it": "Taglio + piega"
+            "it": "Taglio + piega",
+            "de": "Schnitt + Föhnen",
+            "pt": "Corte + Brushing"
           }
         },
         {
@@ -298,7 +354,9 @@
             "fr": "Coloration",
             "en": "Colour",
             "es": "Coloración",
-            "it": "Colore"
+            "it": "Colore",
+            "de": "Färben",
+            "pt": "Coloração"
           }
         },
         {
@@ -308,7 +366,9 @@
             "fr": "Balayage / Mèches",
             "en": "Balayage / highlights",
             "es": "Balayage / mechas",
-            "it": "Balayage / Colpi di sole"
+            "it": "Balayage / Colpi di sole",
+            "de": "Balayage / Strähnen",
+            "pt": "Balayage / Madeixas"
           }
         },
         {
@@ -318,7 +378,9 @@
             "fr": "Lissage brésilien",
             "en": "Brazilian blowout",
             "es": "Alisado brasileño",
-            "it": "Lisciatura brasiliana"
+            "it": "Lisciatura brasiliana",
+            "de": "Brazilian Blowout",
+            "pt": "Alisamento brasileiro"
           }
         },
         {
@@ -328,7 +390,9 @@
             "fr": "Diagnostic colorimétrie",
             "en": "Colour consultation",
             "es": "Estudio de color",
-            "it": "Analisi armocromia"
+            "it": "Analisi armocromia",
+            "de": "Farbtypberatung",
+            "pt": "Análise de colorimetria"
           }
         }
       ],
@@ -336,7 +400,9 @@
         "fr": "Coiffure",
         "en": "Hair",
         "es": "Peluquería",
-        "it": "Capelli"
+        "it": "Capelli",
+        "de": "Haare",
+        "pt": "Cabeleireiro"
       }
     },
     {
@@ -350,7 +416,9 @@
             "fr": "Massage relaxant",
             "en": "Relaxing massage",
             "es": "Masaje relajante",
-            "it": "Massaggio rilassante"
+            "it": "Massaggio rilassante",
+            "de": "Entspannungsmassage",
+            "pt": "Massagem relaxante"
           }
         },
         {
@@ -360,7 +428,9 @@
             "fr": "Massage du dos",
             "en": "Back massage",
             "es": "Masaje de espalda",
-            "it": "Massaggio schiena"
+            "it": "Massaggio schiena",
+            "de": "Rückenmassage",
+            "pt": "Massagem às costas"
           }
         },
         {
@@ -370,7 +440,9 @@
             "fr": "Massage aux pierres chaudes",
             "en": "Hot stone massage",
             "es": "Masaje con piedras calientes",
-            "it": "Massaggio con pietre calde"
+            "it": "Massaggio con pietre calde",
+            "de": "Hot-Stone-Massage",
+            "pt": "Massagem com pedras quentes"
           }
         }
       ],
@@ -378,7 +450,9 @@
         "fr": "Massage",
         "en": "Massage",
         "es": "Masaje",
-        "it": "Massaggi"
+        "it": "Massaggi",
+        "de": "Massage",
+        "pt": "Massagem"
       }
     },
     {
@@ -392,7 +466,9 @@
             "fr": "Browlift",
             "en": "Brow lift",
             "es": "Laminado de cejas",
-            "it": "Laminazione sopracciglia"
+            "it": "Laminazione sopracciglia",
+            "de": "Brow Lift",
+            "pt": "Brow lamination"
           }
         },
         {
@@ -402,7 +478,9 @@
             "fr": "Microblading",
             "en": "Microblading",
             "es": "Microblading",
-            "it": "Microblading"
+            "it": "Microblading",
+            "de": "Microblading",
+            "pt": "Microblading"
           }
         },
         {
@@ -412,7 +490,9 @@
             "fr": "Teinture sourcils",
             "en": "Brow tint",
             "es": "Tinte de cejas",
-            "it": "Tinta sopracciglia"
+            "it": "Tinta sopracciglia",
+            "de": "Augenbrauen färben",
+            "pt": "Coloração de sobrancelhas"
           }
         },
         {
@@ -422,7 +502,9 @@
             "fr": "Épilation sourcils",
             "en": "Brow shaping",
             "es": "Depilación de cejas",
-            "it": "Definizione sopracciglia"
+            "it": "Definizione sopracciglia",
+            "de": "Augenbrauen zupfen",
+            "pt": "Depilação de sobrancelhas"
           }
         },
         {
@@ -432,7 +514,9 @@
             "fr": "Microshading",
             "en": "Microshading",
             "es": "Microshading",
-            "it": "Microshading"
+            "it": "Microshading",
+            "de": "Microshading",
+            "pt": "Microshading"
           }
         }
       ],
@@ -440,7 +524,9 @@
         "fr": "Sourcils",
         "en": "Brows",
         "es": "Cejas",
-        "it": "Sopracciglia"
+        "it": "Sopracciglia",
+        "de": "Augenbrauen",
+        "pt": "Sobrancelhas"
       }
     },
     {
@@ -454,7 +540,9 @@
             "fr": "Épilation jambes",
             "en": "Leg wax",
             "es": "Depilación de piernas",
-            "it": "Ceretta gambe"
+            "it": "Ceretta gambe",
+            "de": "Waxing Beine",
+            "pt": "Depilação de pernas"
           }
         },
         {
@@ -464,7 +552,9 @@
             "fr": "Épilation maillot",
             "en": "Bikini wax",
             "es": "Depilación de ingles",
-            "it": "Ceretta inguine"
+            "it": "Ceretta inguine",
+            "de": "Waxing Bikinizone",
+            "pt": "Depilação de virilha"
           }
         },
         {
@@ -474,7 +564,9 @@
             "fr": "Épilation aisselles",
             "en": "Underarm wax",
             "es": "Depilación de axilas",
-            "it": "Ceretta ascelle"
+            "it": "Ceretta ascelle",
+            "de": "Waxing Achseln",
+            "pt": "Depilação de axilas"
           }
         },
         {
@@ -484,7 +576,9 @@
             "fr": "Épilation bras",
             "en": "Arm wax",
             "es": "Depilación de brazos",
-            "it": "Ceretta braccia"
+            "it": "Ceretta braccia",
+            "de": "Waxing Arme",
+            "pt": "Depilação de braços"
           }
         },
         {
@@ -494,7 +588,9 @@
             "fr": "Épilation visage",
             "en": "Face wax",
             "es": "Depilación facial",
-            "it": "Ceretta viso"
+            "it": "Ceretta viso",
+            "de": "Waxing Gesicht",
+            "pt": "Depilação do rosto"
           }
         }
       ],
@@ -502,7 +598,9 @@
         "fr": "Épilation",
         "en": "Waxing",
         "es": "Depilación",
-        "it": "Ceretta"
+        "it": "Ceretta",
+        "de": "Waxing",
+        "pt": "Depilação"
       }
     },
     {
@@ -516,7 +614,9 @@
             "fr": "Maquillage événementiel",
             "en": "Event make-up",
             "es": "Maquillaje de evento",
-            "it": "Trucco per eventi"
+            "it": "Trucco per eventi",
+            "de": "Event-Make-up",
+            "pt": "Maquilhagem para eventos"
           }
         },
         {
@@ -526,7 +626,9 @@
             "fr": "Maquillage mariée",
             "en": "Bridal make-up",
             "es": "Maquillaje de novia",
-            "it": "Trucco sposa"
+            "it": "Trucco sposa",
+            "de": "Braut-Make-up",
+            "pt": "Maquilhagem de noiva"
           }
         },
         {
@@ -536,7 +638,9 @@
             "fr": "Maquillage quotidien",
             "en": "Everyday make-up",
             "es": "Maquillaje de día",
-            "it": "Trucco giorno"
+            "it": "Trucco giorno",
+            "de": "Tages-Make-up",
+            "pt": "Maquilhagem de dia a dia"
           }
         },
         {
@@ -546,7 +650,9 @@
             "fr": "Cours maquillage",
             "en": "Make-up lesson",
             "es": "Clase de maquillaje",
-            "it": "Corso di trucco"
+            "it": "Corso di trucco",
+            "de": "Make-up-Kurs",
+            "pt": "Aula de maquilhagem"
           }
         },
         {
@@ -556,7 +662,9 @@
             "fr": "Maquillage shooting photo",
             "en": "Photoshoot make-up",
             "es": "Maquillaje para sesión de fotos",
-            "it": "Trucco per shooting"
+            "it": "Trucco per shooting",
+            "de": "Make-up für Fotoshooting",
+            "pt": "Maquilhagem para sessão fotográfica"
           }
         }
       ],
@@ -564,7 +672,9 @@
         "fr": "Maquillage",
         "en": "Make-up",
         "es": "Maquillaje",
-        "it": "Trucco"
+        "it": "Trucco",
+        "de": "Make-up",
+        "pt": "Maquilhagem"
       }
     },
     {
@@ -578,7 +688,9 @@
             "fr": "Candy lips",
             "en": "Candy lips",
             "es": "Candy lips",
-            "it": "Candy lips"
+            "it": "Candy lips",
+            "de": "Candy Lips",
+            "pt": "Candy lips"
           }
         },
         {
@@ -588,7 +700,9 @@
             "fr": "Taches de rousseur",
             "en": "Freckles",
             "es": "Pecas",
-            "it": "Lentiggini"
+            "it": "Lentiggini",
+            "de": "Sommersprossen",
+            "pt": "Sardas"
           }
         },
         {
@@ -598,7 +712,9 @@
             "fr": "Grain de beauté",
             "en": "Beauty spot",
             "es": "Lunar",
-            "it": "Neo"
+            "it": "Neo",
+            "de": "Schönheitsfleck",
+            "pt": "Sinal de beleza"
           }
         },
         {
@@ -608,7 +724,9 @@
             "fr": "Détatouage laser",
             "en": "Laser removal",
             "es": "Eliminación láser",
-            "it": "Rimozione tatuaggi laser"
+            "it": "Rimozione tatuaggi laser",
+            "de": "Laser-Tattooentfernung",
+            "pt": "Remoção de tatuagem a laser"
           }
         }
       ],
@@ -616,7 +734,9 @@
         "fr": "Maquillage semi-permanent",
         "en": "Semi-permanent make-up",
         "es": "Micropigmentación",
-        "it": "Trucco permanente"
+        "it": "Trucco permanente",
+        "de": "Permanent Make-up",
+        "pt": "Maquilhagem permanente"
       }
     },
     {
@@ -630,7 +750,9 @@
             "fr": "Hydrafacial",
             "en": "Hydrafacial",
             "es": "Hydrafacial",
-            "it": "Hydrafacial"
+            "it": "Hydrafacial",
+            "de": "Hydrafacial",
+            "pt": "Hydrafacial"
           }
         },
         {
@@ -640,7 +762,9 @@
             "fr": "Nettoyage de peau",
             "en": "Deep cleanse",
             "es": "Limpieza facial",
-            "it": "Pulizia del viso"
+            "it": "Pulizia del viso",
+            "de": "Hautreinigung",
+            "pt": "Limpeza de pele"
           }
         },
         {
@@ -650,7 +774,9 @@
             "fr": "Gommage et soin",
             "en": "Scrub and treatment",
             "es": "Exfoliación y tratamiento",
-            "it": "Scrub e trattamento"
+            "it": "Scrub e trattamento",
+            "de": "Peeling und Pflege",
+            "pt": "Esfoliação e tratamento"
           }
         },
         {
@@ -660,7 +786,9 @@
             "fr": "Soin hydratant",
             "en": "Hydrating facial",
             "es": "Tratamiento hidratante",
-            "it": "Trattamento idratante"
+            "it": "Trattamento idratante",
+            "de": "Feuchtigkeitsbehandlung",
+            "pt": "Tratamento hidratante"
           }
         },
         {
@@ -670,7 +798,9 @@
             "fr": "Peeling",
             "en": "Peel",
             "es": "Peeling",
-            "it": "Peeling"
+            "it": "Peeling",
+            "de": "Chemisches Peeling",
+            "pt": "Peeling"
           }
         }
       ],
@@ -678,7 +808,9 @@
         "fr": "Soin visage",
         "en": "Facials",
         "es": "Tratamientos faciales",
-        "it": "Trattamenti viso"
+        "it": "Trattamenti viso",
+        "de": "Gesichtsbehandlung",
+        "pt": "Tratamento de rosto"
       }
     },
     {
@@ -692,7 +824,9 @@
             "fr": "Spray tan",
             "en": "Spray tan",
             "es": "Bronceado en spray",
-            "it": "Spray tan"
+            "it": "Spray tan",
+            "de": "Spray Tan",
+            "pt": "Spray tan"
           }
         }
       ],
@@ -700,7 +834,9 @@
         "fr": "Bronzage",
         "en": "Tanning",
         "es": "Bronceado",
-        "it": "Abbronzatura"
+        "it": "Abbronzatura",
+        "de": "Bräunung",
+        "pt": "Bronzeamento"
       }
     },
     {
@@ -714,7 +850,9 @@
             "fr": "Blanchiment dentaire",
             "en": "Teeth whitening",
             "es": "Blanqueamiento dental",
-            "it": "Sbiancamento denti"
+            "it": "Sbiancamento denti",
+            "de": "Bleaching",
+            "pt": "Branqueamento dentário"
           }
         },
         {
@@ -724,7 +862,9 @@
             "fr": "Strass dentaires",
             "en": "Tooth gems",
             "es": "Brillantes dentales",
-            "it": "Brillantini per denti"
+            "it": "Brillantini per denti",
+            "de": "Zahnschmuck",
+            "pt": "Brilhantes dentários"
           }
         }
       ],
@@ -732,7 +872,9 @@
         "fr": "Soin dentaire",
         "en": "Teeth",
         "es": "Estética dental",
-        "it": "Estetica dentale"
+        "it": "Estetica dentale",
+        "de": "Zahnpflege",
+        "pt": "Estética dentária"
       }
     },
     {
@@ -743,7 +885,9 @@
         "fr": "Autre",
         "en": "Other",
         "es": "Otro",
-        "it": "Altro"
+        "it": "Altro",
+        "de": "Sonstiges",
+        "pt": "Outro"
       }
     }
   ]

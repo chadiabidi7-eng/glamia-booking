@@ -1,11 +1,13 @@
-// Les textes du dossier de contestation, en 4 langues (21 nov. 2026).
+// Les textes du dossier de contestation, en 6 langues (21 nov. 2026 ; allemand et portugais le 3 déc.).
 // Le dossier destiné à Mollie se donne en anglais ; la pro le lit dans sa langue.
-export type Langue = 'fr' | 'en' | 'es' | 'it'
+export type Langue = 'fr' | 'en' | 'es' | 'it' | 'de' | 'pt'
 const NOMS_LANGUES: Record<string, Record<string, string>> = {
-  fr: { fr: 'français', en: 'anglais', es: 'espagnol', it: 'italien' },
-  en: { fr: 'French', en: 'English', es: 'Spanish', it: 'Italian' },
-  es: { fr: 'francés', en: 'inglés', es: 'español', it: 'italiano' },
-  it: { fr: 'francese', en: 'inglese', es: 'spagnolo', it: 'italiano' },
+  fr: { fr: 'français', en: 'anglais', es: 'espagnol', it: 'italien', de: 'allemand', pt: 'portugais' },
+  en: { fr: 'French', en: 'English', es: 'Spanish', it: 'Italian', de: 'German', pt: 'Portuguese' },
+  es: { fr: 'francés', en: 'inglés', es: 'español', it: 'italiano', de: 'alemán', pt: 'portugués' },
+  it: { fr: 'francese', en: 'inglese', es: 'spagnolo', it: 'italiano', de: 'tedesco', pt: 'portoghese' },
+  de: { fr: 'Französisch', en: 'Englisch', es: 'Spanisch', it: 'Italienisch', de: 'Deutsch', pt: 'Portugiesisch' },
+  pt: { fr: 'francês', en: 'inglês', es: 'espanhol', it: 'italiano', de: 'alemão', pt: 'português' },
 }
 export const nomLangue = (dans: string, langue: string) => NOMS_LANGUES[dans]?.[langue] ?? langue.toUpperCase()
 const T = {
@@ -129,6 +131,66 @@ const T = {
     pied: 'Glamia fornisce lo strumento di prenotazione. La professionista vende la prestazione e incassa il pagamento tramite Mollie B.V., istituto di pagamento autorizzato; Glamia non detiene mai i fondi.',
     perime: 'Questo link non è più valido. Richiedi di nuovo il fascicolo dalla scheda dell\'appuntamento nell\'app Glamia.',
   },
+  de: {
+    titre: 'Unterlagen zur Rückbuchung', rdvDu: 'Termin am {date} bei {pro}',
+    genere: 'Erstellt am {date} von Glamia, aus den Daten, die beim Bezahlen automatisch gespeichert wurden. Nichts wurde von Hand eingetragen.',
+    imprimer: 'Als PDF speichern', anglais: 'English version',
+    resume: 'Zusammenfassung',
+    rPaye: '{cliente} hat am {date} {total} an {pro} für diesen Termin bezahlt.',
+    rAccord: 'Vor dem Bezahlen hat sie am {date} (Serverzeit von Glamia) ein Kästchen angekreuzt und damit den angezeigten Betrag und die Bedingungen ausdrücklich akzeptiert. Der Button „Bezahlen“ blieb inaktiv, solange das Kästchen nicht angekreuzt war.',
+    r3ds: 'Die Zahlung wurde von ihrer Bank bestätigt (3-D Secure).',
+    rAnnuleCliente: 'Der Termin wurde am {date} von der Kundin abgesagt.',
+    rAnnulePro: 'Der Termin wurde am {date} von der Expertin abgesagt.',
+    rAbsente: 'Die Kundin ist nicht erschienen: No-Show von der Expertin am {date} vermerkt.',
+    rConfirme: 'Die Kundin hat ihr Kommen am {date} bestätigt, als Antwort auf die Erinnerung.',
+    rRembourse: 'Bereits an die Kundin erstatteter Betrag: {montant}.',
+    paiement: 'Die Zahlung', acompte: 'Anzahlung', jour: 'Zahlung am Termin', frais: 'Buchungsgebühr', total: 'Insgesamt bezahlt', payeLe: 'Bezahlt am',
+    moyen: 'Zahlungsart', auth: 'Bestätigung durch die Bank', authOui: 'Ja (3-D Secure)', authNon: 'Von der Bank nicht verlangt', pays: 'Land der Karte',
+    carteBancaire: 'Bankkarte', ref: 'Mollie-Referenz', rembourse: 'Erstattet', aucun: 'Nichts', etat: 'Status',
+    etats: { paye: 'Bezahlt', rembourse: 'Erstattet', rembourse_partiel: 'Teilweise erstattet', conteste: 'Rückbuchung' } as Record<string, string>,
+    accord: 'Was die Kundin gesehen und akzeptiert hat',
+    traduction: 'Genaue Übersetzung', affichee: 'Texte, die der Kundin auf {langue} angezeigt wurden. Unter jedem steht seine genaue Übersetzung, mit denselben Werten.',
+    accordIntro: 'Texte direkt über dem Button „Bezahlen“, beim Bezahlen Wort für Wort gespeichert.',
+    regle: 'Angezeigte Stornobedingungen', quiPaie: 'Wer kassiert und wer erstattet', caseCochee: 'Von der Kundin angekreuztes Kästchen',
+    accepteLe: 'Akzeptiert am', page: 'Seite', pageResa: 'Buchungsseite der Expertin', pageLien: 'Anzahlungslink, von der Expertin geschickt', pageJour: 'Zahlungslink, von der Expertin geschickt',
+    langue: 'Angezeigte Sprache', conditions: 'Bedingungen für Kundinnen', version: 'Fassung vom {v}', politique: 'Stornobedingungen', ip: 'IP-Adresse', appareil: 'Gerät',
+    sansPreuve: 'Zahlung vor dem 21. November 2026: Nur der Text des angekreuzten Kästchens und die Uhrzeit wurden gespeichert.',
+    rdv: 'Der Termin', prestation: 'Behandlung', date: 'Datum', prix: 'Preis', reserveLe: 'Gebucht am', rappel: 'Erinnerung geschickt am', confirmeLe: 'Kommen von der Kundin bestätigt am',
+    decaleLe: 'Verschoben am', ancienneDate: 'vorheriges Datum: {date}', annuleLe: 'Abgesagt am', par: 'von', laCliente: 'der Kundin', laPro: 'der Expertin', absenteLe: 'No-Show vermerkt am',
+    cliente: 'Die Kundin', nom: 'Name', mail: 'E-Mail', tel: 'Telefon',
+    pied: 'Glamia stellt das Buchungstool bereit. Die Expertin verkauft die Behandlung und kassiert die Zahlung über Mollie B.V., ein zugelassenes Zahlungsinstitut; Glamia hält das Geld nie.',
+    perime: 'Dieser Link ist nicht mehr gültig. Fordere die Unterlagen erneut über den Termin in der Glamia-App an.',
+  },
+  pt: {
+    titre: 'Processo de contestação', rdvDu: 'Marcação de {date} com {pro}',
+    genere: 'Gerado a {date} pela Glamia, a partir dos dados registados automaticamente no momento do pagamento. Nada foi introduzido à mão.',
+    imprimer: 'Guardar em PDF', anglais: 'English version',
+    resume: 'Em resumo',
+    rPaye: '{cliente} pagou {total} a {pro} por esta marcação, a {date}.',
+    rAccord: 'Antes de pagar, assinalou uma caixa aceitando expressamente o montante e as condições apresentadas, a {date} (hora do servidor da Glamia). O botão «Pagar» ficou inativo enquanto a caixa não estava assinalada.',
+    r3ds: 'O pagamento foi autenticado pelo banco dela (3-D Secure).',
+    rAnnuleCliente: 'A marcação foi cancelada pela cliente a {date}.',
+    rAnnulePro: 'A marcação foi cancelada pela profissional a {date}.',
+    rAbsente: 'A cliente faltou à marcação: falta registada pela profissional a {date}.',
+    rConfirme: 'A cliente confirmou a presença ao responder ao lembrete, a {date}.',
+    rRembourse: 'Montante já reembolsado à cliente: {montant}.',
+    paiement: 'O pagamento', acompte: 'Sinal', jour: 'Pagamento no dia', frais: 'Taxa de marcação', total: 'Total pago', payeLe: 'Pago a',
+    moyen: 'Meio de pagamento', auth: 'Autenticação pelo banco', authOui: 'Sim (3-D Secure)', authNon: 'Não pedida pelo banco', pays: 'País do cartão',
+    carteBancaire: 'Cartão bancário', ref: 'Referência Mollie', rembourse: 'Reembolsado', aucun: 'Nada', etat: 'Estado',
+    etats: { paye: 'Pago', rembourse: 'Reembolsado', rembourse_partiel: 'Reembolsado em parte', conteste: 'Contestado' } as Record<string, string>,
+    accord: 'O que a cliente viu e aceitou',
+    traduction: 'Tradução exata', affichee: 'Textos apresentados à cliente em {langue}. Por baixo de cada um, a sua tradução exata, com os mesmos valores.',
+    accordIntro: 'Textos apresentados logo acima do botão «Pagar», registados palavra por palavra no momento do pagamento.',
+    regle: 'Regra de cancelamento apresentada', quiPaie: 'Quem recebe e quem reembolsa', caseCochee: 'Caixa assinalada pela cliente',
+    accepteLe: 'Aceite a', page: 'Página', pageResa: 'Página de marcações da profissional', pageLien: 'Link de sinal enviado pela profissional', pageJour: 'Link de pagamento enviado pela profissional',
+    langue: 'Língua apresentada', conditions: 'Condições aplicáveis às clientes', version: 'versão de {v}', politique: 'Política de cancelamento', ip: 'Endereço IP', appareil: 'Dispositivo',
+    sansPreuve: 'Pagamento anterior a 21 de novembro de 2026: só foram guardados o texto da caixa assinalada e a hora.',
+    rdv: 'A marcação', prestation: 'Serviço', date: 'Data', prix: 'Preço', reserveLe: 'Marcada a', rappel: 'Lembrete enviado a', confirmeLe: 'Presença confirmada pela cliente a',
+    decaleLe: 'Alterada a', ancienneDate: 'data anterior: {date}', annuleLe: 'Cancelada a', par: 'por', laCliente: 'a cliente', laPro: 'a profissional', absenteLe: 'Falta registada a',
+    cliente: 'A cliente', nom: 'Nome', mail: 'E-mail', tel: 'Telefone',
+    pied: 'A Glamia fornece a ferramenta de marcações. A profissional vende o serviço e recebe o pagamento através da Mollie B.V., instituição de pagamento autorizada; a Glamia nunca detém os fundos.',
+    perime: 'Este link já não é válido. Volta a pedir o processo a partir da ficha da marcação, na app Glamia.',
+  },
 }
 export type Textes = typeof T.fr
 
@@ -141,7 +203,9 @@ import fr from '@/locales/fr.json'
 import en from '@/locales/en.json'
 import es from '@/locales/es.json'
 import it from '@/locales/it.json'
-const RESA: Record<string, Record<string, string>> = { fr: fr.resa, en: en.resa, es: es.resa, it: it.resa } as unknown as Record<string, Record<string, string>>
+import de from '@/locales/de.json'
+import pt from '@/locales/pt.json'
+const RESA: Record<string, Record<string, string>> = { fr: fr.resa, en: en.resa, es: es.resa, it: it.resa, de: de.resa, pt: pt.resa } as unknown as Record<string, Record<string, string>>
 export type Valeurs = { type?: string | null; delai?: number | null; acompte?: number | null; montant?: number | null; frais?: number | null; total?: number | null; pro?: string | null; date?: string | null }
 export function encadreTraduit(langue: string, v: Valeurs | null | undefined): { regle: string | null; paiement: string; case: string } | null {
   const r = RESA[langue]
@@ -161,4 +225,4 @@ export function encadreTraduit(langue: string, v: Valeurs | null | undefined): {
   return { regle: f('condMollieTitre') + f('condMollieTexte'), paiement: f('paiementProMollie'), case: f('consentMollie', { somme: eur(v.total) }) }
 }
 export const textesDossier = (l: string): Textes => (T as Record<string, Textes>)[l] ?? T.fr
-export const LOCALES: Record<Langue, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT' }
+export const LOCALES: Record<Langue, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT', de: 'de-DE', pt: 'pt-PT' }

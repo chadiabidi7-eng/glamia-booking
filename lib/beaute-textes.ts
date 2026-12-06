@@ -1,7 +1,7 @@
 // Les textes de la recherche des clientes, dans la langue de SON navigateur :
 // ici on ne connaît pas encore de pro, donc pas encore sa langue à elle.
 // Fichier sans rien de serveur : les composants du navigateur l'importent.
-export type Langue = 'fr' | 'en' | 'es' | 'it'
+export type Langue = 'fr' | 'en' | 'es' | 'it' | 'de' | 'pt'
 // Les spécialités du catalogue de l'app, sous leurs noms à elles (pas « Ongles » :
 // Manucure et Pédicure sont deux spécialités). « Autre » n'est pas un filtre.
 export type Metier = 'manucure' | 'pedicure' | 'cils' | 'sourcils' | 'coiffure' | 'epilation' | 'soinVisage'
@@ -10,6 +10,11 @@ export type Metier = 'manucure' | 'pedicure' | 'cils' | 'sourcils' | 'coiffure' 
 /** « à Lyon », « au Plessis-Robinson », « aux Lilas » : l'article de la ville se contracte. */
 export const aVille = (v: string) => (/^Le /.test(v) ? `au ${v.slice(3)}` : /^Les /.test(v) ? `aux ${v.slice(4)}` : `à ${v}`)
 const presDe = (v: string) => (/^Le /.test(v) ? `près du ${v.slice(3)}` : /^Les /.test(v) ? `près des ${v.slice(4)}` : `près de ${v}`)
+
+/** Portugais : « em Lisboa », mais « no Porto » / « perto do Porto » (villes masculines, 3 déc. 2026). */
+const VILLES_MASCULINES_PT = /^(Porto|Funchal|Barreiro|Montijo|Seixal|Cartaxo|Entroncamento|Fundão|Sabugal)$/
+const emVille = (v: string) => (VILLES_MASCULINES_PT.test(v) ? `no ${v}` : `em ${v}`)
+const deVille = (v: string) => (VILLES_MASCULINES_PT.test(v) ? `do ${v}` : `de ${v}`)
 
 export const TEXTES = {
   fr: {
@@ -204,6 +209,106 @@ export const TEXTES = {
       metiers: { manucure: 'Manicure', pedicure: 'Pedicure', cils: 'Extension ciglia', sourcils: 'Sopracciglia', coiffure: 'Parrucchiera', epilation: 'Ceretta', soinVisage: 'Trattamenti viso', maquillage: 'Trucco', maquillageSemi: 'Trucco permanente', massage: 'Massaggi', soinDentaire: 'Estetica dentale', bronzage: 'Abbronzatura' } as Record<Metier, string>,
     },
     metiers: { manucure: 'Manicure', pedicure: 'Pedicure', cils: 'Ciglia', sourcils: 'Sopracciglia', coiffure: 'Capelli', epilation: 'Ceretta', soinVisage: 'Trattamenti viso', maquillage: 'Trucco', maquillageSemi: 'Trucco permanente', massage: 'Massaggi', soinDentaire: 'Estetica dentale', bronzage: 'Abbronzatura' } as Record<Metier, string>,
+  },
+  // Allemand (3 déc. 2026) : on tutoie, les noms gardent leur majuscule.
+  de: {
+    titre: 'Finde deine Beauty-Expertin',
+    titreChute: '',
+    surtitre: 'Online-Buchung',
+    villeTitre: 'Beauty-Expertinnen in',
+    sousTitre: 'Und buch online, in wenigen Sekunden.',
+    proQuestion: 'Du bist selbst Expertin?',
+    proBandeau: 'Dein Kalender und deine Buchungsseite, in einer App.',
+    proBouton: 'Glamia entdecken',
+    villePlaceholder: 'Stadt, PLZ oder Adresse',
+    autour: 'In meiner Nähe',
+    localisation: 'Standort wird gesucht…',
+    localisationRefusee: 'Erlaube den Standort in deinem Browser oder wähl deine Stadt.',
+    pros: (n: number) => (n === 0 ? 'Noch keine Expertin' : n === 1 ? '1 Expertin' : `${n} Expertinnen`),
+    toutPres: 'Ganz in der Nähe',
+    resume: (n: number, p: number) => (p === 0 ? (n === 0 ? 'Noch keine Expertin' : n === 1 ? '1 Expertin' : `${n} Expertinnen`) : n === 0 ? `${p} ${p === 1 ? 'Expertin' : 'Expertinnen'} ganz in der Nähe` : `${n} ${n === 1 ? 'Expertin' : 'Expertinnen'} · ${p} ganz in der Nähe`),
+    autourTitre: 'In deiner',
+    autourChute: 'Nähe',
+    tout: 'Alle',
+    dispo: 'Frei',
+    aujourdhui: 'heute',
+    demain: 'morgen',
+    pasDeDispo: 'Diesen Monat kein freier Termin',
+    carte: 'Karte',
+    liste: 'Liste',
+    changerVille: 'Stadt ändern',
+    videTitre: 'Hier noch keine Expertin',
+    videTexte: 'Probier eine Stadt in der Nähe oder deine Umgebung.',
+    avis: (n: number) => `${n} ${n === 1 ? 'Bewertung' : 'Bewertungen'}`,
+    locale: 'de-DE',
+    a: 'in',
+    aPartirDe: (prix: string) => `Ab ${prix}`,
+    villesProches: 'Städte in der Nähe',
+    villesTitre: 'Beauty-Expertinnen nach Stadt',
+    seo: {
+      accueilTitre: 'Nagelstudio, Wimpern, Kosmetikstudio in deiner Nähe | Glamia',
+      accueilDescription: 'Nagelstudio, Gelnägel, Wimpernverlängerung, Kosmetikstudio, Friseur: Beauty-Expertinnen in deiner Nähe, ihre freien Termine, Preise und Bewertungen. Online buchen in wenigen Sekunden.',
+      // « Nagelstudio, Wimpernverlängerung in Berlin: 12 Expertinnen, Preise und Bewertungen | Glamia »
+      villeTitre: (metiers: string, ville: string, n: number, plus: string) => `${metiers || 'Beauty-Expertinnen'} in ${ville}: ${n} ${n === 1 ? 'Expertin' : 'Expertinnen'}${plus} | Glamia`,
+      videTitre: (metiers: string, ville: string) => `${metiers || 'Beauty-Expertinnen'} in ${ville} | Glamia`,
+      procheTitre: (metiers: string, ville: string, n: number) => `${metiers || 'Beauty-Expertinnen'} bei ${ville}: ${n} ${n === 1 ? 'Expertin' : 'Expertinnen'} ganz in der Nähe | Glamia`,
+      plus: (prix: boolean, avis: boolean) => (prix && avis ? ', Preise und Bewertungen' : prix ? ', Preise' : avis ? ', Bewertungen' : ''),
+      villeDescription: (ville: string, metiers: string, prix: boolean, avis: boolean) =>
+        `Buch deine Beauty-Expertin in ${ville} online${metiers ? `: ${metiers}` : ''}. Ihre freien Termine${prix ? ', ihre Preise' : ''}${avis ? ' und ihre Bewertungen' : ''} auf einen Blick.`,
+      beaute: 'Beauty',
+      metiers: { manucure: 'Nagelstudio', pedicure: 'Pediküre', cils: 'Wimpernverlängerung', sourcils: 'Augenbrauen', coiffure: 'Friseur', epilation: 'Waxing', soinVisage: 'Kosmetikstudio', maquillage: 'Make-up', maquillageSemi: 'Permanent Make-up', massage: 'Massage', soinDentaire: 'Zahnkosmetik', bronzage: 'Bräunung' } as Record<Metier, string>,
+    },
+    metiers: { manucure: 'Maniküre', pedicure: 'Pediküre', cils: 'Wimpern', sourcils: 'Augenbrauen', coiffure: 'Friseur', epilation: 'Waxing', soinVisage: 'Gesichtsbehandlung', maquillage: 'Make-up', maquillageSemi: 'Permanent Make-up', massage: 'Massage', soinDentaire: 'Zahnkosmetik', bronzage: 'Bräunung' } as Record<Metier, string>,
+  },
+  // Portugais du Portugal (3 déc. 2026) : « tu », marcação, pestanas — jamais le brésilien.
+  pt: {
+    titre: 'Encontra a tua profissional de beleza',
+    titreChute: '',
+    surtitre: 'Marcação online',
+    villeTitre: 'Profissionais de beleza em',
+    sousTitre: 'E marca online, em poucos segundos.',
+    proQuestion: 'És profissional?',
+    proBandeau: 'A tua agenda e a tua página de marcações, numa app.',
+    proBouton: 'Conhecer a Glamia',
+    villePlaceholder: 'Cidade, código postal ou morada',
+    autour: 'Perto de mim',
+    localisation: 'A localizar…',
+    localisationRefusee: 'Autoriza a localização no teu navegador, ou escolhe a tua cidade.',
+    pros: (n: number) => (n === 0 ? 'Ainda não há profissionais' : n === 1 ? '1 profissional' : `${n} profissionais`),
+    toutPres: 'Mesmo perto',
+    resume: (n: number, p: number) => (p === 0 ? (n === 0 ? 'Ainda não há profissionais' : n === 1 ? '1 profissional' : `${n} profissionais`) : n === 0 ? `${p} ${p === 1 ? 'profissional' : 'profissionais'} mesmo perto` : `${n} ${n === 1 ? 'profissional' : 'profissionais'} · ${p} mesmo perto`),
+    autourTitre: 'Perto de',
+    autourChute: 'ti',
+    tout: 'Tudo',
+    dispo: 'Livre',
+    aujourdhui: 'hoje',
+    demain: 'amanhã',
+    pasDeDispo: 'Sem horários livres este mês',
+    carte: 'Mapa',
+    liste: 'Lista',
+    changerVille: 'Mudar de cidade',
+    videTitre: 'Ainda não há profissionais aqui',
+    videTexte: 'Experimenta uma cidade vizinha, ou perto de ti.',
+    avis: (n: number) => `${n} ${n === 1 ? 'avaliação' : 'avaliações'}`,
+    locale: 'pt-PT',
+    a: 'em',
+    aPartirDe: (prix: string) => `Desde ${prix}`,
+    villesProches: 'Cidades próximas',
+    villesTitre: 'Profissionais de beleza por cidade',
+    seo: {
+      accueilTitre: 'Manicure, pestanas e esteticista perto de ti | Glamia',
+      accueilDescription: 'Manicure, unhas de gel, extensão de pestanas, esteticista, cabeleireira: profissionais de beleza perto de ti, os horários livres, preços e avaliações. Marca online em poucos segundos.',
+      // « Manicure, extensão de pestanas em Lisboa: 12 profissionais, preços e avaliações | Glamia »
+      villeTitre: (metiers: string, ville: string, n: number, plus: string) => `${metiers || 'Profissionais de beleza'} ${emVille(ville)}: ${n} ${n === 1 ? 'profissional' : 'profissionais'}${plus} | Glamia`,
+      videTitre: (metiers: string, ville: string) => `${metiers || 'Profissionais de beleza'} ${emVille(ville)} | Glamia`,
+      procheTitre: (metiers: string, ville: string, n: number) => `${metiers || 'Profissionais de beleza'} perto ${deVille(ville)}: ${n} ${n === 1 ? 'profissional' : 'profissionais'} mesmo perto | Glamia`,
+      plus: (prix: boolean, avis: boolean) => (prix && avis ? ', preços e avaliações' : prix ? ', preços' : avis ? ', avaliações' : ''),
+      villeDescription: (ville: string, metiers: string, prix: boolean, avis: boolean) =>
+        `Marca online a tua profissional de beleza ${emVille(ville)}${metiers ? `: ${metiers}` : ''}. Os horários livres${prix ? ', os preços' : ''}${avis ? ' e as avaliações' : ''}, num relance.`,
+      beaute: 'Beleza',
+      metiers: { manucure: 'Manicure e unhas de gel', pedicure: 'Pedicure', cils: 'Extensão de pestanas', sourcils: 'Sobrancelhas', coiffure: 'Cabeleireira', epilation: 'Depilação', soinVisage: 'Esteticista', maquillage: 'Maquilhagem', maquillageSemi: 'Maquilhagem definitiva', massage: 'Massagem', soinDentaire: 'Estética dentária', bronzage: 'Bronzeamento' } as Record<Metier, string>,
+    },
+    metiers: { manucure: 'Manicure', pedicure: 'Pedicure', cils: 'Pestanas', sourcils: 'Sobrancelhas', coiffure: 'Cabelo', epilation: 'Depilação', soinVisage: 'Limpeza de pele', maquillage: 'Maquilhagem', maquillageSemi: 'Maquilhagem semipermanente', massage: 'Massagem', soinDentaire: 'Estética dentária', bronzage: 'Bronzeamento' } as Record<Metier, string>,
   },
 } as const
 export type Textes = (typeof TEXTES)[Langue]

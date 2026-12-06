@@ -9,6 +9,8 @@ const TITRE: Record<Langue, string> = {
   en: 'Book directly with them',
   es: 'Reserva directamente con ellas',
   it: 'Prenota direttamente da loro',
+  de: 'Direkt bei ihnen buchen',
+  pt: 'Marca diretamente com elas',
 }
 
 export default async function ProsReferencees({ langue }: { langue: Langue }) {

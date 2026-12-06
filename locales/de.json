@@ -1,0 +1,956 @@
+{
+  "resa": {
+    "avisDeMesClientes": "Bewertungen meiner Kundinnen",
+    "bioDe": "Die Bio von",
+    "lesSoins": "Die Behandlungen",
+    "voirTousLesSoins": "Alle Behandlungen ansehen",
+    "photos": "Fotos",
+    "voirTout": "Alle ansehen",
+    "avisDeSesClientes": "Bewertungen ihrer Kundinnen",
+    "voirTousLesAvis": "Alle Bewertungen ansehen",
+    "emplacementTitre": "Standort",
+    "conditionsTitre": "Bedingungen",
+    "sesPrestations": "Ihre Leistungen",
+    "reserver": "Buchen",
+    "avisImporte": "importiert",
+    "reglement": "Regeln",
+    "refusDefaut": "Für diese Anfrage kann ich dich leider nicht empfangen.",
+    "ecrivezLui": "Schreib ihr, dann besprecht ihr es direkt:",
+    "modifierReponses": "Meine Antworten ändern",
+    "repondreFormulaire": "Formular ausfüllen",
+    "facultatif": " · optional",
+    "pageIntrouvable": "Seite nicht gefunden",
+    "pageIntrouvableDetail": "Diesen Buchungslink gibt es nicht oder er wurde deaktiviert.",
+    "indisponible": "Online-Buchung ist gerade nicht möglich.",
+    "contactez": "Kontaktiere",
+    "surSesReseaux": "über ihre Social-Media-Kanäle.",
+    "rdvEnregistre": "Dein Termin ist gebucht",
+    "prestations": "Leistungen",
+    "fidelite": "TREUE",
+    "reduction": "RABATT",
+    "total": "Gesamt",
+    "empreinteRassure": "Es wurde nichts abgebucht. Deine Karte ist nur hinterlegt und wird nur bei Nichterscheinen oder später Absage belastet.",
+    "inspirationsNonEnvoyees": "Deine Inspirationsfotos konnten nicht gesendet werden.",
+    "mailAvant": "24 Stunden vor deinem Termin bekommst du eine E-Mail, um dein Kommen zu bestätigen.",
+    "verifiezSpams": "Keine E-Mail bekommen? Schau auch in deinem Spam-Ordner nach.",
+    "aBientot": "Bis bald!",
+    "signatureGlamia": "Glamia, die App für selbstständige Beauty-Expertinnen",
+    "reservationEnLigne": "Online-Buchung",
+    "bonjour": "Hallo!",
+    "entrezNumero": "Gib deine Nummer ein, um loszulegen.",
+    "telephone": "Telefon",
+    "continuer": "Weiter →",
+    "verification": "Wird geprüft...",
+    "reconnue": "Wir haben dich erkannt.",
+    "laisserAvis": "Bewertung schreiben",
+    "chargementRdv": "Deine Termine werden geladen...",
+    "vosRdv": "Deine nächsten Termine",
+    "rdvReprogramme": "Termin verschoben!",
+    "prestationsModifiees": "Behandlungen geändert!",
+    "modifierPrestations": "Behandlungen ändern",
+    "prendre": "Buchen",
+    "vosPrestations": "Deine Behandlungen",
+    "fermer": "✕ Schließen",
+    "nouvelleDate": "Neues Datum",
+    "carteFidelite": "Treuekarte",
+    "premiereVisite": "Zum ersten Mal hier? Schön, dich kennenzulernen!",
+    "prenom": "Vorname",
+    "nom": "Nachname",
+    "email": "E-Mail",
+    "emailDetail": "Damit du deine Terminbestätigung bekommst",
+    "fideliteDetail": "Sammle bei jedem Termin Stempel und sichere dir Rabatte!",
+    "quellesPrestations": "Welche Behandlungen?",
+    "choisirTechniques": "Wähle eine oder mehrere Behandlungen.",
+    "aucunePrestation": "Gerade sind keine Behandlungen verfügbar.",
+    "choisissezDate": "Wähle ein Datum",
+    "rechercheCreneau": "Nächster freier Termin wird gesucht...",
+    "prochainCreneau": "Nächster freier Termin",
+    "prendreCeRdv": "Diesen Termin buchen →",
+    "selectionne": "Ausgewählt",
+    "jourOff": "Freier Tag",
+    "complet": "Ausgebucht –",
+    "cliquezPourEtrePrevenue": "tippe, um benachrichtigt zu werden",
+    "passe": "Vorbei",
+    "choisissezHeure": "Wähle eine Uhrzeit",
+    "chargementCreneaux": "Freie Termine werden geladen...",
+    "cestNote": "Notiert",
+    "attenteConfirmee": "Du bekommst eine E-Mail, wenn an diesem Tag ein Termin frei wird. Wer zuerst bucht, bekommt den Platz.",
+    "etrePrevenue": "Benachrichtigen, wenn ein Termin frei wird",
+    "verifiezCoordonnees": "Prüfe Vorname, Telefonnummer und E-Mail und versuch es noch einmal.",
+    "coordonneesEffacees": "Deine Kontaktdaten dienen nur dazu, dich für diesen Tag zu benachrichtigen, und werden danach gelöscht.",
+    "mePrevenir": "Benachrichtige mich, wenn ein Termin frei wird",
+    "choisirAutreDate": "← Anderes Datum wählen",
+    "confirmation": "Bestätigung",
+    "verifiezDetails": "Prüfe die Details deines Termins.",
+    "recapitulatif": "Übersicht",
+    "tesInspirations": "Deine Inspirationen 💅",
+    "unInstant": "Einen Moment…",
+    "regleeMaintenant": "Jetzt bezahlt, vor Ort ist nichts mehr zu zahlen.",
+    "payeMaintenant": "Jetzt bezahlt und vom Preis deiner Behandlung abgezogen.",
+    "fraisCouvrent": "Sie decken den Online-Buchungsservice ab:",
+    "fraisRappels": "automatische Erinnerungen vor deinem Termin",
+    "fraisDecaler": "selbst verschieben, ändern oder absagen, ohne anzurufen",
+    "fraisInspirations": "deine Inspirationsfotos an deine Beauty-Expertin senden",
+    "fraisFidelite": "deine Treuekarte, die sich von selbst füllt",
+    "paiementSecurise": "Sichere Zahlung über Stripe – das Geld geht direkt an deine Beauty-Expertin, Glamia hält nie Gelder.",
+    "conditionsUtilisation": "Nutzungsbedingungen",
+    "fraisCarteEtrangere": "Bei einer Karte aus einem anderen Land als dem deiner Beauty-Expertin können höhere Gebühren anfallen. Mit der Zahlung akzeptierst du die ",
+    "confidentialite": "Datenschutzerklärung",
+    "proAccroche": "Du bist auch selbstständige Beauty-Expertin? 💅",
+    "proRejoindre": "Komm zu Glamia",
+    "proPourLesPros": "Für Profis",
+    "proBaseline": "Dein Kalender, deine Anzahlungen, deine Erinnerungen",
+    "proBadgeLigne1": "Laden im",
+    "questionAuDessus": "Weiter oben wartet eine Frage auf dich",
+    "lectureImpossible": "Datei kann nicht gelesen werden",
+    "uneQuestion": "eine Frage",
+    "confirmerPlace": "Diesen Termin bestätigen",
+    "prendreRdv": "Termin buchen",
+    "taPraticienne": "Deine Beauty-Expertin",
+    "taPraticienneMinuscule": "deine Beauty-Expertin",
+    "troisPhotosTransmises": "Deine 3 Fotos wurden übermittelt 💅",
+    "choisirAuMoinsUne": "Wähle mindestens eine Behandlung",
+    "confirmerModification": "Änderung bestätigen",
+    "confirmerPourLe": "Bestätigen für",
+    "reprogrammerAu": "Verschieben auf",
+    "masquerDetails": "Details ausblenden",
+    "voirDetails": "Details ansehen",
+    "verificationJours": "Ausgebuchte Tage werden geprüft…",
+    "verifiezEtValidez": "Prüfe deine Kontaktdaten und bestätige.",
+    "laissezCoordonnees": "Hinterlass deine Kontaktdaten, wir schreiben dir, sobald ein Termin frei wird.",
+    "contacteeAvant": "Möchtest du vor deinem Termin kontaktiert werden?",
+    "contacteeAvantPar": "Möchtest du vor deinem Termin von %{pro} kontaktiert werden?",
+    "tonPaiement": "deine Zahlung",
+    "tonAcompte": "deine Anzahlung",
+    "confirmerReservation": "Buchung bestätigen",
+    "repondsQuestion": "Beantworte die Frage weiter oben",
+    "glisserDefiler": "Wischen zum Blättern · Tippen zum Schließen",
+    "toucherFermer": "Tippen zum Schließen",
+    "completPrevenir": "Ausgebucht – benachrichtigen, wenn ein Termin frei wird",
+    "retirerPhoto": "Dieses Foto entfernen",
+    "supprimerPhoto": "Dieses Foto löschen",
+    "photoPrestation": "Foto der Behandlung",
+    "cocheAcompte": "Hak vor dem Bezahlen das Feld zur Anzahlung an.",
+    "cochePaiement": "Hak vor dem Bezahlen das Feld zur Zahlung an.",
+    "paiementInjoignable": "Die Zahlung ist gerade nicht möglich. Versuch es gleich noch einmal – dein Termin bleibt reserviert.",
+    "cocheEmpreinte": "Hak vor dem Bezahlen das Feld zur Kartengarantie an.",
+    "photosTransmises": {
+      "one": "Dein Inspirationsfoto wurde übermittelt",
+      "other": "Deine %{count} Inspirationsfotos wurden übermittelt"
+    },
+    "photoTransmise": "Dein Inspirationsfoto wurde übermittelt",
+    "montreInspiration": "Zeig %{pro}, was du dir vorstellst – sie bekommt eine Benachrichtigung.",
+    "paliersDansNRdv": "%{label} bei deinem %{count}. Termin",
+    "prochainRdv": "Nächster Termin: %{label}",
+    "auProchainRdv": "%{label} beim nächsten Termin",
+    "montreInspirationAjoute": "Zeig %{pro}, was du dir vorstellst – füge bis zu 3 Fotos hinzu (optional).",
+    "reductionPersonnelle": "%{pro} gibt dir einen persönlichen Rabatt von %{valeur}",
+    "reductionTousRdv": ", automatisch auf alle deine Termine angewendet.",
+    "reductionProchainsRdv": {
+      "one": ", automatisch auf deinen nächsten Termin angewendet.",
+      "other": ", automatisch auf deine nächsten %{count} Termine angewendet."
+    },
+    "offresEnCours": "Aktuelle Angebote",
+    "offrePeriode": "Für Termine vom %{debut} bis %{fin}",
+    "offreJusquau": "Für Termine bis %{fin}",
+    "offreAPartirDu": "Für Termine ab %{debut}",
+    "voirMoins": "Weniger anzeigen",
+    "voirPlus": "Mehr anzeigen",
+    "reprogrammer": "Verschieben",
+    "commentaireOptionnel": "Kommentar (optional)",
+    "importer": "Hochladen",
+    "prendrePhoto": "Aufnehmen",
+    "annulTardEmpreinte": "Du sagst weniger als %{delai} Std. vor dem Termin ab: %{somme} können von deiner Karte abgebucht werden.",
+    "annulTotEmpreinte": "Du sagst mehr als %{delai} Std. vorher ab: Es wird nichts abgebucht, deine Kartengarantie wird freigegeben.",
+    "annulTardAcompte": "Du sagst weniger als %{delai} Std. vor dem Termin ab: Deine %{somme} werden nicht erstattet.",
+    "annulTotAcompte": "Du sagst mehr als %{delai} Std. vorher ab: Deine %{somme} werden dir erstattet.",
+    "confirmerAnnulation": "Deinen Termin am %{date} um %{heure} (%{prestation}) absagen?%{avertissement}",
+    "paiementAnnule": "Deine Zahlung wurde gerade storniert.",
+    "annulationImpossible": "Dieser Termin kann nicht abgesagt werden.",
+    "modificationImpossible": "Dieser Termin kann nicht geändert werden.",
+    "troisDecalages": "Dieser Termin wurde schon 3-mal verschoben. Für eine weitere Änderung wende dich direkt an deine Beauty-Expertin.",
+    "decalageTropTard": "Weniger als 24 Std. vor dem Termin ist Verschieben online nicht mehr möglich. Wende dich direkt an deine Beauty-Expertin.",
+    "delaiModifInstagram": "Weniger als %{heures} Std. vor deinem Termin: Kontaktiere %{pro} auf Instagram",
+    "delaiModifDirect": "Weniger als %{heures} Std. vor deinem Termin: Kontaktiere %{pro} direkt",
+    "annulerRdv": "Absagen",
+    "reprogrammationImpossible": "Dieser Termin kann nicht verschoben werden.",
+    "photoRefusee": "Dieses Foto konnte nicht hinzugefügt werden. Versuch es mit einem anderen Bild.",
+    "photosNonEnvoyees": "Deine Fotos konnten nicht gesendet werden. Versuch es noch einmal.",
+    "unePhotoRefusee": "Ein Foto konnte nicht hinzugefügt werden. Versuch es mit einem anderen Bild.",
+    "photosRefusees": {
+      "one": "Ein Foto konnte nicht hinzugefügt werden. Versuch es mit einem anderen Bild.",
+      "other": "%{count} Fotos konnten nicht hinzugefügt werden. Versuch es mit anderen Bildern."
+    },
+    "cocheAcompteResa": "Hak zum Buchen das Feld zur Anzahlung an.",
+    "cocheEmpreinteResa": "Hak zum Buchen das Feld zur Kartengarantie an.",
+    "tropDeResaPaye": "Zu viele Buchungen von diesem Gerät in kurzer Zeit. Deine Zahlung wurde gerade storniert – versuch es in einer Stunde noch einmal oder ruf deine Beauty-Expertin direkt an.",
+    "tropDeResa": "Zu viele Buchungen von diesem Gerät in kurzer Zeit. Versuch es in einer Stunde noch einmal oder ruf deine Beauty-Expertin direkt an.",
+    "creneauPrisPaye": "Dieser Termin ist nicht mehr frei. Deine Zahlung wurde gerade storniert – wähle eine andere Uhrzeit.",
+    "paiementPasPret": "Die Zahlung ist noch nicht bereit. Warte kurz und versuch es noch einmal.",
+    "carteRefusee": "Die Karte konnte nicht bestätigt werden.",
+    "mesInspirationsPleines": "Meine Inspirationen (3/3)",
+    "ajouterInspirations": "Meine Inspirationen hinzufügen",
+    "emailPlaceholder": "deine@email.de",
+    "fraisReservation": "Buchungsgebühr",
+    "fraisEnPlus": "+ %{somme} Buchungsgebühr",
+    "dontFrais": "Davon %{somme} Buchungsgebühr.",
+    "libelleCliente": "Kundin",
+    "libelleDate": "Datum",
+    "libelleHeure": "Uhrzeit",
+    "etapeIdentification": "Anmeldung",
+    "etapeTechniques": "Behandlungen",
+    "etapeDate": "Datum",
+    "etapeHeure": "Uhrzeit",
+    "envoiEnCours": "Wird gesendet…",
+    "decalageEnCours": "Wird verschoben...",
+    "enregistrementEnCours": "Wird gespeichert…",
+    "jourDeRepos": "Ruhetag",
+    "nouvelleInspiration": "Neue Inspiration",
+    "bonjourPrenom": "Hallo %{prenom}!",
+    "aucunCreneauDuree": "An diesem Tag gibt es keinen freien Termin für %{duree}.",
+    "condEmpreinteTitre": "Kostenlose Absage bis %{delai} Std. vor dem Termin",
+    "condEmpreinteSuite": " – danach oder bei Nichterscheinen können %{total} abgebucht werden (%{empreinte} Kartengarantie + %{frais} Gebühren).",
+    "condPaiementRembourse": "Zahlung zu 100 % erstattet",
+    "condAcompteRembourse": "Anzahlung zu 100 % erstattet",
+    "condRembourseTitre": "%{quoi} bis %{delai} Std. vor dem Termin",
+    "condRembourseSuite": " – Pläne geändert? Sag mehr als %{delai} Std. vorher ab und du bekommst %{leTien} über %{somme} vollständig zurück (die Buchungsgebühr wird nicht erstattet). Bei weniger als %{delai} Std. behält deine Beauty-Expertin den Betrag.",
+    "consentEmpreinte": "Ich erlaube die Abbuchung von %{somme} bei Nichterscheinen oder Absage weniger als %{delai} Std. vorher.",
+    "consentPaiement": "Ich bin einverstanden, jetzt %{somme} zu zahlen. Der Betrag wird bei Nichterscheinen oder Absage weniger als %{delai} Std. vorher einbehalten.",
+    "adresseALaReservation": "Die genaue Adresse bekommst du direkt nach deiner Buchung.",
+    "adresseALaConfirmation": "Die genaue Adresse bekommst du am Vortag, wenn du deinen Termin bestätigst.",
+    "adressePorLaPro": "Die genaue Adresse schickt dir deine Beauty-Expertin direkt.",
+    "blocPrestation": "Behandlung",
+    "blocAcompte": "Anzahlung",
+    "blocEmpreinte": "Kartengarantie",
+    "rienDebiteAujourdhui": "Heute wird nichts abgebucht – nur bei Nichterscheinen oder Absage weniger als %{delai} Std. vorher.",
+    "prochaineDispo": "Nächster freier Termin: %{date} um %{heure}",
+    "questionsAvant": {
+      "one": "%{pro} hat eine Frage an dich, bevor sie deinen Termin festlegt.",
+      "other": "%{pro} hat %{count} Fragen an dich, bevor sie deinen Termin festlegt."
+    },
+    "etapeSur": "Schritt %{n}/%{total} – %{nom}",
+    "ongletAccueil": "Start",
+    "ongletAvis": "Bewertungen",
+    "ongletAdresse": "Adresse",
+    "reponseOui": "Ja",
+    "reponseNon": "Nein",
+    "dureeAuTotal": "%{duree} insgesamt",
+    "dispoPourDuree": "Verfügbarkeit für eine Dauer von %{duree}.",
+    "inspiPlusTard": " Gerade keine Inspiration zur Hand? Du kannst sie auch später hinzufügen, über den Link zur Verwaltung deiner Buchung.",
+    "commentairePlaceholder": "Weitere Infos für deine Beauty-Expertin…",
+    "consentementDonnees": "Mit der Bestätigung stimmst du zu, dass deine Daten nur für deinen Termin verwendet werden.",
+    "offert": "Geschenkt",
+    "gratuit": "Kostenlos",
+    "aPartirDe": "Ab %{prix}",
+    "empreinteBancaire": "Kartengarantie",
+    "prestationReglee": "Behandlung bezahlt",
+    "acompteVerse": "Anzahlung bezahlt",
+    "deduitDuPrix": "Wird vom Preis deiner Behandlung abgezogen. Vor Ort zahlst du noch %{reste}.",
+    "aucunCreneauCeJour": "An diesem Tag gibt es keinen freien Termin für %{duree}.",
+    "messageDe": "Nachricht von %{pro}",
+    "vousAvezRepondu": "%{question} – du hast „%{reponse}“ geantwortet",
+    "exemplePrenom": "Lena",
+    "exempleNom": "Müller",
+    "ligneAcompte": "Anzahlung",
+    "ligneSolde": "Restbetrag",
+    "lignePrestation": "Behandlung",
+    "erreurConfirmation": "Deine Buchung konnte nicht gespeichert werden. Es wurde nichts abgebucht. Versuch es gleich noch einmal oder schreib deiner Beauty-Expertin.",
+    "nouvellesFermees": "%{pro} nimmt gerade keine neuen Kundinnen an 🌸",
+    "suivreInsta": "Folge ihr auf Instagram, um nichts zu verpassen",
+    "numeroIndisponible": "Für diese Nummer ist Online-Buchung nicht möglich. Du kannst dich direkt an deine Beauty-Expertin wenden.",
+    "avec": "mit %{prenom}",
+    "avecQui": "Mit wem?",
+    "peuImporte": "Egal",
+    "avecMaj": "Mit %{prenom}",
+    "continuerAvec": "Weiter mit %{heure} →",
+    "proBadgeApp": "App herunterladen",
+    "creneauLibereCourt": "Der frei gewordene Termin dauert nur %{duree}, deine Behandlungen dauern %{choisie}. Wähle eine andere Uhrzeit.",
+    "enSupplement": "Als Extra",
+    "avecUneAutre": "Diese Behandlung gibt es nur zusammen mit einer anderen Leistung.",
+    "offres": "Angebote",
+    "nouvellesClientesUniquement": "Nur für Neukundinnen",
+    "placesRestantes": {
+      "one": "Nur noch ein Platz",
+      "other": "Nur noch %{count} Plätze"
+    },
+    "offreToucher": "Tippe auf ein Angebot und gib dann deine Nummer ein, um es zu nutzen.",
+    "offreReserveeNouvelles": "Dieses Angebot gilt nur für Neukundinnen. Du kannst unten deine Behandlungen wählen.",
+    "offrePlusDisponible": "Dieses Angebot ist nicht mehr verfügbar. Du kannst unten deine Behandlungen wählen.",
+    "voirToutesLesOffres": {
+      "one": "Angebot ansehen",
+      "other": "Alle %{count} Angebote ansehen"
+    },
+    "offreAutresJours": "Die anderen Tage kannst du weiterhin buchen, ohne das Angebot.",
+    "offreRetirer": "Alle Tage ohne das Angebot ansehen",
+    "offreRetirerPack": "Andere Leistung wählen",
+    "paiementSecuriseMollie": "Sichere Zahlung über Mollie – das Geld geht direkt an deine Beauty-Expertin, Glamia hält nie Gelder.",
+    "redirigeeMollie": "Du zahlst auf der sicheren Seite von Mollie (Karte, Apple Pay, Google Pay) und kommst dann hierher zurück.",
+    "consentMollie": "Ich bin einverstanden, %{somme} an %{pro} zu zahlen (%{acompte} Anzahlung + %{frais} Buchungsgebühr), und akzeptiere die %{conditions}. Absage mehr als %{delai} Std. vorher: Anzahlung wird erstattet, Gebühr nicht. Absage weniger als %{delai} Std. vorher oder Nichterscheinen: Anzahlung wird einbehalten.",
+    "payerAcompte": "%{somme} bezahlen",
+    "emailPourPaiement": "Deine E-Mail, für die Zahlungsbestätigung",
+    "identitePaiement": "Für die Anzahlung brauchen wir deinen Vornamen, deinen Nachnamen und eine gültige E-Mail.",
+    "horizonMessage": "%{pro} vergibt Termine höchstens %{duree} im Voraus: Buchbar bis %{date}.",
+    "horizonDuree": {
+      "14": "2 Wochen",
+      "30": "1 Monat",
+      "60": "2 Monate",
+      "90": "3 Monate",
+      "180": "6 Monate",
+      "365": "1 Jahr"
+    },
+    "horizonPro": "Deine Beauty-Expertin",
+    "paiementProMollie": "Die Zahlung geht direkt an %{pro}, die dir nach ihren Stornobedingungen erstattet. Sicher über Mollie (Karte, Apple Pay, Google Pay). Glamia hält nie dein Geld.",
+    "conditionsClientes": "Bedingungen für Kundinnen",
+    "condMollieTitre": "Kostenlose Absage bis %{delai} Std. vorher",
+    "condMollieTexte": ": Du bekommst deine Anzahlung von %{somme} zurück (die Buchungsgebühr nicht). Danach oder wenn du nicht kommst, wird sie einbehalten.",
+    "emailPourContinuer": "Gib deine E-Mail ein, um weiterzumachen",
+    "paiementJourMollie": "Die Zahlung geht direkt an %{pro}, sicher über Mollie (Karte, Apple Pay, Google Pay). Glamia hält nie dein Geld.",
+    "consentJourMollie": "Ich bin einverstanden, %{somme} an %{pro} für meine Behandlung am %{date} zu zahlen (%{montant} + %{frais} Buchungsgebühr), und akzeptiere die %{conditions}."
+  },
+  "commun": {
+    "chargement": "Wird geladen...",
+    "retour": "← Zurück",
+    "erreur": "Fehler"
+  },
+  "confirmation": {
+    "lienExpire": "Link abgelaufen",
+    "lienExpireDetail": "Dieser Bestätigungslink ist nicht mehr gültig.",
+    "demanderNouveauLien": "Bitte deine Beauty-Expertin um einen neuen Link.",
+    "dejaConfirme": "Termin schon bestätigt",
+    "votreRdvChez": "Dein Termin bei",
+    "estDejaConfirme": "ist bereits bestätigt.",
+    "rdvAnnule": "Termin abgesagt",
+    "rdvAnnuleDetail": "Dieser Termin wurde abgesagt.",
+    "votreRdv": "Dein Termin",
+    "decaler": "Termin verschieben",
+    "choisirNouvelleDate": "Wähle ein neues Datum",
+    "aucunCreneau": "An diesem Tag gibt es keinen freien Termin.",
+    "confirme": "Termin bestätigt!",
+    "estConfirme": "ist bestätigt.",
+    "fermerPage": "Du kannst diese Seite jetzt schließen.",
+    "bienAnnule": "Dein Termin wurde abgesagt.",
+    "decale": "Termin verschoben!",
+    "bienDecale": "Dein Termin wurde verschoben.",
+    "nouvelEmail": "Du bekommst eine neue Bestätigungs-E-Mail.",
+    "erreurDetail": "Etwas ist schiefgelaufen. Versuch es noch einmal oder wende dich an deine Beauty-Expertin.",
+    "confirmerMonRdv": "Termin bestätigen",
+    "annulerMonRdv": "Termin absagen",
+    "creneauPris": "Dieser Termin ist nicht mehr frei. Wähle einen anderen.",
+    "troisPhotosMax": {
+      "one": "Maximal 3 Fotos: Nur das erste wurde behalten",
+      "other": "Maximal 3 Fotos: Nur die ersten %{count} wurden behalten"
+    },
+    "instructions": "Hinweise zu deinem Termin",
+    "emailAJour": "Wir haben dir eine aktualisierte Bestätigungs-E-Mail geschickt",
+    "dureeTotale": "Gesamtdauer: %{duree}",
+    "envoiPhoto": "Wird gesendet…",
+    "troisPhotosEnvoyees": "Deine 3 Fotos wurden übermittelt.",
+    "ajouterPhotos": {
+      "one": "Zeig, was du dir vorstellst – füge bis zu %{count} Foto hinzu (optional).",
+      "other": "Zeig, was du dir vorstellst – füge bis zu %{count} Fotos hinzu (optional)."
+    },
+    "prendrePhoto": "Aufnehmen",
+    "importerPhoto": "Hochladen",
+    "confirmationEnCours": "Wird bestätigt...",
+    "annulationEnCours": "Wird abgesagt..."
+  },
+  "merci": {
+    "introuvable": "Zahlung nicht gefunden",
+    "lienExpire": "Der Link ist vielleicht abgelaufen. Wende dich an deine Beauty-Expertin.",
+    "verification": "Zahlung wird geprüft…",
+    "enCours": "Zahlung läuft",
+    "recharge": "Lade diese Seite in ein paar Sekunden neu.",
+    "valide": "Zahlung bestätigt",
+    "prevenue": "Danke! Deine Beauty-Expertin wurde benachrichtigt 💅",
+    "facture": "Meinen Beleg speichern (PDF)"
+  },
+  "payer": {
+    "lienIndisponible": "Link nicht verfügbar",
+    "dejaRegle": "Bereits bezahlt",
+    "dejaRegleDetail": "Diese Zahlung ist erledigt. Danke 💅",
+    "voirFacture": "Meinen Beleg ansehen",
+    "indisponible": "Zahlung nicht verfügbar",
+    "paiementSecurise": "Sichere Zahlung · Mollie",
+    "echec": "Die Zahlung hat nicht geklappt. Versuch es noch einmal.",
+    "echecCourt": "Die Zahlung hat nicht geklappt.",
+    "regleEnSecuriteAvecPrenom": "Hallo %{prenom}, bezahl deine Behandlung ganz sicher.",
+    "regleEnSecurite": "Bezahl deine Behandlung ganz sicher.",
+    "enCours": "Zahlung…",
+    "payerMontant": "%{montant} bezahlen",
+    "fraisCarteEtrangere": "Bei einer Karte aus einem anderen Land als dem deiner Beauty-Expertin können höhere Gebühren anfallen.",
+    "securiseAvecPrenom": "Hallo %{prenom}, sichere deinen Termin.",
+    "securise": "Sichere deinen Termin.",
+    "rienDebite": "Heute wird nichts abgebucht. Bei Nichterscheinen oder später Absage können %{total} abgebucht werden.",
+    "enregistrerCarte": "Karte hinterlegen",
+    "acompteRegle": "Anzahlung bezahlt",
+    "empreinteEnregistree": "Karte hinterlegt",
+    "rdvSecurise": "Dein Termin ist gesichert. Bis bald 💅"
+  },
+  "avis": {
+    "merci": "Danke!",
+    "merciDetail": "Deine Bewertung ist angekommen. Sie hilft anderen Kundinnen bei ihrer Entscheidung.",
+    "titre": "Deine Bewertung zu diesem Termin",
+    "prenomInitiale": "Deine Bewertung erscheint mit deinem Vornamen und dem Anfangsbuchstaben deines Nachnamens.",
+    "rdvAnnule": "Termin abgesagt",
+    "tropTot": "Etwas zu früh",
+    "delaiPasse": "Die Frist ist abgelaufen",
+    "envoyer": "Bewertung senden",
+    "lienInconnu": "Dieser Link gehört zu keinem Termin.",
+    "rdvAnnuleDetail": "Dieser Termin wurde abgesagt, es gibt nichts zu bewerten.",
+    "tropTotDetail": "Du kannst deine Bewertung abgeben, sobald der Termin vorbei ist.",
+    "delaiPasseDetail": "Dieser Termin liegt zu lange zurück, um ihn noch zu bewerten.",
+    "dejaLaisse": "Deine Bewertung wurde gespeichert. Danke!",
+    "photoIllisible": "Eines der Fotos konnte nicht gelesen werden. Versuch es mit einem anderen.",
+    "envoiRate": "Das Senden hat nicht geklappt. Versuch es gleich noch einmal.",
+    "envoiRateConnexion": "Das Senden hat nicht geklappt. Prüfe deine Verbindung.",
+    "placeholder": "Wie fandest du das Ergebnis, den Empfang… (optional)",
+    "photo": "Foto",
+    "lienIntrouvable": "Link nicht gefunden",
+    "dejaEnvoye": "Bereits gesendet"
+  },
+  "stripe": {
+    "reprise": "Verbindung fortsetzen",
+    "repriseDetail": "Der Link ist abgelaufen. Öffne wieder den Bereich „Anzahlungen & Zahlungen“",
+    "repriseDetail2": "in Glamia, um dort weiterzumachen, wo du aufgehört hast.",
+    "ouvrirGlamia": "Glamia öffnen",
+    "compteValide": "Konto bestätigt!",
+    "paiementsActifs": "Deine Zahlungen sind aktiviert. Wir bringen dich",
+    "versLaCaisse": "zurück zu deiner Glamia-Kasse…",
+    "ouvrirMaCaisse": "Meine Kasse öffnen",
+    "ouvertureGlamia": "Glamia wird geöffnet...",
+    "telechargerApp": "lade die App im App Store herunter"
+  },
+  "notif": {
+    "uneCliente": "Eine Kundin",
+    "uneClienteMinuscule": "eine Kundin",
+    "taPraticienne": "deine Beauty-Expertin",
+    "rdvDecaleTitre": "📅 Termin verschoben",
+    "rdvDecale": "%{prenom} hat ihren Termin vom %{avant} um %{heureAvant} auf den %{apres} um %{heure} verschoben",
+    "rdvConfirme": "%{prenom} hat ihren Termin am %{date} um %{heure} bestätigt",
+    "rdvAnnule": "%{prenom} hat ihren Termin am %{date} um %{heure} abgesagt",
+    "avisAvecPrestation": "%{auteur} hat dir eine Bewertung zu %{prestation} hinterlassen.",
+    "avis": "%{auteur} hat dir eine Bewertung hinterlassen.",
+    "attenteTitre": "🌸 Eine Kundin wartet auf einen Termin",
+    "attente": "%{nom} möchte am %{jour} kommen (%{duree}). Sie wird benachrichtigt, wenn ein Termin frei wird.",
+    "litige": "Eine Kundin beanstandet eine Abbuchung von %{montant}. Öffne deinen Stripe-Bereich, um auf die Beanstandung zu antworten.",
+    "virementRateTitre": "Deine Auszahlung ist nicht rausgegangen",
+    "virementRate": "Deine Bank hat die Auszahlung aus deiner Kasse abgelehnt. Prüfe deine IBAN in deiner Kasse – dein Geld ist noch da.",
+    "compteBloque": "Dein Stripe-Konto nimmt keine Zahlungen mehr an. Bring es in deiner Kasse in Ordnung, um weiter Zahlungen zu erhalten.",
+    "caissePreteTitre": "Deine Kasse ist bereit 🎉",
+    "caissePrete": "Deine Kundinnen können online bezahlen. Öffne deine Kasse, um deine Einstellungen zu sehen.",
+    "pieceRequiseTitre": "Ein Ausweisdokument wird benötigt",
+    "pieceRequise": "Stripe konnte deine Identität nicht automatisch prüfen. Lade ein Ausweisdokument hoch, um deine Zahlungen zu aktivieren.",
+    "compteBloqueTitre": "Stripe-Konto muss geprüft werden",
+    "litigeTitre": "Anzahlung beanstandet ⚠️",
+    "taCliente": "Deine Kundin",
+    "inspirationsTitre": "Neue Inspirationen 💅",
+    "inspirations": {
+      "one": "%{nom} hat ein Inspirationsfoto für ihren Termin am %{date} hinzugefügt.",
+      "other": "%{nom} hat %{count} Inspirationsfotos für ihren Termin am %{date} hinzugefügt."
+    },
+    "paiementRecuTitre": "Zahlung erhalten 💸",
+    "paiementRecu": "%{montant} von %{prenom} – deiner Kasse gutgeschrieben",
+    "paiementRecuSansNom": "%{montant} – deiner Kasse gutgeschrieben",
+    "prestationsModifiees": "%{prenom} hat ihre Behandlungen am %{date} um %{heure} geändert: %{prestations}",
+    "nouveauRdvNom": "%{prenom} %{nom} hat %{prestations} am %{date} um %{heure} gebucht%{appel}",
+    "nouveauRdv": "%{prenom} hat %{prestations} am %{date} um %{heure} gebucht%{appel}",
+    "rdvReprogramme": "%{prenom} hat ihren Termin auf den %{date} um %{heure} verschoben",
+    "rdvConfirmeTitre": "✅ Termin bestätigt",
+    "rdvAnnuleTitre": "❌ Termin abgesagt",
+    "nouvelAvisTitre": "Neue Bewertung %{etoiles}",
+    "rdvModifieTitre": "🌸 Termin geändert",
+    "rdvReprogrammeTitre": "📅 Termin verschoben",
+    "nouvelleClienteTitre": "🌸 Neue Kundin!",
+    "nouvelleClienteContactTitre": "🌸 Neue Kundin · 📞 Bitte kontaktieren",
+    "nouveauRdvTitre": "🌸 Neuer Termin",
+    "nouveauRdvContactTitre": "🌸 Neuer Termin · 📞 Bitte kontaktieren",
+    "souhaiteEtreContactee": "📞 %{prenom} möchte kontaktiert werden!"
+  },
+  "creneaux": {
+    "jourIndisponible": "Dieser Tag ist nicht mehr verfügbar. Wähle ein anderes Datum.",
+    "jourFerme": "An diesem Tag kann nicht mehr gebucht werden. Wähle ein anderes Datum.",
+    "creneauRetire": "Dieser Termin wird nicht mehr angeboten. Wähle einen anderen.",
+    "creneauPris": "Dieser Termin wurde gerade gebucht 😔 Wähle einen anderen."
+  },
+  "aide": {
+    "titre": "Hilfe & Support",
+    "intro": "Eine Frage, ein Problem, eine Idee? Wir sind für dich da. Wir lesen alles und antworten meist innerhalb von 24 bis 48 Stunden (an Werktagen).",
+    "nousContacter": "Kontakt",
+    "ecrireEmail": "An contact@glamia.pro schreiben",
+    "ecrireInstagram": "Schreib uns auf Instagram (@glamia.officiel)",
+    "essaiDebut": "Nach der Installation testest du",
+    "essaiQuatorzeJours": "ganz Glamia 14 Tage lang kostenlos",
+    "abonnementApple": "Glamia-Abos werden von Apple verwaltet. Zum Ändern oder Kündigen öffne",
+    "gererAbonnement": "Mein Abo verwalten oder kündigen",
+    "bug": "Ich habe einen Fehler oder ein Problem beim Anmelden",
+    "supprimerCompte": "Mein Konto und meine Daten löschen",
+    "vousEtesCliente": "Du bist Kundin und hast einen Termin gebucht?",
+    "description": "Brauchst du Hilfe mit Glamia? Schreib uns per E-Mail oder auf Instagram und finde Antworten auf die häufigsten Fragen.",
+    "reglages": "Einstellungen",
+    "abonnements": "Abonnements",
+    "cheminApple": " auf deinem iPhone → tippe oben auf deinen Namen → ",
+    "resiliationEffet": "Die Kündigung gilt zum Ende des bereits bezahlten Zeitraums; bis dahin behältst du den Zugang.",
+    "metaTitre": "Hilfe & Support – Glamia",
+    "essaiTitre": "Wie funktioniert die kostenlose Testphase?",
+    "essaiSuite": "Nach der Testphase kannst du in der kostenlosen Version bleiben oder zu Glamia Pro wechseln – für unbegrenzt viele Kundinnen und erweiterte Statistiken. Es wird nichts abgebucht, solange du kein Abo wählst.",
+    "payTitre": "Zahlungen: Wie bekomme ich mein Geld?",
+    "payTexte": "In der App kannst du Zahlungen deiner Kundinnen per Karte annehmen, ohne Terminal (die Karte wird einfach an dein iPhone gehalten), bei der Buchung eine Anzahlung oder Kartengarantie verlangen und einen Zahlungslink per SMS senden. Alles siehst du in deiner Glamia-Kasse. Wenn du eine Frage zu einer Zahlung oder Rückerstattung hast, schreib uns: Wir schauen es uns gemeinsam an.",
+    "bugTexte": "Schließ die App komplett und öffne sie wieder; wenn das Problem bleibt, melde dich ab und wieder an. Reicht das nicht, schreib uns an contact@glamia.pro und beschreib, was passiert (wenn möglich mit Screenshot): Wir antworten dir schnell.",
+    "supprimerCompteTexte": "Du kannst jederzeit die endgültige Löschung deines Kontos und all deiner Daten verlangen, indem du uns von der E-Mail-Adresse deines Kontos an contact@glamia.pro schreibst. Die Löschung erfolgt innerhalb weniger Tage, gemäß DSGVO.",
+    "clienteTexte": "Um einen Termin zu ändern oder abzusagen, nutze den Buchungslink, den deine Beauty-Expertin dir geschickt hat, oder wende dich direkt an sie. Bei einem technischen Problem mit der Online-Buchung schreib uns an contact@glamia.pro."
+  },
+  "cgu": {
+    "titre": "Allgemeine Nutzungsbedingungen",
+    "maj": "Zuletzt aktualisiert: 24. November 2026",
+    "contact": "Bei Fragen:",
+    "sections": [
+      {
+        "titre": "1. Wer wir sind und wofür diese Bedingungen gelten",
+        "paragraphes": [
+          "Glamia ist eine App für Terminverwaltung, Kundinnenverwaltung und Zahlungen für Beauty-Profis. Diese Bedingungen bilden einen Vertrag zwischen dir und Glamia und gelten jedes Mal, wenn du die App, die Buchungsseite, die sie für dich veröffentlicht, oder einen damit verbundenen Dienst nutzt (im Folgenden „der Dienst“).",
+          "Wenn du diese Bedingungen nicht akzeptierst, nutze den Dienst nicht."
+        ]
+      },
+      {
+        "titre": "2. Wer den Dienst nutzen darf",
+        "paragraphes": [
+          "Der Dienst ist der beruflichen Nutzung durch Beauty-Profis vorbehalten. Mit deiner Anmeldung erklärst du, mindestens 18 Jahre alt zu sein, für dein Business verbindlich handeln zu dürfen und den Dienst im Rahmen deiner beruflichen Tätigkeit zu nutzen.",
+          "Deine Kundinnen haben kein Konto: Sie nutzen nur die Buchungsseite, die du veröffentlichst."
+        ]
+      },
+      {
+        "titre": "3. Dein Konto",
+        "paragraphes": [
+          "Du bist für die Vertraulichkeit deiner Zugangsdaten und für alles verantwortlich, was über dein Konto geschieht. Sag uns sofort Bescheid, wenn du glaubst, dass es ohne deine Zustimmung genutzt wurde.",
+          "Du verpflichtest dich, bei der Anmeldung korrekte Angaben zu machen und sie aktuell zu halten. Wir können ein Konto mit falschen oder irreführenden Angaben sperren."
+        ]
+      },
+      {
+        "titre": "4. Erlaubte Nutzung",
+        "paragraphes": [
+          "Du verpflichtest dich, den Dienst für seinen Zweck zu nutzen: deine Termine verwalten, deine Kundinnen betreuen und Zahlungen für Behandlungen annehmen, die du tatsächlich erbringst.",
+          "Du darfst nicht:"
+        ],
+        "liste": [
+          "den Dienst rechtswidrig nutzen oder damit etwas Rechtswidriges organisieren;",
+          "rechtswidrige oder beleidigende Inhalte oder Inhalte, die Rechte Dritter verletzen, hochladen;",
+          "versuchen, auf Daten anderer Profis oder ihrer Kundinnen zuzugreifen;",
+          "den Code des Dienstes kopieren, weiterverkaufen, dekompilieren oder zu extrahieren versuchen;",
+          "ihn nutzen, um gesetzeswidrig unerwünschte Werbenachrichten zu versenden."
+        ]
+      },
+      {
+        "titre": "5. Die Daten deiner Kundinnen – deine Rolle und unsere",
+        "paragraphes": [
+          "Du entscheidest, welche Informationen du über deine Kundinnen speicherst und warum. Im Sinne der DSGVO bist du dafür VERANTWORTLICHE, und Glamia handelt als dein AUFTRAGSVERARBEITER: Wir verarbeiten die Daten nach deinen Weisungen, um den Dienst zu betreiben.",
+          "Du stehst dafür ein, eine Rechtsgrundlage für die Erhebung und Nutzung dieser Daten zu haben und deine Kundinnen darüber zu informieren. Wir stehen für ihre Sicherheit ein und dafür, sie nur für den Betrieb des Dienstes zu nutzen.",
+          "Für DEINE EIGENEN Kontodaten ist dagegen Glamia Verantwortlicher: deine Anmeldung, dein Abo, deine Nutzung der App.",
+          "Die Einzelheiten dieser Aufteilung, wie Art. 28 DSGVO sie verlangt, findest du in unserer {confidentialite}."
+        ]
+      },
+      {
+        "titre": "6. Zahlungen",
+        "paragraphes": [
+          "Mit Glamia kannst du bei der Buchung eine Anzahlung verlangen, für einen bereits gebuchten Termin einen Anzahlungslink senden und am Tag des Termins einen Zahlungslink senden. Diese Zahlungen werden von Mollie B.V., Keizersgracht 126, 1015 CW Amsterdam, Niederlande, abgewickelt, einem zugelassenen Zahlungsinstitut unter der Aufsicht von De Nederlandsche Bank.",
+          "Um Zahlungen anzunehmen, eröffnest du in der App dein eigenes Mollie-Konto auf deinen Namen. Für dieses Konto gilt der Vertrag, den du direkt mit Mollie schließt. Glamia ist keine Bank und hält nie dein Geld: Jede Zahlung geht direkt auf dein Mollie-Konto, und du selbst verwaltest die Auszahlungen auf dein Bankkonto.",
+          "Mit dem Aktivieren der Zahlungen erlaubst du Glamia, auf deinem Mollie-Konto für dich zu handeln, im Rahmen dessen, was du in der App akzeptiert hast: die Zahlungen deiner Termine einsehen, den Anteil von Glamia an der Buchungsgebühr einziehen und deinen Kundinnen nach den Stornobedingungen erstatten, die du festgelegt und die sie akzeptiert haben. Du kannst diese Erlaubnis jederzeit in deinem Mollie-Konto widerrufen; die Online-Zahlungen enden dann.",
+          "Deine Kundinnen zahlen zusätzlich zur Anzahlung eine Buchungsgebühr, und du erhältst deine Anzahlung vollständig. Mollie zieht seine eigenen Gebühren von deinem Guthaben ab, insbesondere für jede Rückerstattung und für bestimmte Karten (Firmenkarten oder außerhalb Europas ausgegebene Karten), in der in der App angegebenen Höhe. Bereits für eine Zahlung abgezogene Mollie-Gebühren werden bei einer Rückerstattung nicht zurückgegeben.",
+          "Steht einer Kundin eine Rückerstattung zu (Absage innerhalb der Fristen deiner Stornobedingungen, Absage durch dich oder bei Zahlung bereits vergebener Termin), löst Glamia sie über dein Mollie-Konto aus; dafür muss dein Guthaben sie decken. Glamia empfiehlt dir, die für anstehende Rückerstattungen nötigen Beträge auf deinem Konto zu lassen. Reicht dein Guthaben nicht aus, wartet die Rückerstattung, bis du dein Konto aufgefüllt hast, und neue Anzahlungen werden pausiert, bis sie ausgeführt ist.",
+          "Du bleibst verantwortlich für die Preise, die du festlegst, für die Storno- und No-Show-Bedingungen, die du deinen Kundinnen zeigst, für die Rückerstattungen, die du schuldest, und für deine steuerlichen und buchhalterischen Pflichten.",
+          "Die Einnahmen, die du über Glamia erzielst, sind steuerpflichtig und müssen angegeben werden. In Frankreich musst du sie bei der Steuerverwaltung (impots.gouv.fr) und deine Sozialabgaben bei der Urssaf (urssaf.fr; für Kleinstunternehmer: autoentrepreneur.urssaf.fr) melden. Arbeitest du außerhalb Frankreichs, erledigst du das bei den Behörden deines Landes. Gemäß Art. 242 bis des französischen Code général des impôts erinnern wir dich an diese Pflichten, und wo das Gesetz es verlangt (Art. 1649 ter A ff. desselben Gesetzbuchs), übermitteln wir der Steuerverwaltung die Beträge, die du über Glamia erhalten hast.",
+          "Bankbeanstandungen betreffen deine Kundin und dich. Glamia stellt dir die vorhandenen Nachweise zur Verfügung, insbesondere die von deiner Kundin akzeptierten Bedingungen mit Datum und Uhrzeit, damit du darauf antworten kannst. Bei wiederholten Beanstandungen können die Anzahlungen auf deiner Buchungsseite pausiert werden.",
+          "Muss Glamia nach einer Rückerstattung oder Beanstandung zu einer über Glamia auf deinem Mollie-Konto eingegangenen Zahlung einen Betrag an Mollie zahlen, weil dein Guthaben ihn nicht deckte, verpflichtest du dich, Glamia diesen Betrag innerhalb von 30 Tagen zu erstatten."
+        ]
+      },
+      {
+        "titre": "7. Abo und Abrechnung",
+        "paragraphes": [
+          "Kostenpflichtige Abos werden über den App Store verkauft und von Apple abgerechnet. Verlängerungen, Kündigungen und Erstattungen folgen den Regeln von Apple und den Einstellungen deines App-Store-Kontos, nicht unseren.",
+          "Endet dein Abo, wechselt dein Konto in einen eingeschränkten Modus: Deine Daten bleiben erhalten, aber einige Funktionen stehen nicht mehr zur Verfügung. Wir informieren dich vorher."
+        ]
+      },
+      {
+        "titre": "8. Der Dienst wird so bereitgestellt, wie er ist",
+        "paragraphes": [
+          "Wir tun alles dafür, dass der Dienst verfügbar und korrekt ist, können aber keinen unterbrechungs- oder fehlerfreien Betrieb garantieren. Wir schulden ein Bemühen, keinen Erfolg.",
+          "Der Dienst hängt von Dritten ab – Apple, Mollie, Hosting-Anbieter, E-Mail-Anbieter, Mobilfunknetze. Für deren Ausfälle haften wir nicht, tun aber, was vernünftigerweise in unserer Macht steht, um die Folgen für dich zu begrenzen."
+        ]
+      },
+      {
+        "titre": "9. Unsere Haftung dir gegenüber",
+        "paragraphes": [
+          "Nichts in diesen Bedingungen beschränkt oder schließt unsere Haftung bei Personenschäden, Vorsatz oder grober Fahrlässigkeit aus, noch in Fällen, in denen das Gesetz dies verbietet.",
+          "Vorbehaltlich dessen und soweit gesetzlich zulässig:"
+        ],
+        "liste": [
+          "haften wir nicht für indirekte Schäden: entgangenen Gewinn, Verlust von Kundinnen, Imageschäden, verpasste Termine, erhoffte Einsparungen;",
+          "haften wir für Verlust oder Veränderung von Daten nur bis zur Wiederherstellung der letzten Sicherung, die uns vorliegt;",
+          "ist unsere Gesamthaftung für alle Ansprüche aus einem Zeitraum von zwölf Monaten auf den Betrag begrenzt, den du uns in diesem Zeitraum gezahlt hast, oder auf 100 Euro, falls dieser Betrag höher ist."
+        ]
+      },
+      {
+        "titre": "10. Wofür du uns gegenüber einstehst",
+        "paragraphes": [
+          "Du stellst uns frei von allen Ansprüchen, Verurteilungen, Bußgeldern oder angemessenen Kosten, die uns durch deine Nutzung des Dienstes entstehen – insbesondere durch einen Anspruch einer deiner Kundinnen, einen DSGVO-Verstoß auf deiner Seite oder eine steuer- oder verbraucherrechtliche Pflicht, die du nicht eingehalten hast."
+        ]
+      },
+      {
+        "titre": "11. Geistiges Eigentum",
+        "paragraphes": [
+          "Der Dienst – sein Design, sein Code, seine Marke, seine Inhalte – gehört Glamia. Diese Bedingungen geben dir das Recht, ihn zu nutzen, solange dein Konto besteht; sie übertragen kein Eigentum.",
+          "Was du in Glamia einstellst, bleibt deins: deine Behandlungsnamen, deine Preise, deine Fotos, deine Kundinnenkarteien. Du erteilst uns nur die Erlaubnis, die nötig ist, um sie anzuzeigen und zu verarbeiten, damit der Dienst für dich funktioniert.",
+          "Du garantierst, die Rechte an den Fotos und Texten zu haben, die du veröffentlichst, und die Zustimmung der auf deinen Fotos erkennbaren Personen. Wird uns ein Inhalt gemeldet, der Rechte anderer verletzt, können wir ihn ohne Vorankündigung entfernen. Inhalte meldest du an: contact@glamia.pro."
+        ]
+      },
+      {
+        "titre": "12. Sperrung und Schließung des Kontos",
+        "paragraphes": [
+          "Du kannst dein Konto jederzeit schließen. Vorher kannst du deine Kundinnenkartei exportieren, auch wenn dein Abo abgelaufen ist.",
+          "Wir können ein Konto sperren oder schließen, das gegen diese Bedingungen verstößt, andere Nutzerinnen oder ihre Kundinnen gefährdet, oder wenn das Gesetz es verlangt. Wenn es vernünftigerweise möglich ist, informieren wir dich vorher."
+        ]
+      },
+      {
+        "titre": "13. Änderungen",
+        "paragraphes": [
+          "Wir können den Dienst und diese Bedingungen weiterentwickeln. Betrifft eine Änderung deine Rechte wesentlich, informieren wir dich vor ihrem Inkrafttreten in der App oder per E-Mail. Nutzt du den Dienst nach diesem Datum weiter, gilt das als Zustimmung."
+        ]
+      },
+      {
+        "titre": "14. Anwendbares Recht und Gerichtsstand",
+        "paragraphes": [
+          "Diese Bedingungen unterliegen französischem Recht.",
+          "Für alle Streitigkeiten über ihr Zustandekommen, ihre Erfüllung oder ihre Auslegung sind ausschließlich die Gerichte in Paris zuständig, auch bei mehreren Beklagten oder bei Streitverkündung. Diese Klausel wird zwischen Unternehmern vereinbart, gemäß Art. 48 der französischen Zivilprozessordnung (Code de procédure civile).",
+          "Vor jeder Klage verpflichten wir uns gegenseitig, eine gütliche Lösung zu suchen: Schreib uns, wir antworten."
+        ]
+      },
+      {
+        "titre": "15. Kontakt",
+        "paragraphes": [
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "confidentialite": {
+    "titre": "Datenschutzerklärung",
+    "maj": "Zuletzt aktualisiert: 21. November 2026",
+    "contact": "Um deine Rechte auszuüben, schreib uns an:",
+    "sections": [
+      {
+        "titre": "1. Wer für deine Daten verantwortlich ist",
+        "paragraphes": [
+          "Glamia ist eine App für Terminverwaltung und Zahlungen für Beauty-Profis.",
+          "Es gibt zwei verschiedene Situationen, und der Unterschied ist wichtig:",
+          "Wenn du bei einer Beauty-Expertin einen Termin buchst, entscheidet SIE, was sie über dich speichert und warum. Sie ist dafür die Verantwortliche. Glamia handelt als ihr Auftragsverarbeiter im Sinne von Art. 28 DSGVO: Wir speichern und verarbeiten diese Daten nach ihren Weisungen, damit ihre Buchungsseite und ihr Kalender funktionieren. Eine Anfrage zu deinen Daten richtest du zuerst an sie; wir helfen ihr bei der Antwort.",
+          "Wenn eine Beauty-Expertin ein Glamia-Konto anlegt, ist Glamia für ihre eigenen Kontodaten verantwortlich."
+        ]
+      },
+      {
+        "titre": "2. Was wir erheben",
+        "paragraphes": [
+          "Bei der Online-Buchung erheben wir:"
+        ],
+        "liste": [
+          "Vor- und Nachname;",
+          "E-Mail-Adresse;",
+          "Telefonnummer;",
+          "gewählte Behandlungen, Datum und Uhrzeit des Termins;",
+          "Kommentare und Inspirationsfotos, die du sendest, falls vorhanden;",
+          "Antworten auf die Fragen, die deine Beauty-Expertin vor der Buchung stellt."
+        ]
+      },
+      {
+        "titre": "3. Zahlungen",
+        "paragraphes": [
+          "Wenn du online eine Anzahlung oder Zahlung leistest, speichern wir Betrag, Art und Datum der Transaktion sowie die technischen Kennungen der Zahlung.",
+          "Deine Kartendaten werden direkt von Mollie B.V. erfasst und verarbeitet, einem zugelassenen Zahlungsinstitut unter der Aufsicht von De Nederlandsche Bank, zertifiziert nach dem PCI-DSS-Standard. Sie laufen nicht über Glamia und werden nie auf unseren Servern gespeichert.",
+          "Wenn du die Bedingungen einer Online-Zahlung akzeptierst, bewahren wir einen Nachweis dieser Zustimmung auf: die angezeigten Texte, Datum und Uhrzeit, deine IP-Adresse und die Art des verwendeten Geräts. Dieser Nachweis dient nur dazu, auf eine mögliche Beanstandung der Zahlung zu antworten (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO), und wird 18 Monate nach dem Termin aufbewahrt."
+        ]
+      },
+      {
+        "titre": "4. Wozu und auf welcher Rechtsgrundlage",
+        "paragraphes": [
+          "Deine Daten dienen nur der Buchung: deinen Termin verwalten, Bestätigungen und Erinnerungen senden, Zahlungen und Rückerstattungen abwickeln und dir und deiner Beauty-Expertin den Austausch über den Termin ermöglichen.",
+          "Unsere Rechtsgrundlagen sind die Erfüllung des von dir gewünschten Dienstes (Art. 6 Abs. 1 lit. b DSGVO), unsere gesetzlichen und buchhalterischen Pflichten für Zahlungsnachweise (Art. 6 Abs. 1 lit. c) und unser berechtigtes Interesse, den Dienst sicher und funktionsfähig zu halten (Art. 6 Abs. 1 lit. f)."
+        ]
+      },
+      {
+        "titre": "5. Wir verkaufen deine Daten nicht",
+        "paragraphes": [
+          "Wir verkaufen deine personenbezogenen Daten nicht und geben sie für keinerlei Werbezwecke weiter. Das haben wir nie getan.",
+          "Zugriff haben nur die Beauty-Expertin, bei der du buchst, und die unten aufgeführten technischen Dienstleister."
+        ]
+      },
+      {
+        "titre": "6. Wer sie sonst verarbeitet",
+        "paragraphes": [
+          "Wir arbeiten nur mit Dienstleistern, die für den Betrieb des Dienstes unbedingt nötig sind:"
+        ],
+        "liste": [
+          "Hosting: Supabase, auf Servern in der Europäischen Union.",
+          "Zahlungen: Mollie B.V. (Amsterdam, Niederlande), für die sichere Abwicklung der Zahlungen.",
+          "Versand der E-Mails (Bestätigungen, Erinnerungen): unser E-Mail-Dienstleister.",
+          "Benachrichtigungen: Expo, um deine Beauty-Expertin auf ihrem Handy zu benachrichtigen."
+        ]
+      },
+      {
+        "titre": "7. Wo deine Daten gespeichert sind",
+        "paragraphes": [
+          "Deine Daten werden in der Europäischen Union gespeichert.",
+          "Ist bei einem unserer Dienstleister eine Übermittlung außerhalb der Union nötig, stützt sie sich auf einen Angemessenheitsbeschluss oder auf die Standardvertragsklauseln der Europäischen Kommission, und wir verlangen dasselbe Schutzniveau."
+        ]
+      },
+      {
+        "titre": "8. Wie lange wir sie aufbewahren",
+        "paragraphes": [
+          "Deine Termindaten werden für die Dauer der Beziehung zu deiner Beauty-Expertin aufbewahrt und innerhalb von 12 Monaten nach deinem letzten Termin gelöscht.",
+          "Zahlungs- und Rechnungsnachweise werden so lange aufbewahrt, wie unsere gesetzlichen und buchhalterischen Pflichten es verlangen, was länger sein kann."
+        ]
+      },
+      {
+        "titre": "9. Deine Rechte",
+        "paragraphes": [
+          "Du hast ein Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit sowie das Recht, einer auf unser berechtigtes Interesse gestützten Verarbeitung zu widersprechen. Du kannst auch festlegen, was nach deinem Tod mit deinen Daten geschehen soll.",
+          "{contact}",
+          "Wir antworten innerhalb eines Monats. Betrifft die Anfrage deine Daten bei einer Beauty-Expertin, leiten wir sie an diese weiter, da sie dafür verantwortlich ist."
+        ]
+      },
+      {
+        "titre": "10. Minderjährige",
+        "paragraphes": [
+          "Der Buchungsdienst richtet sich nicht an Personen unter 16 Jahren, und wir erheben wissentlich keine Daten von ihnen. Wenn du glaubst, dass Daten einer minderjährigen Person gespeichert wurden, schreib uns und wir löschen sie."
+        ]
+      },
+      {
+        "titre": "11. Cookies",
+        "paragraphes": [
+          "Die Glamia-Buchungsseite verwendet keine Werbe-Cookies. Es werden nur technische Cookies verwendet, die für den Betrieb des Dienstes nötig sind."
+        ]
+      },
+      {
+        "titre": "12. Sicherheit",
+        "paragraphes": [
+          "Die Daten werden bei der Übertragung und im Ruhezustand verschlüsselt. Der Zugriff ist auf das beschränkt, was jeder Teil des Dienstes braucht. Kartendaten liegen nie bei uns. Kein System ist vollkommen sicher: Bei einer Verletzung, die deine Rechte betrifft, informieren wir unverzüglich die zuständige Behörde und, wo das Gesetz es verlangt, auch dich."
+        ]
+      },
+      {
+        "titre": "13. Beschwerden",
+        "paragraphes": [
+          "Wenn dich unsere Antwort nicht zufriedenstellt, kannst du dich an die französische Datenschutzbehörde CNIL (Commission nationale de l'informatique et des libertés), 3 place de Fontenoy, 75007 Paris, oder an die Datenschutzbehörde deines Wohnsitzlandes wenden."
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "reserveDescription": "Buch deinen Beauty-Termin online",
+    "siteDescription": "Online-Buchung bei deiner Beauty-Expertin",
+    "titrePro": "%{pro} — %{metiers}",
+    "titreProVille": "%{pro} — %{metiers} in %{ville}",
+    "descriptionPro": "%{prestations} — %{pro}. Online-Buchung.",
+    "descriptionProVille": "%{prestations} — %{pro}, %{ville}. Online-Buchung."
+  },
+  "vitrine": {
+    "condAccompagnant": "Begleitperson willkommen",
+    "condEnfants": "Kinder willkommen",
+    "condHommes": "Männer willkommen",
+    "condHandicap": "Barrierefreier Zugang",
+    "condParking": "Parkplätze in der Nähe",
+    "condAnimaux": "Haustiere vor Ort"
+  },
+  "suppression": {
+    "titre": "Dein Glamia-Konto löschen",
+    "maj": "Zuletzt aktualisiert: 1. September 2026",
+    "contact": "Eine Frage zur Löschung? Schreib uns an:",
+    "sections": [
+      {
+        "titre": "1. In der App, in drei Schritten",
+        "paragraphes": [
+          "Die Löschung erfolgt direkt in Glamia, der App zur Terminverwaltung für Beauty-Profis, herausgegeben von Bloom Studio.",
+          "Öffne die App, geh zum Tab Einstellungen, scroll nach unten zu „Mein Konto löschen“ und bestätige.",
+          "Du brauchst niemanden: Die Löschung startet sofort, ohne über uns zu laufen."
+        ]
+      },
+      {
+        "titre": "2. Was sofort gelöscht wird",
+        "paragraphes": [
+          "Dein Konto und deine Zugangsdaten.",
+          "Dein Profil: Name, Benutzername, Adresse, Öffnungszeiten, Foto, Begrüßungsnachricht, Buchungslink.",
+          "Alle deine Kundinnen mit ihren Kontaktdaten, Notizen, Fotos und ihrem Verlauf.",
+          "Alle deine Termine, vergangene und kommende.",
+          "Alle deine Leistungen und Preise.",
+          "Die Daten, die die App auf deinem Handy gespeichert hat.",
+          "Deine Buchungsseite ist sofort nicht mehr erreichbar: Niemand kann mehr bei dir buchen."
+        ]
+      },
+      {
+        "titre": "3. Was aufbewahrt wird, und warum",
+        "paragraphes": [
+          "Rechnungs- und Zahlungsnachweise werden so lange aufbewahrt, wie es das Buchhaltungs- und Steuerrecht vorschreibt – in Frankreich zehn Jahre. Wir dürfen sie nicht früher löschen.",
+          "Diese Nachweise enthalten nur, was für die Buchhaltung nötig ist: Beträge, Daten, Rechnungsnummern. Sie dienen keinem anderen Zweck.",
+          "Dein Abo kündigst du dort, wo du es abgeschlossen hast: in den Einstellungen deines Google-Play- oder App-Store-Kontos. Das Löschen des Glamia-Kontos beendet die Abbuchung nicht."
+        ]
+      },
+      {
+        "titre": "4. Nur einen Teil löschen",
+        "paragraphes": [
+          "Du kannst jederzeit in der App eine Kundin, einen Termin oder eine Leistung löschen, ohne dein Konto zu löschen.",
+          "Wenn wir bestimmte Daten löschen sollen, schreib uns: Wir erledigen das innerhalb von dreißig Tagen."
+        ]
+      },
+      {
+        "titre": "5. Wenn du keinen Zugriff mehr auf die App hast",
+        "paragraphes": [
+          "Schreib uns von der E-Mail-Adresse deines Glamia-Kontos und bitte um Löschung. Wir prüfen, dass du es wirklich bist, und löschen dann alles innerhalb von dreißig Tagen.",
+          "Wenn du Kundin bist und aus der Kartei einer Beauty-Expertin gelöscht werden möchtest, wende dich zuerst an sie: Sie entscheidet, was sie über dich speichert. Antwortet sie nicht, können wir eingreifen."
+        ]
+      }
+    ]
+  },
+  "majoration": {
+    "titre": "Aufschlag",
+    "ferie": "Feiertag",
+    "apresH": "Nach %{heure}",
+    "avantH": "Vor %{heure}",
+    "jours": "Dieser Wochentag",
+    "periode": "Dieser Zeitraum",
+    "ceJourFerie": "An diesem Feiertag gilt ein Aufschlag von %{pct} %.",
+    "leJour": "Am %{jour} gilt ein Aufschlag von %{pct} %.",
+    "cettePeriode": "In diesem Zeitraum gilt ein Aufschlag von %{pct} %."
+  },
+  "parrainage": {
+    "tonCode": "Dein Empfehlungscode",
+    "pourTonAmie": "%{gain} für deine Freundin",
+    "pourToi": "%{gain} für dich",
+    "explication": "Teile ihn: Deine Freundin bekommt ihr Geschenk beim ersten Besuch und du deine Belohnung, sobald sie da war.",
+    "partager": "Meinen Code teilen",
+    "copie": "Nachricht kopiert, schick sie deiner Freundin",
+    "message": "Ich empfehle dir %{pro} ✨ Mit meinem Code %{code} bekommst du %{gain} auf deinen ersten Termin: %{lien}",
+    "champ": "Einen Empfehlungscode?",
+    "champExemple": "LENA-4K7",
+    "champDetail": "Wenn dir eine Freundin ihren Code gegeben hat, gib ihn hier ein.",
+    "offertPar": "%{gain} geschenkt von %{prenom} 🎁",
+    "codeInconnu": "Diesen Code gibt es bei dieser Beauty-Expertin nicht.",
+    "cagnotteAppliquee": "Du hast %{montant} Empfehlungsguthaben: Es wird von diesem Termin abgezogen 🎉",
+    "recompenseAppliquee": "Deine Empfehlungsbelohnung gilt: %{gain} auf diesen Termin 🎉",
+    "badge": "EMPFEHLUNG",
+    "grace": "dank %{prenom}",
+    "tamponOffert": "Ein Stempel geschenkt",
+    "soinOffert": "Eine Behandlung geschenkt",
+    "pourTonAmieSeul": "für deine Freundin",
+    "pourToiSeul": "für dich, pro Freundin, die kommt",
+    "partagerCourt": "Teilen",
+    "copieCourt": "Kopiert",
+    "pourToiCourt": "für dich"
+  },
+  "retourMollie": {
+    "verification": "Wir prüfen deine Zahlung",
+    "verificationTexte": "Ein paar Sekunden. Schließ diese Seite nicht.",
+    "echecTitre": "Die Zahlung hat nicht geklappt",
+    "echecTexte": "Es wurde nichts abgebucht und dein Termin ist nicht gebucht.",
+    "recommencer": "Buchung neu starten",
+    "refuseTitre": "Dieser Termin wurde gerade gebucht",
+    "refuseTexte": "Jemand hat diesen Termin während deiner Zahlung gebucht. Du bekommst deine Zahlung vollständig erstattet, Gebühren inklusive.",
+    "autreCreneau": "Anderen Termin wählen",
+    "longTitre": "Deine Zahlung wird bearbeitet",
+    "longTexte": "Deine Bank hat noch nicht geantwortet. Geht die Zahlung durch, ist dein Termin gebucht und du bekommst eine Bestätigungs-E-Mail. Sonst wird nichts abgebucht.",
+    "acompteDeduit": "Die Anzahlung wird vom Preis deiner Behandlung abgezogen. Du bekommst auch eine Bestätigungs-E-Mail.",
+    "payeTitre": "Zahlung erhalten",
+    "paye": "Bezahlt",
+    "merciPaiement": "Danke, deine Zahlung ist bei deiner Beauty-Expertin angekommen."
+  },
+  "lienAcompte": {
+    "titre": "Deine Anzahlung für deinen Termin",
+    "bonjour": "Hallo %{prenom},",
+    "chez": "Bei %{pro}",
+    "acompte": "Anzahlung",
+    "frais": "Buchungsgebühr",
+    "total": "Jetzt zu zahlen",
+    "valable": "Link gültig bis %{date}",
+    "payer": "%{somme} bezahlen",
+    "case": "Hak das Feld an, um weiterzumachen",
+    "paiementInjoignable": "Die Zahlung konnte nicht geöffnet werden. Versuch es gleich noch einmal.",
+    "payeTitre": "Deine Anzahlung ist bezahlt",
+    "payeTexte": "Dein Termin ist bestätigt. Die Zahlungsbestätigung bekommst du per E-Mail.",
+    "expireTitre": "Dieser Link ist nicht mehr gültig",
+    "expireTexte": "Bitte %{pro} um einen neuen Link.",
+    "annuleTitre": "Dieser Termin wurde abgesagt",
+    "annuleTexte": "Es ist nichts mehr zu zahlen.",
+    "fermeTitre": "Online-Zahlung ist nicht verfügbar",
+    "fermeTexte": "Kontaktiere %{pro}, um deine Anzahlung zu bezahlen.",
+    "inconnuTitre": "Link nicht gefunden",
+    "inconnuTexte": "Prüfe den Link, den du bekommen hast, oder bitte um einen neuen.",
+    "verification": "Wir prüfen deine Zahlung",
+    "verificationTexte": "Ein paar Sekunden. Schließ diese Seite nicht.",
+    "echecTitre": "Die Zahlung hat nicht geklappt",
+    "echecTexte": "Es wurde nichts abgebucht. Du kannst es noch einmal versuchen.",
+    "reessayer": "Noch einmal versuchen",
+    "fourni": "Sichere Zahlung bereitgestellt von Mollie BV"
+  },
+  "conditionsClientes": {
+    "titre": "Bedingungen für Kundinnen",
+    "maj": "Zuletzt aktualisiert: 21. November 2026",
+    "contact": "Kontakt Glamia:",
+    "sections": [
+      {
+        "titre": "1. Gegenstand und Rollen",
+        "paragraphes": [
+          "Diese Bedingungen gelten für jede Buchung, die du über eine Glamia-Buchungsseite vornimmst. Die Buchung kommt direkt zwischen dir und der selbstständigen Beauty-Expertin zustande, deren Name auf der Buchungsseite steht (die „Beauty-Expertin“). Die Beauty-Expertin verkauft die Behandlung, legt Preis und Bedingungen fest und führt sie aus.",
+          "Glamia stellt das Online-Buchungstool bereit: die Buchungsseite, die Erinnerungen und, wenn die Beauty-Expertin es anbietet, die Online-Zahlung. Glamia ist nicht Partei des Behandlungsvertrags und verkauft die Behandlung nicht."
+        ]
+      },
+      {
+        "titre": "2. Zahlung",
+        "paragraphes": [
+          "Verlangt die Beauty-Expertin eine Anzahlung oder Online-Zahlung, bezahlst du direkt die Beauty-Expertin. Die Zahlung wird von Mollie B.V., Keizersgracht 126, 1015 CW Amsterdam, Niederlande, abgewickelt, einem zugelassenen Zahlungsinstitut unter der Aufsicht von De Nederlandsche Bank. Das Geld geht auf das Konto der Beauty-Expertin: Glamia hält zu keinem Zeitpunkt dein Geld.",
+          "Zum gezahlten Betrag kann eine Buchungsgebühr hinzukommen. Ihre Höhe wird dir vor der Zahlung angezeigt."
+        ]
+      },
+      {
+        "titre": "3. Absage und Rückerstattung",
+        "paragraphes": [
+          "Die Stornobedingungen legt die Beauty-Expertin fest. Sie werden dir vor der Zahlung angezeigt und stehen im Feld, das du zur Zustimmung anhakst.",
+          "Die Rückerstattung schuldet dir die Beauty-Expertin, wenn ihre Stornobedingungen dies vorsehen oder wenn sie den Termin selbst absagt. Glamia löst diese Rückerstattung im Auftrag der Beauty-Expertin über deren Zahlungskonto aus. Die Buchungsgebühr wird nicht erstattet, egal ob die Absage von dir oder von der Beauty-Expertin kommt. Einzige Ausnahme: Geht deine Zahlung durch, obwohl der Termin nicht mehr frei ist, bekommst du alles erstattet, Buchungsgebühr inklusive."
+        ]
+      },
+      {
+        "titre": "4. Beschwerden",
+        "paragraphes": [
+          "Fragen zu deinem Termin, zu einer Verspätung, zur Behandlung oder zu einer Rückerstattung richtest du zuerst an die Beauty-Expertin. Ihre Kontaktdaten findest du auf ihrer Buchungsseite und in den E-Mails, die du bekommen hast.",
+          "Bei Problemen mit der Funktion der Buchungsseite kannst du dich an Glamia wenden.",
+          "{contact}"
+        ]
+      },
+      {
+        "titre": "5. Personenbezogene Daten",
+        "paragraphes": [
+          "Deine Kontaktdaten werden zur Verwaltung deines Termins an die Beauty-Expertin übermittelt. Ihre Verarbeitung ist in der {confidentialite} beschrieben."
+        ]
+      }
+    ],
+    "pour": "Diese Bedingungen gelten für Kundinnen, die über eine Glamia-Buchungsseite einen Termin bei einer Beauty-Expertin buchen. Für Beauty-Profis, die Glamia nutzen, gelten die Allgemeinen Nutzungsbedingungen von Glamia."
+  },
+  "pageLegale": {
+    "editeur": {
+      "titre": "Wer Glamia herausgibt",
+      "qui": "Glamia wird herausgegeben von %{nom}, Einzelunternehmen (EI, entrepreneur individuel), Handelsname %{commercial}.",
+      "adresse": "Adresse",
+      "contact": "Kontakt",
+      "publication": "Verantwortlich für die Veröffentlichung: %{nom}.",
+      "tva": "Keine Umsatzsteuer ausgewiesen gemäß Art. 293 B des französischen Code général des impôts.",
+      "hebergement": "Hosting der Website: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. Die Daten werden in der Europäischen Union gespeichert."
+    },
+    "retour": "Zurück zur Glamia-Website",
+    "slogan": "Glamia, die App für selbstständige Beauty-Expertinnen"
+  },
+  "lienJour": {
+    "titre": "Bezahl deine Behandlung",
+    "prestation": "Behandlung",
+    "dejaRegle": "Bereits bezahlt (Anzahlung)",
+    "frais": "Buchungsgebühr",
+    "total": "Gesamt",
+    "valable": "Link gültig bis einschließlich %{date}.",
+    "payeTitre": "Deine Behandlung ist bezahlt",
+    "payeTexte": "Danke! Die Zahlungsbestätigung bekommst du per E-Mail.",
+    "fermeTexte": "Kontaktiere %{pro}, um deine Behandlung zu bezahlen."
+  }
+}

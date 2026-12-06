@@ -42,10 +42,12 @@ export function poserPays(pays: string | null | undefined) {
  * anglaise annonçait « mercredi 15 juillet ».
  */
 export function etiquetteDe(langue: string | null | undefined, pays?: string | null): string {
-  const l = langue === 'en' || langue === 'es' || langue === 'it' ? langue : 'fr';
+  const l = langue === 'en' || langue === 'es' || langue === 'it' || langue === 'de' || langue === 'pt' ? langue : 'fr';
   const p = (pays ?? '').toUpperCase();
   if (l === 'fr') return p === 'CA' ? 'fr-CA' : 'fr-FR';
   if (l === 'it') return p === 'CH' ? 'it-CH' : 'it-IT';
+  if (l === 'de') return p === 'AT' ? 'de-AT' : p === 'CH' ? 'de-CH' : 'de-DE';
+  if (l === 'pt') return 'pt-PT';
   if (l === 'es') {
     if (p === 'MX') return 'es-MX';
     if (p === 'CO') return 'es-CO';
@@ -63,6 +65,8 @@ export function etiquette(): string {
   const pays = (paysDeLaPro ?? '').toUpperCase();
   if (langue === 'fr') return pays === 'CA' ? 'fr-CA' : 'fr-FR';
   if (langue === 'it') return pays === 'CH' ? 'it-CH' : 'it-IT';
+  if (langue === 'de') return pays === 'AT' ? 'de-AT' : pays === 'CH' ? 'de-CH' : 'de-DE';
+  if (langue === 'pt') return 'pt-PT';
   if (langue === 'es') {
     if (pays === 'MX') return 'es-MX';
     if (pays === 'CO') return 'es-CO';
@@ -100,7 +104,9 @@ export function formatHeure(hhmm: string | null | undefined): string {
   const [h, m] = brut.split(':').map(Number);
   if (!Number.isFinite(h) || !Number.isFinite(m)) return brut;
   // L'italien écrit « 9:30 », sans zéro devant l'heure, comme sur un listino.
-  if (!heure12() && langueActuelle() === 'it') return `${h}:${String(m).padStart(2, '0')}`;
+  if (!heure12() && (langueActuelle() === 'it' || langueActuelle() === 'de')) return `${h}:${String(m).padStart(2, '0')}`;
+  // Le portugais écrit « 9h30 », comme le français (3.4).
+  if (!heure12() && langueActuelle() === 'pt') return `${h}h${String(m).padStart(2, '0')}`;
   if (!heure12()) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
   const suffixe = h < 12 ? 'AM' : 'PM';
   const h12 = h % 12 === 0 ? 12 : h % 12;
@@ -125,6 +131,7 @@ export function formatDuree(minutes: number, options?: { espace?: boolean }): st
   if (m === 0) return `${h}h`;
   // L'italien, comme l'app : « 1h 30min ».
   if (langueActuelle() === 'it') return `${h}h ${m}min`;
+  if (langueActuelle() === 'de') return `${h} Std. ${m} Min.`;
   return heure12() ? `${h}h ${m}m` : `${h}h${String(m).padStart(2, '0')}`;
 }
 
@@ -204,6 +211,6 @@ export function moisLongs(): string[] {
  * L'italien écrit « venerdì 23 ottobre » : seule la première lettre de la ligne
  * prend une capitale. Les autres langues gardent leur affichage, inchangé.
  */
-export const casseDate = (): 'capitalize' | 'none' => (langueActuelle() === 'it' ? 'none' : 'capitalize');
+export const casseDate = (): 'capitalize' | 'none' => (langueActuelle() === 'it' || langueActuelle() === 'pt' ? 'none' : 'capitalize');
 export const premiereCapitale = (t: string) =>
-  (langueActuelle() === 'it' && t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+  ((langueActuelle() === 'it' || langueActuelle() === 'pt') && t ? t.charAt(0).toUpperCase() + t.slice(1) : t);

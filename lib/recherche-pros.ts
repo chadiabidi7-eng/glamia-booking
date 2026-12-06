@@ -37,6 +37,7 @@ const AUCUNE_VILLE_DEVINEE = { data: [] as { pro_id: string; lat: number; lon: n
 const HORIZON_DISPO = 30
 
 import type { Metier } from '@/lib/beaute-textes'
+import catalogueNoms from '@/lib/catalogue-noms.json'
 export type { Metier }
 /** Dans l'ordre où les pros les pratiquent le plus. */
 export const METIERS: Metier[] = ['manucure', 'pedicure', 'cils', 'sourcils', 'coiffure', 'epilation', 'soinVisage', 'maquillage', 'maquillageSemi', 'massage', 'soinDentaire', 'bronzage']
@@ -60,6 +61,13 @@ const NOMS: Record<Metier, string[]> = {
 }
 const PAR_NOM = new Map<string, Metier>()
 for (const [m, noms] of Object.entries(NOMS) as [Metier, string[]][]) for (const n of noms) PAR_NOM.set(aplatir(n), m)
+// TOUTES LES LANGUES DE L'APP (5 déc. 2026) : les noms du catalogue en italien, allemand et
+// portugais manquaient (« Ciglia », « Maniküre », « Sobrancelhas ») : la pro n'avait pas de métier
+// dans la recherche, et sa page montrait une lettre au lieu de l'icône.
+for (const c of (catalogueNoms as { categories: { cle: string; noms?: Record<string, string> }[] }).categories) {
+  if (!(METIERS as string[]).includes(c.cle)) continue
+  for (const n of Object.values(c.noms ?? {})) if (!PAR_NOM.has(aplatir(n))) PAR_NOM.set(aplatir(n), c.cle as Metier)
+}
 
 /** Une catégorie de son catalogue → sa spécialité. Une catégorie qu'elle a nommée elle-même n'en a pas. */
 const metierDe = (categorie: string): Metier | null => PAR_NOM.get(aplatir(categorie)) ?? null
