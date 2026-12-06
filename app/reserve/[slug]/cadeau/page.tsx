@@ -10,14 +10,16 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import type { Metadata } from 'next'
 import { createClient } from '@supabase/supabase-js'
-import { Playfair_Display } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import CadeauClient, { type Montant } from '@/components/cadeau/CadeauClient'
 import { langueCadeau, TEXTES_CADEAU } from '@/lib/cadeau-textes'
 import { couleurValide } from '@/lib/teinte'
 
 // La police de la carte (italique de « Carte cadeau », chiffres du montant), maquette du 5 déc. 2026.
-const serif = Playfair_Display({ subsets: ['latin'], weight: ['500', '600'], style: ['normal', 'italic'], display: 'swap' })
+// Chargée par le navigateur et non à la construction : un téléchargement raté pendant la
+// construction faisait échouer tout le site. En attendant, la carte s'écrit en Georgia.
+const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif"
+const POLICE_CARTE = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap'
 
 const supabaseServer = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
 const SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://gdgfgbxoapgmrbttdyac.supabase.co'
@@ -63,6 +65,9 @@ export default async function PageCadeau({ params }: { params: Promise<{ slug: s
     || (typeof p.trial_ends_at === 'string' && new Date(p.trial_ends_at) > new Date())
   const v = await vente(slug)
   return (
+    <>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+    <link rel="stylesheet" href={POLICE_CARTE} precedence="default" />
     <CadeauClient
       slug={String(p.slug)}
       langue={langueCadeau(p.langue)}
@@ -75,7 +80,8 @@ export default async function PageCadeau({ params }: { params: Promise<{ slug: s
       couleurPage={abonnee ? couleurValide(p.page_couleur) : null}
       ouverte={v.ouverte}
       montants={v.montants}
-      serif={serif.style.fontFamily}
+      serif={SERIF}
     />
+    </>
   )
 }
