@@ -11,6 +11,7 @@ import { prendreLaCopiePourLaPage } from '@/lib/reservation-attente'
 import { adressePourEtape } from '@/lib/adresse-due'
 import { appelerMollieAcompte, prixEtCliente, SECRET_MOLLIE } from '@/lib/mollie-reservation'
 import { CHAMPS_FORMULE, proActive } from '@/lib/formule'
+import { appelerCartes, SECRET_CARTES } from '@/lib/carte-cadeau-serveur'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Guichet serveur — créer une réservation.
@@ -126,7 +127,30 @@ export async function POST(req: NextRequest) {
     // nouvelle ou habituée) et du serveur Mollie (réglage de la pro, interrupteur,
     // compte, 2 mois). Si le serveur Mollie ne répond pas, on laisse passer (une pro
     // sans Mollie ne doit jamais perdre une réservation) et on le note.
-    if (!parLeServeur && SECRET_MOLLIE) {
+    // ── LA CARTE CADEAU (3.4, lot 3, 6 déc. 2026) ────────────────────────────
+    // La cliente donne le code d'une carte de CETTE pro. Le serveur des cartes la
+    // vérifie (bonne pro, active, avant sa date de fin, solde ; essais limités) et
+    // dit quelle part de l'acompte elle garantit. Rien n'est retiré de la carte :
+    // le rendez-vous la porte, la pro retirera au salon (ou en cas d'absence).
+    // Couvert en entier : pas de paiement, la création continue sans acompte. Pas
+    // couvert : la différence se paie par Mollie (/api/cadeau/reserver), jamais ici.
+    const codeCarte = typeof (body as { carte_cadeau?: unknown }).carte_cadeau === 'string' ? (body as { carte_cadeau: string }).carte_cadeau.slice(0, 20) : null
+    let carteGarantie: { id: string; acompte: number; part: number } | null = null
+    if (codeCarte && !parLeServeur) {
+      if (!SECRET_CARTES) return NextResponse.json({ ok: false, raison: 'carte_injoignable' }, { status: 503 })
+      const pc = await prixEtCliente(pro_id, body as Record<string, unknown>).catch(() => null)
+      const ip = req.headers.get('x-real-ip') || req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'inconnue'
+      const g = await appelerCartes({ action: 'garantie', pro_id, code: codeCarte, ip, prix: pc?.prix ?? 0, nouvelle: pc?.nouvelle ?? false, date, heure }).catch(() => null)
+      if (!g || g.status >= 500) return NextResponse.json({ ok: false, raison: 'carte_injoignable' }, { status: 503 })
+      if (g.status === 429) return NextResponse.json({ ok: false, raison: 'carte_trop_d_essais' }, { status: 429 })
+      const carte = g.d.carte as { id?: string } | undefined
+      const devis = g.d.devis as { acompte?: number; part_carte?: number; reste?: number } | undefined
+      if (g.d.ok !== true || !carte?.id || !devis) return NextResponse.json({ ok: false, raison: 'carte_cadeau', detail: g.d.raison ?? null }, { status: 409 })
+      if ((devis.reste ?? 0) > 0) return NextResponse.json({ ok: false, raison: 'acompte_requis' }, { status: 402 })
+      carteGarantie = { id: carte.id, acompte: Math.round(devis.acompte ?? 0), part: Math.round(devis.part_carte ?? 0) }
+    }
+
+    if (!parLeServeur && SECRET_MOLLIE && !carteGarantie) {
       try {
         const pc = await prixEtCliente(pro_id, body as Record<string, unknown>)
         if (pc && pc.prix >= 100) {
@@ -246,6 +270,8 @@ export async function POST(req: NextRequest) {
         // avec sa marque ; le rendez-vous la garde, et l'app compte « 3 rendez-vous
         // pris » sur la campagne. Vérifiée : une vraie campagne de CETTE pro.
         campagne_id: await campagneVerifiee(pro_id, (body as { campagne_id?: unknown }).campagne_id),
+        // La carte cadeau vérifiée ci-dessus (rien n'en est retiré à la réservation).
+        ...(carteGarantie ? { carte_cadeau_id: carteGarantie.id } : {}),
       })
       .select('id')
       .single()
@@ -256,6 +282,16 @@ export async function POST(req: NextRequest) {
     }
 
     if (parrainage?.parrainage && cliente_id) await enregistrerParrainage(pro_id, cliente_id, cree.id, parrainage.parrainage)
+
+    // La carte et la part de l'acompte qu'elle garantit, gardées pour la pro (lot 4).
+    // Après le paiement d'une différence, le rendez-vous est retrouvé par son paiement.
+    if (carteGarantie) {
+      await appelerCartes({ action: 'rattacher', rdv_id: cree.id, carte_id: carteGarantie.id, acompte: carteGarantie.acompte, part_carte: carteGarantie.part })
+        .catch(e => console.error('[rdv/creer] carte non rattachée', cree.id, e))
+    } else if (codeCarte && parLeServeur && intentId && /^tr_/.test(intentId) && SECRET_CARTES) {
+      await appelerCartes({ action: 'rattacher', rdv_id: cree.id, mollie_paiement_id: intentId })
+        .catch(e => console.error('[rdv/creer] carte non rattachée', cree.id, e))
+    }
 
     // L'ADRESSE EXACTE PART D'ICI, ET SEULEMENT SI ELLE EST DUE MAINTENANT.
     //

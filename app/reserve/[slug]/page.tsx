@@ -17,6 +17,9 @@ import { formatPrix, symboleDevise } from '@/lib/devise';
 import { conditionsAffichees, quandLAdresse } from '@/lib/vitrine';
 import Vitrine, { EnTeteVitrine, TexteReplie } from '@/components/reserve/Vitrine';
 import CarteFidelite from '@/components/reserve/CarteFidelite';
+import BlocOffrir from '@/components/cadeau/BlocOffrir';
+import CarteCadeauResa from '@/components/reserve/CarteCadeauResa';
+import { codeCarteCanonique, textesCarteResa, type CarteResa } from '@/lib/carte-cadeau-resa';
 import {
   generateSlots, isDayBlocked, isDayWorking, timeToMin, minToTime,
   type CreneauBloque, type HorairesHebdo, type HorairesSpecifiques, type Slot, dernierJourReservable, horizonDe,
@@ -673,6 +676,15 @@ export default function ReservationPage() {
   // qui l'attend. La nouvelle : le code d'une amie, prérempli par le lien partagé.
   const [parrainageCliente, setParrainageCliente] = useState<{ code: string; filleule: GainParrainage; ambassadrice: GainParrainage; cagnotte: number; recompense: GainParrainage | null; reprise?: { prenom: string; gain: GainParrainage } | null } | null>(null)
   const [programmeParrainage, setProgrammeParrainage] = useState<{ filleule: GainParrainage } | null>(null)
+  // LA CARTE CADEAU (3.4, lot 3). Le code arrive rempli par le bouton « Réserver » du mail
+  // (?carte=K7QM-4XPA) ; la carte vérifiée dit ce que la cliente paie maintenant.
+  const [codeCarte, setCodeCarte] = useState(() => (typeof window !== 'undefined' ? (codeCarteCanonique(new URLSearchParams(window.location.search).get('carte')) ?? '') : ''))
+  const [carteResa, setCarteResa] = useState<CarteResa | null>(null)
+  const carteResaRef = useRef<CarteResa | null>(null)
+  // « Bon code, mauvais champ » : le mot affiché dans chacun des deux champs.
+  const [messageCarte, setMessageCarte] = useState<string | null>(null)
+  const [messageParrainage, setMessageParrainage] = useState<string | null>(null)
+  const [propayTour, setPropayTour] = useState(0)
   const [codeSaisi, setCodeSaisi] = useState(() => (typeof window !== 'undefined' ? (new URLSearchParams(window.location.search).get('code') ?? '').toUpperCase() : ''))
   const [codeVerifie, setCodeVerifie] = useState<{ code: string; prenom: string; gain: GainParrainage } | null>(null)
 
@@ -2821,6 +2833,8 @@ export default function ReservationPage() {
       fidelite_appliquee: recompenseFidelite ?? null,
       reduction_appliquee: reductionCliente ?? null,
     }
+    // Une carte cadeau vérifiée décide de ce qui se paie (voir plus bas) : on ne l'écrase pas.
+    if (carteResaRef.current) { appliquerCarte(carteResaRef.current); return }
     fetch('/api/mollie/acompte', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -2828,13 +2842,37 @@ export default function ReservationPage() {
     })
       .then(r => r.json().then(d => ({ ok: r.ok, d })))
       .then(({ ok, d }: { ok: boolean; d: PropayInfo & { error?: string } }) => {
+        if (carteResaRef.current) return
         if (!ok || d?.error) { setPropay({ actif: false, panne: true }); return }
         // STRIPE EST DÉBRANCHÉ (18 nov. 2026) : sans acompte Mollie, rien n'est demandé.
         setPropay(d?.actif ? { ...d, mode: 'acompte', mollie: true } : { actif: false })
       })
-      .catch(() => setPropay({ actif: false, panne: true }))
+      .catch(() => { if (!carteResaRef.current) setPropay({ actif: false, panne: true }) })
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step])
+  }, [step, propayTour])
+
+  // ── LA CARTE CADEAU DÉCIDE DE CE QUI SE PAIE (3.4, lot 3) ──────────────────
+  // Sans acompte, ou acompte couvert par la carte : rien à payer, rien n'est retiré.
+  // La carte ne couvre qu'une partie : la différence (+ frais de service d'un acompte
+  // de ce montant) se paie par Mollie, dans le même cadre et avec la même case que
+  // n'importe quel acompte.
+  function appliquerCarte(c: CarteResa) {
+    const d = c.devis
+    setPropayConsent(false)
+    setPropay(d.reste > 0
+      ? { actif: true, mollie: true, mode: 'acompte', acompte: d.reste, frais: d.frais, total_cliente: d.total, devise: d.devise, delai_annulation: d.delai_annulation }
+      : { actif: false })
+  }
+  function changerCarte(c: CarteResa | null) {
+    const avant = carteResaRef.current
+    carteResaRef.current = c
+    setCarteResa(c)
+    if (c) appliquerCarte(c)
+    // Carte retirée : on redemande à la pro ce qu'elle demande d'ordinaire.
+    else if (avant) setPropayTour(t => t + 1)
+  }
+  // Le créneau ou le panier change : la carte sera revérifiée en revenant à la confirmation.
+  useEffect(() => { if (step !== 5 && carteResaRef.current) { carteResaRef.current = null; setCarteResa(null) } }, [step])
 
   // ── Premier créneau : recherche automatique ──
   useEffect(() => {
@@ -3023,6 +3061,11 @@ export default function ReservationPage() {
 
   // Le créneau n'existe plus : on le lui dit, on efface l'heure et on la
   // renvoie en choisir une qui existe vraiment.
+  /** Un mot de la carte cadeau, dans la langue de la page (3.4). */
+  function remplirCarteTexte(k: 'inconnu' | 'trop' | 'reseau'): string {
+    return textesCarteResa(langueActuelle())[k].replace('{pro}', pro?.pseudo || pro?.prenom || '')
+  }
+
   function surCreneauRefuse(message?: string) {
     alert(message || traduire('confirmation.creneauPris'))
     setHeure('')
@@ -3099,6 +3142,8 @@ export default function ReservationPage() {
           fidelite_appliquee: recompenseFidelite ?? null,
           // Le code d'une amie : réclamé, le serveur relit tout.
           code_parrainage: phoneStatus === 'unknown' && codeVerifie ? codeVerifie.code : null,
+          // La carte cadeau vérifiée : le serveur la revérifie et la pose sur le rendez-vous.
+          carte_cadeau: carteResa ? carteResa.code : null,
           // La campagne qui l'a amenée ici, si elle vient d'un mail de campagne.
           campagne_id: rechercheUrl.get('c') || null,
           // CE QU'ELLE A RÉPONDU PART AVEC LE RENDEZ-VOUS. Sans ça, la réponse
@@ -3214,11 +3259,14 @@ export default function ReservationPage() {
           const cle = crypto.randomUUID()
           const remplace = derniereCle(pro.id)
           retenirCle(pro.id, cle)
-          const rep = await fetch('/api/mollie/acompte', {
+          // La carte ne couvre qu'une partie de l'acompte : la différence passe par le chemin des cartes.
+          const parCarte = !!carteResa && carteResa.devis.reste > 0
+          const rep = await fetch(parCarte ? '/api/cadeau/reserver' : '/api/mollie/acompte', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               action: 'payer', pro_id: pro.id, telephone, date, heure,
+              ...(parCarte ? { code: carteResa!.code } : {}),
               techniques: techniquesSelectionnees,
               offre_id: offreAppliquee?.id ?? null,
               fidelite_appliquee: recompenseFidelite ?? null,
@@ -3249,6 +3297,12 @@ export default function ReservationPage() {
           // Le créneau vient d'être pris par une autre cliente : rien n'est payé, elle en choisit un autre.
           if (rep?.error === 'occupe') {
             surCreneauRefuse()
+            return
+          }
+          if (!rep?.url && parCarte && rep?.error === 'carte') {
+            alert(remplirCarteTexte('inconnu'))
+            changerCarte(null)
+            setSubmitting(false)
             return
           }
           if (!rep?.url) {
@@ -3338,6 +3392,14 @@ export default function ReservationPage() {
         // Renvoyer au choix de l'horaire n'a aucun sens ici : le créneau est
         // libre, c'est le rythme qui a alerté. Une cliente qu'on renvoie
         // choisir une autre heure recommencerait indéfiniment sans comprendre.
+        // LA CARTE CADEAU A ÉTÉ REFUSÉE À LA CRÉATION (solde entre-temps, carte plus valable,
+        // ou l'acompte n'est plus couvert) : le créneau n'est pas pris, elle revoit sa carte.
+        if (creation?.raison === 'carte_cadeau' || creation?.raison === 'carte_trop_d_essais' || creation?.raison === 'carte_injoignable' || (creation?.raison === 'acompte_requis' && carteResa)) {
+          alert(remplirCarteTexte(creation.raison === 'carte_trop_d_essais' ? 'trop' : creation.raison === 'carte_injoignable' ? 'reseau' : 'inconnu'))
+          changerCarte(null)
+          setSubmitting(false)
+          return
+        }
         if (creation?.raison === 'trop_de_reservations') {
           alert(propayIntentId
             ? traduire('resa.tropDeResaPaye')
@@ -4005,6 +4067,7 @@ export default function ReservationPage() {
               reglement={aReglement ? vitrine?.reglement ?? null : null}
               ouvrirPhotos={(photos, index) => setVisionneuse({ photos, index })}
               onReserver={() => { const champ = document.getElementById('champ-telephone'); champ?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => champ?.focus(), 450) }}
+              avantSoins={typeof slug === 'string' ? <BlocOffrir slug={slug} /> : null}
               couleurPage={vitrine?.style?.page ?? null}
               couleurBouton={vitrine?.style?.page ?? null}
               texteBouton={vitrine?.style?.texte ?? null}
@@ -4906,6 +4969,14 @@ export default function ReservationPage() {
                     <ChampCodeParrainage
                       proId={pro.id} valeur={codeSaisi} onChange={setCodeSaisi} verifie={codeVerifie} onVerifie={setCodeVerifie}
                       sym={symboleDevise(pro?.devise)} rose={PINK} roseTexte={PINK_TEXTE} styleInput={S.input} styleLabel={S.label}
+                      message={messageParrainage}
+                      onCodeCarte={c => {
+                        // Bon code, mauvais champ : la carte l'attend à la dernière étape.
+                        const t = textesCarteResa(langueActuelle())
+                        setCodeCarte(codeCarteCanonique(c) ?? c)
+                        setMessageParrainage(t.versCarte)
+                        setMessageCarte(t.versCarte)
+                      }}
                     />
                   )}
                 </div>
@@ -5771,6 +5842,39 @@ export default function ReservationPage() {
                 On occupe donc la place tout de suite, avec un cadre au repos de
                 la même taille. Il n'y a plus de saut : le contenu se pose dans
                 un emplacement qui l'attendait déjà. */}
+            {/* ── « J'AI UNE CARTE CADEAU » (3.4, lot 3) : toujours là, avec ou sans acompte ── */}
+            {pro && (
+              <CarteCadeauResa
+                proId={pro.id}
+                nomPro={pro.pseudo || pro.prenom || ''}
+                panier={{
+                  slug, date, heure, telephone,
+                  techniques: techniquesSelectionnees,
+                  offre_id: offreAppliquee?.id ?? null,
+                  fidelite_appliquee: recompenseFidelite ?? null,
+                  reduction_appliquee: reductionCliente ?? null,
+                }}
+                code={codeCarte}
+                onCode={setCodeCarte}
+                carte={carteResa}
+                onCarte={changerCarte}
+                message={messageCarte}
+                onParrainage={c => {
+                  // Un code de parrainage tapé ici : rendu à son champ, sans erreur (nouvelle cliente seulement).
+                  if (phoneStatus !== 'unknown' || !programmeParrainage) return false
+                  const code = c.trim().toUpperCase()
+                  setCodeSaisi(code)
+                  setMessageParrainage(textesCarteResa(langueActuelle()).versParrainage)
+                  fetch('/api/parrainage/verifier', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pro_id: pro.id, code }) })
+                    .then(r => r.json()).then(v => { if (v?.ok) { setCodeSaisi(v.code); setCodeVerifie({ code: v.code, prenom: v.prenom, gain: v.gain }) } }).catch(() => {})
+                  return true
+                }}
+                fmt={c => fmtCentimes(c, symboleDevise(pro?.devise))}
+                rose={PINK} roseTexte={PINK_TEXTE} roseClair={PINK_LIGHT}
+                styleInput={S.input}
+              />
+            )}
+
             {propay === null && (
               <div style={{
                 background: 'linear-gradient(135deg, #FDF3F8 0%, #FFFFFF 60%)',
