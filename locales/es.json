@@ -509,7 +509,7 @@
   },
   "cgu": {
     "titre": "Condiciones Generales de Uso",
-    "maj": "Última actualización: 24 de noviembre de 2026",
+    "maj": "Última actualización: 6 de diciembre de 2026",
     "contact": "Para cualquier duda:",
     "sections": [
       {
@@ -571,21 +571,48 @@
         ]
       },
       {
-        "titre": "7. Suscripción y facturación",
+        "titre": "7. Las tarjetas regalo",
+        "paragraphes": [
+          "### 7.1 Qué es una tarjeta regalo",
+          "Glamia te permite vender tarjetas regalo en tu página de reserva. La tarjeta regalo la emites tú: tú la vendes, tú cobras su precio y te comprometes a aceptarla. Solo puede usarse contigo. Glamia proporciona la herramienta (página de compra, tarjeta, correos, seguimiento del saldo), pero no es parte de la venta de la tarjeta. La función está reservada a las cuentas Ultra cuya cuenta Mollie está abierta.",
+          "### 7.2 Activación y compromiso de un año",
+          "Las tarjetas regalo están desactivadas por defecto. Las activas tú misma desde la aplicación, aceptando el siguiente compromiso: aceptar cada tarjeta vendida durante un año a partir de su compra. Glamia guarda constancia de esta aceptación (texto leído, fecha y hora). Puedes desactivar las tarjetas en cualquier momento: la venta se detiene enseguida, y las tarjetas ya vendidas deben seguir aceptándose hasta su fecha de fin.",
+          "### 7.3 El dinero de la tarjeta",
+          "El pago de la tarjeta lo procesa Mollie y llega a tu cuenta Mollie en el momento de la compra. Glamia nunca posee esos fondos. La compradora paga unos gastos de servicio además del importe de la tarjeta: tú recibes el importe de la tarjeta íntegro. La venta aparece en tu caja; los descuentos que se hagan después en el salón solo cambian el saldo de la tarjeta.",
+          "### 7.4 Importes y duración",
+          "Una tarjeta vale 50, 80, 100 o 200 euros y es válida durante un año a partir de su compra. Su fecha de fin figura en la tarjeta, en la página de compra y en los correos. No puedes acortar esta duración ni cambiar el valor de una tarjeta vendida. Una tarjeta no está ligada a un tratamiento concreto: sigues siendo libre de fijar tus precios, y es el precio del día el que se descuenta de la tarjeta.",
+          "### 7.5 Uso en el salón",
+          "Cuando una cita reservada con una tarjeta pasa a «Validada», su precio se descuenta automáticamente del saldo. Puedes modificar o anular este descuento. Si el tratamiento cuesta más que el saldo, tu clienta te paga la diferencia directamente. El saldo de una tarjeta nunca baja de cero. Si una clienta ha olvidado su código, encuentras la tarjeta en la aplicación y haces el descuento tú misma.",
+          "### 7.6 Ausencia y cancelación tardía",
+          "Si la clienta no se presenta, o cancela demasiado tarde según tu regla de anticipo, puedes descontar de la tarjeta el importe del anticipo previsto por esa regla, igual que te quedarías con un anticipo. Si no tienes regla de anticipo, no se puede descontar nada por una ausencia.",
+          "### 7.7 Desistimiento en 14 días",
+          "La compradora puede cambiar de opinión durante 14 días después de la compra, siempre que la tarjeta no se haya usado nunca. Una tarjeta se ha usado en cuanto su saldo es inferior a su importe; un descuento anulado no cuenta. La compradora se pone en contacto contigo, y eres tú quien le devuelve el dinero desde la aplicación, a más tardar 14 días después de su solicitud. El reembolso es íntegro: importe de la tarjeta y gastos de servicio. Sale de tu cuenta Mollie, cuyo saldo debe cubrirlo. Los gastos de servicio así reembolsados se te devuelven después. Las comisiones que Mollie cobra por un reembolso (0,25 € actualmente) corren de tu cuenta. Una vez reembolsada, la tarjeta ya no puede usarse.",
+          "### 7.8 Pasados 14 días, y al final de la tarjeta",
+          "Pasados 14 días, o en cuanto la tarjeta se ha usado, ya no estás obligada a reembolsarla. El saldo que no se haya usado en la fecha de fin queda para ti.",
+          "### 7.9 Dejar Glamia o desconectar Mollie",
+          "Antes de eliminar tu cuenta o de retirar a Glamia el acceso a tu cuenta Mollie mientras haya tarjetas en curso, reembolsas los saldos pendientes a las personas que las recibieron. La aplicación te muestra lo que sigue en curso y te pide que lo confirmes. La venta de tarjetas se detiene en ese mismo momento.",
+          "### 7.10 Suspensión de la venta",
+          "Glamia puede suspender la venta de tarjetas en tu página cuando los pagos en línea estén desactivados, cuando tus anticipos estén en pausa o cuando tu cuenta Mollie ya no permita cobrar. Las tarjetas ya vendidas siguen siendo utilizables y deben aceptarse.",
+          "### 7.11 Tu responsabilidad frente a las compradoras",
+          "Como emisora de la tarjeta, respondes ante la compradora y ante la persona que la recibe de lo que la tarjeta promete: aceptarla hasta su fecha de fin y reembolsar en los casos previstos arriba. La parte 11 («Lo que tú nos garantizas») se aplica a las tarjetas regalo."
+        ]
+      },
+      {
+        "titre": "8. Suscripción y facturación",
         "paragraphes": [
           "Las suscripciones de pago las vende la App Store y las factura Apple. Las renovaciones, bajas y devoluciones siguen las reglas de Apple y los ajustes de tu cuenta de la App Store, no los nuestros.",
           "Si tu suscripción se interrumpe, tu cuenta pasa a modo restringido: tus datos se conservan, pero algunas funciones se paran. Te avisamos antes."
         ]
       },
       {
-        "titre": "8. El Servicio se presta tal cual",
+        "titre": "9. El Servicio se presta tal cual",
         "paragraphes": [
           "Hacemos todo lo posible para que el Servicio esté disponible y sea exacto, sin poder garantizar un funcionamiento ininterrumpido ni libre de errores. Asumimos una obligación de medios.",
           "El Servicio depende de terceros — Apple, Mollie, el proveedor de alojamiento, el proveedor de correo electrónico, las redes móviles. No respondemos de sus fallos, aunque hacemos lo razonablemente posible para limitar su efecto sobre ti."
         ]
       },
       {
-        "titre": "9. Nuestra responsabilidad frente a ti",
+        "titre": "10. Nuestra responsabilidad frente a ti",
         "paragraphes": [
           "Nada en estas condiciones limita ni excluye nuestra responsabilidad por daños personales, por dolo o culpa grave, ni en los casos en que la ley lo prohíbe.",
           "Con esa salvedad, y en la medida permitida por la ley:"
@@ -597,13 +624,13 @@
         ]
       },
       {
-        "titre": "10. Lo que tú nos garantizas",
+        "titre": "11. Lo que tú nos garantizas",
         "paragraphes": [
           "Nos garantizas frente a cualquier reclamación, condena, multa o gasto razonable que soportemos por tu uso del Servicio — en particular una reclamación de una de tus clientas, un incumplimiento de la normativa de protección de datos por tu parte, o una obligación fiscal o de derecho del consumo que no hubieras cumplido."
         ]
       },
       {
-        "titre": "11. Propiedad intelectual",
+        "titre": "12. Propiedad intelectual",
         "paragraphes": [
           "El Servicio — su diseño, su código, su marca, sus contenidos — pertenece a Glamia. Estas condiciones te dan derecho a usarlo mientras tu cuenta esté abierta; no transfieren ninguna propiedad.",
           "Lo que tú pones en Glamia sigue siendo tuyo: los nombres de tus servicios, tus precios, tus fotos, tus fichas de clientas. Solo nos concedes la autorización necesaria para mostrarlos y tratarlos con el fin de que el Servicio funcione para ti.",
@@ -611,20 +638,20 @@
         ]
       },
       {
-        "titre": "12. Suspensión y cierre de la cuenta",
+        "titre": "13. Suspensión y cierre de la cuenta",
         "paragraphes": [
           "Puedes cerrar tu cuenta cuando quieras. Puedes exportar tu fichero de clientas antes de irte, incluso si tu suscripción ha caducado.",
           "Podemos suspender o cerrar una cuenta que incumpla estas condiciones, que ponga en peligro a otras usuarias o a sus clientas, o cuando la ley nos lo imponga. Cuando sea razonablemente posible, te avisamos antes."
         ]
       },
       {
-        "titre": "13. Modificaciones",
+        "titre": "14. Modificaciones",
         "paragraphes": [
           "Podemos hacer evolucionar el Servicio y estas condiciones. Cuando un cambio afecte de forma sustancial a tus derechos, te informaremos en la aplicación o por correo antes de que entre en vigor. Seguir usando el Servicio después de esa fecha equivale a aceptarlo."
         ]
       },
       {
-        "titre": "14. Qué ley se aplica y qué tribunales resuelven",
+        "titre": "15. Qué ley se aplica y qué tribunales resuelven",
         "paragraphes": [
           "Si tu negocio está establecido en España, estas condiciones se rigen por el Derecho español y los juzgados y tribunales de Madrid capital son los únicos competentes.",
           "Si tu negocio está establecido en México, estas condiciones se rigen por las leyes de la Ciudad de México y los tribunales competentes de la Ciudad de México son los únicos competentes.",
@@ -635,7 +662,7 @@
         ]
       },
       {
-        "titre": "15. Contacto",
+        "titre": "16. Contacto",
         "paragraphes": [
           "{contact}"
         ]
@@ -644,7 +671,7 @@
   },
   "confidentialite": {
     "titre": "Política de privacidad",
-    "maj": "Última actualización: 21 de noviembre de 2026",
+    "maj": "Última actualización: 6 de diciembre de 2026",
     "contact": "Para ejercer tus derechos, escríbenos a:",
     "sections": [
       {
@@ -653,7 +680,8 @@
           "Glamia es una aplicación de gestión de citas y cobros para profesionales de la belleza.",
           "Conviven dos situaciones distintas, y la diferencia importa:",
           "Cuando pides cita con una profesional, es ELLA quien decide qué guarda sobre ti y para qué. Ella es la responsable del tratamiento. Glamia actúa como su encargado del tratamiento: conservamos y tratamos esos datos siguiendo sus instrucciones, para que funcionen su página de reservas y su agenda. Una petición sobre tu ficha se dirige primero a ella; nosotros la ayudamos a responder.",
-          "Cuando una profesional crea una cuenta en Glamia, Glamia es responsable del tratamiento de sus propios datos de cuenta."
+          "Cuando una profesional crea una cuenta en Glamia, Glamia es responsable del tratamiento de sus propios datos de cuenta.",
+          "En el caso de las tarjetas regalo, la profesional que vende la tarjeta es la responsable del tratamiento; Glamia actúa como su encargada del tratamiento, igual que para las citas. Si regalas una tarjeta, nos transmites el nombre y el correo electrónico de la persona que la recibe: hazlo solo para regalarle la tarjeta. La persona que recibe la tarjeta encuentra el enlace a esta política en el correo que se la entrega."
         ]
       },
       {
@@ -668,6 +696,9 @@
           "servicios elegidos, fecha y hora de la cita;",
           "comentarios y fotos de inspiración que envíes, si las hay;",
           "respuestas a las preguntas que tu profesional hace antes de la reserva."
+        ],
+        "apres": [
+          "Al comprar una tarjeta regalo, recogemos:\n- el nombre, los apellidos y el correo electrónico de la compradora;\n- el nombre y el correo electrónico de la persona a la que se regala la tarjeta;\n- el mensaje que acompaña a la tarjeta, si lo hay;\n- el importe, el código, la fecha de fin y cada movimiento del saldo (compra, descuentos, correcciones, reembolso), con las citas a las que se refiere."
         ]
       },
       {
@@ -682,7 +713,8 @@
         "titre": "4. Para qué, y con qué base legal",
         "paragraphes": [
           "Tus datos solo sirven para que la reserva funcione: gestionar tu cita, enviar confirmaciones y recordatorios, tratar pagos y devoluciones, y permitir que tu profesional y tú habléis sobre la cita.",
-          "Nuestras bases legales son la ejecución del servicio que has solicitado (artículo 6.1.b del RGPD), nuestras obligaciones legales y contables para los registros de pago (artículo 6.1.c) y nuestro interés legítimo en mantener el servicio seguro y operativo (artículo 6.1.f). En México, el tratamiento se basa en tu consentimiento y en la relación jurídica que da origen a la cita, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares; en Colombia, en tu autorización previa conforme a la Ley 1581 de 2012."
+          "Nuestras bases legales son la ejecución del servicio que has solicitado (artículo 6.1.b del RGPD), nuestras obligaciones legales y contables para los registros de pago (artículo 6.1.c) y nuestro interés legítimo en mantener el servicio seguro y operativo (artículo 6.1.f). En México, el tratamiento se basa en tu consentimiento y en la relación jurídica que da origen a la cita, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares; en Colombia, en tu autorización previa conforme a la Ley 1581 de 2012.",
+          "Estos datos solo sirven para que la tarjeta funcione: enviarla, mostrarla, seguir su saldo, usarla al reservar, enviar los correos de saldo y de recordatorio, reembolsarla y responder a una reclamación. Nunca se usan para publicidad. Bases legales: la ejecución de la compra para la compradora (RGPD, art. 6.1.b); nuestro interés legítimo y el de la profesional en entregar la tarjeta a la persona elegida y seguir su uso (art. 6.1.f); nuestras obligaciones contables para los registros de pago (art. 6.1.c). Para limitar los abusos (compras en ráfaga, códigos adivinados), guardamos una huella cifrada de la dirección IP y del correo electrónico, nunca la dirección en sí (art. 6.1.f)."
         ]
       },
       {
@@ -702,6 +734,9 @@
           "Pagos: Mollie B.V. (Ámsterdam, Países Bajos), para el tratamiento seguro de los pagos.",
           "Envío de correos (confirmaciones, recordatorios): nuestro proveedor de correo.",
           "Avisos: Expo, para avisar a tu profesional en su teléfono."
+        ],
+        "apres": [
+          "Los datos de una tarjeta regalo son accesibles para la profesional que la vendió. El pago lo procesa Mollie B.V., que recibe los datos necesarios para el pago de la compradora. Los correos de la tarjeta (tarjeta regalada, copia, saldo, recordatorio, reembolso) pasan por nuestro proveedor de correo. El aviso de venta enviado a la profesional pasa por Expo y contiene los nombres de la compradora y de la persona a la que se regala."
         ]
       },
       {
@@ -715,7 +750,8 @@
         "titre": "8. Cuánto tiempo los guardamos",
         "paragraphes": [
           "Los datos de tus citas se conservan mientras dure la relación con tu profesional, y luego se eliminan en los 12 meses siguientes a tu última cita.",
-          "Los registros de pago y de facturación se conservan el tiempo que exigen nuestras obligaciones legales y contables, que puede ser más largo."
+          "Los registros de pago y de facturación se conservan el tiempo que exigen nuestras obligaciones legales y contables, que puede ser más largo.",
+          "Los datos de una tarjeta regalo se conservan hasta el final de la tarjeta (fecha de fin, saldo agotado o reembolso) y luego se eliminan. Los registros de pago (importe, fecha, identificadores del pago, nombre, apellidos y correo electrónico de la compradora) se conservan diez años, plazo legal de conservación de los documentos contables. La prueba de las condiciones aceptadas en la compra se conserva 18 meses después de la compra. Las huellas que sirven para limitar los abusos se borran a los dos días."
         ]
       },
       {
@@ -891,7 +927,7 @@
   },
   "conditionsClientes": {
     "titre": "Condiciones aplicables a las clientas",
-    "maj": "Última actualización: 21 de noviembre de 2026",
+    "maj": "Última actualización: 6 de diciembre de 2026",
     "contact": "Contacto de Glamia:",
     "sections": [
       {
@@ -916,15 +952,36 @@
         ]
       },
       {
-        "titre": "4. Reclamaciones",
+        "titre": "4. Tarjetas regalo",
         "paragraphes": [
-          "Cualquier cuestión relativa a su cita, a un retraso, a la prestación o a un reembolso debe dirigirse en primer lugar a la profesional, cuyos datos de contacto figuran en su página de reserva y en los correos que usted ha recibido.",
+          "### 4.1 Quién vende la tarjeta y dónde sirve",
+          "La tarjeta regalo la vende y la emite la profesional cuyo nombre figura en la tarjeta. Solo puede usarse con ella, para sus prestaciones. Glamia proporciona la herramienta de compra y de seguimiento, pero no es parte de la venta. La tarjeta no puede canjearse por dinero, ni total ni parcialmente, salvo en caso de desistimiento (punto 4.5).",
+          "### 4.2 La compra",
+          "La tarjeta vale 50, 80, 100 o 200 euros. Se le añaden unos gastos de servicio, a cargo de la compradora. Su importe y el total se indican antes del pago. Usted paga directamente a la profesional: el pago lo procesa Mollie B.V. y se abona en la cuenta de la profesional, y Glamia no posee en ningún momento sus fondos. Al pagar, usted solicita que la tarjeta se envíe y pueda usarse de inmediato. Tras el pago, la tarjeta se envía por correo electrónico a la beneficiaria, con su mensaje si lo hay, y se le envía a usted una copia.",
+          "### 4.3 Validez",
+          "La tarjeta es válida durante un año a partir de su compra. Su fecha de fin figura en la tarjeta y en los correos. La beneficiaria recibe un recordatorio un mes antes de esa fecha si queda saldo. El saldo que no se haya usado en la fecha de fin se pierde y no puede reembolsarse.",
+          "### 4.4 Usar la tarjeta",
+          "La beneficiaria reserva en la página de la profesional e introduce su código. El precio de la prestación se descuenta de la tarjeta en el salón. La tarjeta puede usarse en varias veces. Si la prestación cuesta más que el saldo, la diferencia se paga directamente a la profesional. Si la profesional pide una señal y la tarjeta la cubre, no hay nada que pagar al reservar. Si el saldo no cubre toda la señal, la diferencia se paga en línea.",
+          "### 4.5 Cambiar de opinión",
+          "La compradora puede desistir de la tarjeta durante 14 días a partir de su compra, siempre que no se haya usado nunca. Una tarjeta se ha usado en cuanto su saldo es inferior a su importe. Para ello, se pone en contacto con la profesional (por ejemplo en Instagram o en el teléfono indicado en su página) y le comunica su decisión de forma inequívoca; también puede usar el formulario que figura a continuación. La profesional le reembolsa la totalidad de lo que pagó, gastos de servicio incluidos, en el medio de pago utilizado, a más tardar 14 días después de su solicitud. La tarjeta ya no puede usarse después. Pasados estos 14 días, o en cuanto la tarjeta se ha usado, deja de ser reembolsable.",
+          "Formulario de desistimiento (para enviar a la profesional):",
+          "«A la atención de [nombre de la profesional]: por la presente le comunico que desisto del contrato de venta de la tarjeta regalo indicada a continuación. Código de la tarjeta: … Pedida el: … Nombre de la compradora: … Correo electrónico de la compradora: … Fecha: …»",
+          "### 4.6 El saldo y el código",
+          "El saldo puede consultarse en cualquier momento, sin cuenta, introduciendo el código en la página de la tarjeta. La beneficiaria recibe un correo cada vez que cambia. El código basta por sí solo para usar la tarjeta: guárdelo como si fuera dinero en efectivo. La profesional no es responsable del uso que haga una persona que haya obtenido el código. En caso de pérdida, póngase en contacto con la profesional: puede reenviar la tarjeta a la dirección de correo indicada en la compra.",
+          "### 4.7 Ausencia y cancelación tardía",
+          "Si la beneficiaria no acude a una cita reservada con la tarjeta, o la cancela demasiado tarde, la profesional puede descontar de la tarjeta el importe de la señal previsto en sus condiciones de cancelación, mostradas antes de la reserva. Si la profesional no pide señal, no se descuenta nada."
+        ]
+      },
+      {
+        "titre": "5. Reclamaciones",
+        "paragraphes": [
+          "Cualquier cuestión relativa a su cita, a un retraso, a la prestación o a un reembolso debe dirigirse en primer lugar a la profesional, cuyos datos de contacto figuran en su página de reserva y en los correos que usted ha recibido. Lo mismo se aplica a una tarjeta regalo: su saldo, su uso o su reembolso.",
           "Para cualquier dificultad relacionada con el funcionamiento de la página de reserva, puede contactar con Glamia.",
           "{contact}"
         ]
       },
       {
-        "titre": "5. Datos personales",
+        "titre": "6. Datos personales",
         "paragraphes": [
           "Sus datos se comunican a la profesional para la gestión de su cita. Su tratamiento se describe en la {confidentialite}."
         ]

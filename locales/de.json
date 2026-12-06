@@ -501,7 +501,7 @@
   },
   "cgu": {
     "titre": "Allgemeine Nutzungsbedingungen",
-    "maj": "Zuletzt aktualisiert: 24. November 2026",
+    "maj": "Zuletzt aktualisiert: 6. Dezember 2026",
     "contact": "Bei Fragen:",
     "sections": [
       {
@@ -563,21 +563,48 @@
         ]
       },
       {
-        "titre": "7. Abo und Abrechnung",
+        "titre": "7. Geschenkkarten",
+        "paragraphes": [
+          "### 7.1 Was eine Geschenkkarte ist",
+          "Mit Glamia kannst du auf deiner Buchungsseite Geschenkkarten verkaufen. Die Geschenkkarte wird von dir ausgegeben: Du verkaufst sie, du erhältst ihren Preis, und du verpflichtest dich, sie einzulösen. Sie kann nur bei dir eingelöst werden. Glamia stellt das Werkzeug bereit (Kaufseite, Karte, E-Mails, Verfolgung des Guthabens), ist aber nicht Partei des Kartenverkaufs. Die Funktion ist Ultra-Konten vorbehalten, deren Mollie-Konto eröffnet ist.",
+          "### 7.2 Aktivierung und Verpflichtung für ein Jahr",
+          "Geschenkkarten sind standardmäßig ausgeschaltet. Du schaltest sie selbst in der App ein und nimmst dabei folgende Verpflichtung an: jede verkaufte Karte ein Jahr ab ihrem Kauf anzunehmen. Glamia speichert einen Nachweis dieser Annahme (gelesener Text, Datum und Uhrzeit). Du kannst die Karten jederzeit ausschalten: Der Verkauf stoppt sofort, und bereits verkaufte Karten musst du bis zu ihrem Enddatum weiter einlösen.",
+          "### 7.3 Das Geld der Karte",
+          "Die Zahlung für die Karte wird von Mollie abgewickelt und geht im Moment des Kaufs auf dein Mollie-Konto. Glamia hält dieses Geld nie. Die Käuferin zahlt zusätzlich zum Kartenbetrag eine Servicegebühr: Du erhältst den Kartenbetrag vollständig. Der Verkauf erscheint in deiner Kasse; spätere Abbuchungen im Salon ändern nur das Guthaben der Karte.",
+          "### 7.4 Beträge und Laufzeit",
+          "Eine Karte ist 50, 80, 100 oder 200 Euro wert und bleibt ein Jahr ab ihrem Kauf gültig. Ihr Enddatum steht auf der Karte, auf der Kaufseite und in den E-Mails. Du darfst diese Laufzeit weder verkürzen noch den Wert einer verkauften Karte ändern. Eine Karte ist an keine bestimmte Behandlung gebunden: Deine Preise legst du weiterhin frei fest, und abgebucht wird der Preis des Tages.",
+          "### 7.5 Einlösung im Salon",
+          "Wenn ein mit einer Karte gebuchter Termin auf „Bestätigt“ gesetzt wird, wird sein Preis automatisch vom Guthaben abgebucht. Du kannst diese Abbuchung ändern oder stornieren. Kostet die Behandlung mehr als das Guthaben, zahlt dir deine Kundin die Differenz direkt. Das Guthaben einer Karte fällt nie unter null. Hat eine Kundin ihren Code vergessen, findest du die Karte in der App und buchst selbst ab.",
+          "### 7.6 Nichterscheinen und späte Absage",
+          "Erscheint die Kundin nicht oder sagt sie nach deiner Anzahlungsregel zu spät ab, kannst du von der Karte den Anzahlungsbetrag abbuchen, den diese Regel vorsieht, so wie du eine Anzahlung behalten würdest. Hast du keine Anzahlungsregel, kann für ein Nichterscheinen nichts abgebucht werden.",
+          "### 7.7 Widerruf innerhalb von 14 Tagen",
+          "Die Käuferin kann es sich innerhalb von 14 Tagen nach dem Kauf anders überlegen, solange die Karte nie genutzt wurde. Eine Karte gilt als genutzt, sobald ihr Guthaben unter ihrem Betrag liegt; eine stornierte Abbuchung zählt nicht. Die Käuferin meldet sich bei dir, und du erstattest ihr den Betrag über die App, spätestens 14 Tage nach ihrer Anfrage. Die Erstattung ist vollständig: Kartenbetrag und Servicegebühr. Sie erfolgt von deinem Mollie-Konto, dessen Guthaben sie decken muss. Die so erstattete Servicegebühr bekommst du anschließend zurück. Die Gebühren, die Mollie für eine Erstattung berechnet (derzeit 0,25 €), trägst du. Nach der Erstattung kann die Karte nicht mehr genutzt werden.",
+          "### 7.8 Nach 14 Tagen und am Ende der Karte",
+          "Nach 14 Tagen oder sobald die Karte genutzt wurde, bist du nicht mehr verpflichtet, sie zu erstatten. Das zum Enddatum nicht genutzte Guthaben verbleibt bei dir.",
+          "### 7.9 Glamia verlassen oder Mollie trennen",
+          "Bevor du dein Konto löschst oder Glamia den Zugriff auf dein Mollie-Konto entziehst, während noch Karten laufen, erstattest du die verbleibenden Guthaben an die Personen, die sie erhalten haben. Die App zeigt dir, was noch läuft, und bittet dich um Bestätigung. Der Kartenverkauf stoppt ab diesem Moment.",
+          "### 7.10 Aussetzung des Verkaufs",
+          "Glamia kann den Kartenverkauf auf deiner Seite aussetzen, wenn Online-Zahlungen abgeschaltet sind, wenn deine Anzahlungen pausiert sind oder wenn dein Mollie-Konto keine Zahlungen mehr empfangen kann. Bereits verkaufte Karten bleiben nutzbar und müssen eingelöst werden.",
+          "### 7.11 Deine Verantwortung gegenüber den Käuferinnen",
+          "Als Ausstellerin der Karte stehst du gegenüber der Käuferin und der beschenkten Person für das ein, was die Karte verspricht: sie bis zu ihrem Enddatum anzunehmen und in den oben genannten Fällen zu erstatten. Teil 11 („Wofür du uns gegenüber einstehst“) gilt auch für Geschenkkarten."
+        ]
+      },
+      {
+        "titre": "8. Abo und Abrechnung",
         "paragraphes": [
           "Kostenpflichtige Abos werden über den App Store verkauft und von Apple abgerechnet. Verlängerungen, Kündigungen und Erstattungen folgen den Regeln von Apple und den Einstellungen deines App-Store-Kontos, nicht unseren.",
           "Endet dein Abo, wechselt dein Konto in einen eingeschränkten Modus: Deine Daten bleiben erhalten, aber einige Funktionen stehen nicht mehr zur Verfügung. Wir informieren dich vorher."
         ]
       },
       {
-        "titre": "8. Der Dienst wird so bereitgestellt, wie er ist",
+        "titre": "9. Der Dienst wird so bereitgestellt, wie er ist",
         "paragraphes": [
           "Wir tun alles dafür, dass der Dienst verfügbar und korrekt ist, können aber keinen unterbrechungs- oder fehlerfreien Betrieb garantieren. Wir schulden ein Bemühen, keinen Erfolg.",
           "Der Dienst hängt von Dritten ab – Apple, Mollie, Hosting-Anbieter, E-Mail-Anbieter, Mobilfunknetze. Für deren Ausfälle haften wir nicht, tun aber, was vernünftigerweise in unserer Macht steht, um die Folgen für dich zu begrenzen."
         ]
       },
       {
-        "titre": "9. Unsere Haftung dir gegenüber",
+        "titre": "10. Unsere Haftung dir gegenüber",
         "paragraphes": [
           "Nichts in diesen Bedingungen beschränkt oder schließt unsere Haftung bei Personenschäden, Vorsatz oder grober Fahrlässigkeit aus, noch in Fällen, in denen das Gesetz dies verbietet.",
           "Vorbehaltlich dessen und soweit gesetzlich zulässig:"
@@ -589,13 +616,13 @@
         ]
       },
       {
-        "titre": "10. Wofür du uns gegenüber einstehst",
+        "titre": "11. Wofür du uns gegenüber einstehst",
         "paragraphes": [
           "Du stellst uns frei von allen Ansprüchen, Verurteilungen, Bußgeldern oder angemessenen Kosten, die uns durch deine Nutzung des Dienstes entstehen – insbesondere durch einen Anspruch einer deiner Kundinnen, einen DSGVO-Verstoß auf deiner Seite oder eine steuer- oder verbraucherrechtliche Pflicht, die du nicht eingehalten hast."
         ]
       },
       {
-        "titre": "11. Geistiges Eigentum",
+        "titre": "12. Geistiges Eigentum",
         "paragraphes": [
           "Der Dienst – sein Design, sein Code, seine Marke, seine Inhalte – gehört Glamia. Diese Bedingungen geben dir das Recht, ihn zu nutzen, solange dein Konto besteht; sie übertragen kein Eigentum.",
           "Was du in Glamia einstellst, bleibt deins: deine Behandlungsnamen, deine Preise, deine Fotos, deine Kundinnenkarteien. Du erteilst uns nur die Erlaubnis, die nötig ist, um sie anzuzeigen und zu verarbeiten, damit der Dienst für dich funktioniert.",
@@ -603,20 +630,20 @@
         ]
       },
       {
-        "titre": "12. Sperrung und Schließung des Kontos",
+        "titre": "13. Sperrung und Schließung des Kontos",
         "paragraphes": [
           "Du kannst dein Konto jederzeit schließen. Vorher kannst du deine Kundinnenkartei exportieren, auch wenn dein Abo abgelaufen ist.",
           "Wir können ein Konto sperren oder schließen, das gegen diese Bedingungen verstößt, andere Nutzerinnen oder ihre Kundinnen gefährdet, oder wenn das Gesetz es verlangt. Wenn es vernünftigerweise möglich ist, informieren wir dich vorher."
         ]
       },
       {
-        "titre": "13. Änderungen",
+        "titre": "14. Änderungen",
         "paragraphes": [
           "Wir können den Dienst und diese Bedingungen weiterentwickeln. Betrifft eine Änderung deine Rechte wesentlich, informieren wir dich vor ihrem Inkrafttreten in der App oder per E-Mail. Nutzt du den Dienst nach diesem Datum weiter, gilt das als Zustimmung."
         ]
       },
       {
-        "titre": "14. Anwendbares Recht und Gerichtsstand",
+        "titre": "15. Anwendbares Recht und Gerichtsstand",
         "paragraphes": [
           "Diese Bedingungen unterliegen französischem Recht.",
           "Für alle Streitigkeiten über ihr Zustandekommen, ihre Erfüllung oder ihre Auslegung sind ausschließlich die Gerichte in Paris zuständig, auch bei mehreren Beklagten oder bei Streitverkündung. Diese Klausel wird zwischen Unternehmern vereinbart, gemäß Art. 48 der französischen Zivilprozessordnung (Code de procédure civile).",
@@ -624,7 +651,7 @@
         ]
       },
       {
-        "titre": "15. Kontakt",
+        "titre": "16. Kontakt",
         "paragraphes": [
           "{contact}"
         ]
@@ -633,7 +660,7 @@
   },
   "confidentialite": {
     "titre": "Datenschutzerklärung",
-    "maj": "Zuletzt aktualisiert: 21. November 2026",
+    "maj": "Zuletzt aktualisiert: 6. Dezember 2026",
     "contact": "Um deine Rechte auszuüben, schreib uns an:",
     "sections": [
       {
@@ -642,7 +669,8 @@
           "Glamia ist eine App für Terminverwaltung und Zahlungen für Beauty-Profis.",
           "Es gibt zwei verschiedene Situationen, und der Unterschied ist wichtig:",
           "Wenn du bei einer Beauty-Expertin einen Termin buchst, entscheidet SIE, was sie über dich speichert und warum. Sie ist dafür die Verantwortliche. Glamia handelt als ihr Auftragsverarbeiter im Sinne von Art. 28 DSGVO: Wir speichern und verarbeiten diese Daten nach ihren Weisungen, damit ihre Buchungsseite und ihr Kalender funktionieren. Eine Anfrage zu deinen Daten richtest du zuerst an sie; wir helfen ihr bei der Antwort.",
-          "Wenn eine Beauty-Expertin ein Glamia-Konto anlegt, ist Glamia für ihre eigenen Kontodaten verantwortlich."
+          "Wenn eine Beauty-Expertin ein Glamia-Konto anlegt, ist Glamia für ihre eigenen Kontodaten verantwortlich.",
+          "Für Geschenkkarten ist die Beauty-Expertin, die die Karte verkauft, die Verantwortliche; Glamia handelt als ihr Auftragsverarbeiter, wie bei den Terminen. Wenn du eine Karte verschenkst, übermittelst du uns den Vornamen und die E-Mail-Adresse der beschenkten Person: Tu das nur, um ihr die Karte zu schenken. Die beschenkte Person findet den Link zu dieser Erklärung in der E-Mail, mit der sie die Karte erhält."
         ]
       },
       {
@@ -657,6 +685,9 @@
           "gewählte Behandlungen, Datum und Uhrzeit des Termins;",
           "Kommentare und Inspirationsfotos, die du sendest, falls vorhanden;",
           "Antworten auf die Fragen, die deine Beauty-Expertin vor der Buchung stellt."
+        ],
+        "apres": [
+          "Beim Kauf einer Geschenkkarte erheben wir:\n- Vorname, Nachname und E-Mail-Adresse der Käuferin;\n- Vorname und E-Mail-Adresse der Person, der die Karte geschenkt wird;\n- die Nachricht zur Karte, falls vorhanden;\n- Betrag, Code, Enddatum und jede Bewegung des Guthabens (Kauf, Abbuchungen, Korrekturen, Erstattung), mit den zugehörigen Terminen."
         ]
       },
       {
@@ -671,7 +702,8 @@
         "titre": "4. Wozu und auf welcher Rechtsgrundlage",
         "paragraphes": [
           "Deine Daten dienen nur der Buchung: deinen Termin verwalten, Bestätigungen und Erinnerungen senden, Zahlungen und Rückerstattungen abwickeln und dir und deiner Beauty-Expertin den Austausch über den Termin ermöglichen.",
-          "Unsere Rechtsgrundlagen sind die Erfüllung des von dir gewünschten Dienstes (Art. 6 Abs. 1 lit. b DSGVO), unsere gesetzlichen und buchhalterischen Pflichten für Zahlungsnachweise (Art. 6 Abs. 1 lit. c) und unser berechtigtes Interesse, den Dienst sicher und funktionsfähig zu halten (Art. 6 Abs. 1 lit. f)."
+          "Unsere Rechtsgrundlagen sind die Erfüllung des von dir gewünschten Dienstes (Art. 6 Abs. 1 lit. b DSGVO), unsere gesetzlichen und buchhalterischen Pflichten für Zahlungsnachweise (Art. 6 Abs. 1 lit. c) und unser berechtigtes Interesse, den Dienst sicher und funktionsfähig zu halten (Art. 6 Abs. 1 lit. f).",
+          "Diese Daten dienen nur dazu, die Karte funktionieren zu lassen: sie zu versenden, anzuzeigen, ihr Guthaben zu verfolgen, sie bei der Buchung zu nutzen, die E-Mails zu Guthaben und Erinnerung zu senden, sie zu erstatten und auf eine Beanstandung zu antworten. Sie werden nie für Werbung genutzt. Rechtsgrundlagen: die Erfüllung des Kaufs für die Käuferin (DSGVO, Art. 6 Abs. 1 lit. b); unser berechtigtes Interesse und das der Beauty-Expertin, die Karte der gewählten Person zukommen zu lassen und ihre Nutzung zu verfolgen (Art. 6 Abs. 1 lit. f); unsere buchhalterischen Pflichten für die Zahlungsnachweise (Art. 6 Abs. 1 lit. c). Um Missbrauch zu begrenzen (Käufe in schneller Folge, erratene Codes), speichern wir einen verschlüsselten Fingerabdruck der IP-Adresse und der E-Mail-Adresse, nie die Adresse selbst (Art. 6 Abs. 1 lit. f)."
         ]
       },
       {
@@ -691,6 +723,9 @@
           "Zahlungen: Mollie B.V. (Amsterdam, Niederlande), für die sichere Abwicklung der Zahlungen.",
           "Versand der E-Mails (Bestätigungen, Erinnerungen): unser E-Mail-Dienstleister.",
           "Benachrichtigungen: Expo, um deine Beauty-Expertin auf ihrem Handy zu benachrichtigen."
+        ],
+        "apres": [
+          "Die Daten einer Geschenkkarte sind für die Beauty-Expertin zugänglich, die sie verkauft hat. Die Zahlung wird von Mollie B.V. abgewickelt, das die für die Zahlung der Käuferin nötigen Daten erhält. Die E-Mails zur Karte (geschenkte Karte, Kopie, Guthaben, Erinnerung, Erstattung) laufen über unseren E-Mail-Dienstleister. Die Verkaufsbenachrichtigung an die Beauty-Expertin läuft über Expo und enthält die Vornamen der Käuferin und der beschenkten Person."
         ]
       },
       {
@@ -704,7 +739,8 @@
         "titre": "8. Wie lange wir sie aufbewahren",
         "paragraphes": [
           "Deine Termindaten werden für die Dauer der Beziehung zu deiner Beauty-Expertin aufbewahrt und innerhalb von 12 Monaten nach deinem letzten Termin gelöscht.",
-          "Zahlungs- und Rechnungsnachweise werden so lange aufbewahrt, wie unsere gesetzlichen und buchhalterischen Pflichten es verlangen, was länger sein kann."
+          "Zahlungs- und Rechnungsnachweise werden so lange aufbewahrt, wie unsere gesetzlichen und buchhalterischen Pflichten es verlangen, was länger sein kann.",
+          "Die Daten einer Geschenkkarte werden bis zum Ende der Karte (Enddatum, aufgebrauchtes Guthaben oder Erstattung) aufbewahrt und dann gelöscht. Die Zahlungsnachweise (Betrag, Datum, Kennungen der Zahlung, Vorname, Nachname und E-Mail-Adresse der Käuferin) werden zehn Jahre aufbewahrt, die gesetzliche Aufbewahrungsfrist für Buchungsbelege. Der Nachweis der beim Kauf akzeptierten Bedingungen wird 18 Monate nach dem Kauf aufbewahrt. Die Fingerabdrücke zur Begrenzung von Missbrauch werden nach zwei Tagen gelöscht."
         ]
       },
       {
@@ -888,7 +924,7 @@
   },
   "conditionsClientes": {
     "titre": "Bedingungen für Kundinnen",
-    "maj": "Zuletzt aktualisiert: 21. November 2026",
+    "maj": "Zuletzt aktualisiert: 6. Dezember 2026",
     "contact": "Kontakt Glamia:",
     "sections": [
       {
@@ -913,15 +949,36 @@
         ]
       },
       {
-        "titre": "4. Beschwerden",
+        "titre": "4. Geschenkkarten",
         "paragraphes": [
-          "Fragen zu deinem Termin, zu einer Verspätung, zur Behandlung oder zu einer Rückerstattung richtest du zuerst an die Beauty-Expertin. Ihre Kontaktdaten findest du auf ihrer Buchungsseite und in den E-Mails, die du bekommen hast.",
+          "### 4.1 Wer die Karte verkauft und wo sie gilt",
+          "Die Geschenkkarte wird von der Beauty-Expertin verkauft und ausgegeben, deren Name auf der Karte steht. Sie kann nur bei ihr eingelöst werden, für ihre Behandlungen. Glamia stellt das Werkzeug für Kauf und Verfolgung bereit, ist aber nicht Partei des Verkaufs. Die Karte kann weder ganz noch teilweise in Geld umgetauscht werden, außer im Fall eines Widerrufs (Punkt 4.5).",
+          "### 4.2 Der Kauf",
+          "Die Karte ist 50, 80, 100 oder 200 Euro wert. Hinzu kommt eine Servicegebühr, die die Käuferin trägt. Ihre Höhe und der Gesamtbetrag werden vor der Zahlung angezeigt. Du bezahlst direkt die Beauty-Expertin: Die Zahlung wird von Mollie B.V. abgewickelt und auf das Konto der Beauty-Expertin überwiesen, und Glamia hält zu keinem Zeitpunkt dein Geld. Mit der Zahlung verlangst du, dass die Karte sofort verschickt wird und nutzbar ist. Nach der Zahlung wird die Karte per E-Mail an die Beschenkte geschickt, mit deiner Nachricht, falls vorhanden, und du bekommst eine Kopie.",
+          "### 4.3 Gültigkeit",
+          "Die Karte ist ein Jahr ab ihrem Kauf gültig. Ihr Enddatum steht auf der Karte und in den E-Mails. Die Beschenkte bekommt einen Monat vor diesem Datum eine Erinnerung, wenn noch Guthaben übrig ist. Zum Enddatum nicht genutztes Guthaben verfällt und kann nicht erstattet werden.",
+          "### 4.4 Die Karte nutzen",
+          "Die Beschenkte bucht auf der Seite der Beauty-Expertin und gibt ihren Code ein. Der Preis der Behandlung wird im Salon von der Karte abgebucht. Die Karte kann mehrmals genutzt werden. Kostet die Behandlung mehr als das Guthaben, wird die Differenz direkt an die Beauty-Expertin gezahlt. Verlangt die Beauty-Expertin eine Anzahlung und deckt die Karte sie, ist bei der Buchung nichts zu zahlen. Deckt das Guthaben nicht die ganze Anzahlung, wird die Differenz online bezahlt.",
+          "### 4.5 Es sich anders überlegen",
+          "Die Käuferin kann innerhalb von 14 Tagen ab dem Kauf auf die Karte verzichten, sofern sie nie genutzt wurde. Eine Karte gilt als genutzt, sobald ihr Guthaben unter ihrem Betrag liegt. Dazu meldet sie sich bei der Beauty-Expertin (zum Beispiel auf Instagram oder unter der Telefonnummer auf ihrer Seite) und teilt ihr ihre Entscheidung eindeutig mit; sie kann auch das Formular unten verwenden. Die Beauty-Expertin erstattet ihr alles, was sie gezahlt hat, Servicegebühr inklusive, auf das verwendete Zahlungsmittel, spätestens 14 Tage nach ihrer Anfrage. Danach kann die Karte nicht mehr genutzt werden. Nach diesen 14 Tagen oder sobald die Karte genutzt wurde, ist sie nicht mehr erstattungsfähig.",
+          "Widerrufsformular (an die Beauty-Expertin zu senden):",
+          "„An [Name der Beauty-Expertin]: Hiermit widerrufe ich den Vertrag über den Kauf der unten genannten Geschenkkarte. Code der Karte: … Bestellt am: … Name der Käuferin: … E-Mail-Adresse der Käuferin: … Datum: …“",
+          "### 4.6 Das Guthaben und der Code",
+          "Das Guthaben kann jederzeit ohne Konto abgefragt werden, indem man den Code auf der Seite der Karte eingibt. Die Beschenkte bekommt bei jeder Änderung eine E-Mail. Der Code allein genügt, um die Karte zu nutzen: Bewahre ihn wie Bargeld auf. Die Beauty-Expertin haftet nicht für eine Nutzung durch eine Person, die an den Code gelangt ist. Bei Verlust melde dich bei der Beauty-Expertin: Sie kann die Karte erneut an die beim Kauf angegebene E-Mail-Adresse schicken.",
+          "### 4.7 Nichterscheinen und späte Absage",
+          "Erscheint die Beschenkte nicht zu einem mit der Karte gebuchten Termin oder sagt sie ihn zu spät ab, kann die Beauty-Expertin von der Karte den Anzahlungsbetrag abbuchen, den ihre Stornobedingungen vorsehen; diese werden vor der Buchung angezeigt. Verlangt die Beauty-Expertin keine Anzahlung, wird nichts abgebucht."
+        ]
+      },
+      {
+        "titre": "5. Beschwerden",
+        "paragraphes": [
+          "Fragen zu deinem Termin, zu einer Verspätung, zur Behandlung oder zu einer Rückerstattung richtest du zuerst an die Beauty-Expertin. Ihre Kontaktdaten findest du auf ihrer Buchungsseite und in den E-Mails, die du bekommen hast. Das Gleiche gilt für eine Geschenkkarte: ihr Guthaben, ihre Nutzung oder ihre Erstattung.",
           "Bei Problemen mit der Funktion der Buchungsseite kannst du dich an Glamia wenden.",
           "{contact}"
         ]
       },
       {
-        "titre": "5. Personenbezogene Daten",
+        "titre": "6. Personenbezogene Daten",
         "paragraphes": [
           "Deine Kontaktdaten werden zur Verwaltung deines Termins an die Beauty-Expertin übermittelt. Ihre Verarbeitung ist in der {confidentialite} beschrieben."
         ]

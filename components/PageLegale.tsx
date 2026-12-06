@@ -22,11 +22,35 @@ import i18n from '@/lib/i18n';
 // ce que voient les pros d'aujourd'hui.
 // ─────────────────────────────────────────────────────────────────────────────
 
-type Section = { titre: string; paragraphes: string[]; liste?: string[] };
+// `apres` : des paragraphes qui viennent APRÈS la liste de la partie (cartes cadeaux, 6 déc. 2026).
+type Section = { titre: string; paragraphes: string[]; liste?: string[]; apres?: string[] };
 
 /** Un paragraphe peut porter un lien ou une adresse : on les pose ici. */
 function Paragraphe({ texte, lang }: { texte: string; lang?: string }) {
   const suffixe = lang ? `?lang=${lang}` : '';
+
+  // UN SOUS-TITRE (« ### 7.1 Ce qu'est une carte cadeau », 6 déc. 2026). Son numéro
+  // donne l'ancre où un lien peut mener : 4.5 → #p4-5 (le formulaire de rétractation).
+  if (texte.startsWith('### ')) {
+    const titre = texte.slice(4);
+    const num = /^(\d+)\.(\d+)/.exec(titre);
+    return (
+      <h3 id={num ? `p${num[1]}-${num[2]}` : undefined} style={{ fontSize: 15, fontWeight: 600, color: '#111827', margin: '18px 0 0', textAlign: 'left', scrollMarginTop: 16 }}>
+        {titre}
+      </h3>
+    );
+  }
+
+  // UNE PETITE LISTE DANS LE TEXTE : la première ligne, puis une ligne par « - ».
+  if (texte.includes('\n- ')) {
+    const [tete, ...items] = texte.split('\n- ');
+    return (
+      <>
+        <p>{tete}</p>
+        <ul style={{ margin: '6px 0 0' }}>{items.map((l, k) => <li key={k}>{l}</li>)}</ul>
+      </>
+    );
+  }
 
   if (texte.includes('{confidentialite}')) {
     const [avant, apres] = texte.split('{confidentialite}');
@@ -102,6 +126,11 @@ export default function PageLegale({ bloc, lang }: { bloc: 'cgu' | 'confidential
             {section.liste && (
               <ul>{section.liste.map((l, j) => <li key={j}>{l}</li>)}</ul>
             )}
+            {section.apres?.map((p, j) => (
+              <div key={`a${j}`} style={{ marginTop: 12 }}>
+                <Paragraphe texte={p} lang={lang} />
+              </div>
+            ))}
           </div>
         </div>
       ))}

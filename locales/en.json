@@ -501,7 +501,7 @@
   },
   "cgu": {
     "titre": "Terms of Use",
-    "maj": "Last updated: 24 November 2026",
+    "maj": "Last updated: 6 December 2026",
     "contact": "For any question:",
     "sections": [
       {
@@ -563,21 +563,48 @@
         ]
       },
       {
-        "titre": "7. Subscriptions and billing",
+        "titre": "7. Gift cards",
+        "paragraphes": [
+          "### 7.1 What a gift card is",
+          "Glamia lets you sell gift cards on your booking page. The gift card is issued by you: you sell it, you receive its price, and you undertake to honour it. It can only be used with you. Glamia provides the tool (purchase page, card, emails, balance tracking) but is not a party to the sale of the card. The feature is reserved for Ultra accounts whose Mollie account is open.",
+          "### 7.2 Activation and one-year commitment",
+          "Gift cards are switched off by default. You switch them on yourself in the app, by accepting the following commitment: to accept every card sold for one year from its purchase. Glamia keeps a record of this acceptance (text read, date and time). You can switch cards off at any time: sales stop immediately, and cards already sold must still be honoured until their end date.",
+          "### 7.3 The card's money",
+          "Payment for the card is processed by Mollie and reaches your Mollie account at the time of purchase. Glamia never holds these funds. The buyer pays a service fee on top of the card amount: you receive the card amount in full. The sale appears in your till; deductions made later at the salon only change the card balance.",
+          "### 7.4 Amounts and duration",
+          "A card is worth 50, 80, 100 or 200 euros and remains valid for one year from its purchase. Its end date is written on the card, on the purchase page and in the emails. You may neither shorten this period nor change the value of a card that has been sold. A card is not tied to a specific treatment: you remain free to set your prices, and it is the price on the day that is deducted from the card.",
+          "### 7.5 Use at the salon",
+          "When an appointment booked with a card is marked “Completed”, its price is automatically deducted from the balance. You can change or cancel this deduction. If the treatment costs more than the balance, your client pays you the difference directly. A card's balance never goes below zero. If a client has forgotten her code, you find the card in the app and make the deduction yourself.",
+          "### 7.6 No-shows and late cancellations",
+          "If the client does not show up, or cancels too late under your deposit rule, you may deduct from the card the deposit amount set by that rule, just as you would keep a deposit. If you have no deposit rule, nothing can be deducted for a no-show.",
+          "### 7.7 Withdrawal within 14 days",
+          "The buyer may change her mind within 14 days of the purchase, as long as the card has never been used. A card has been used as soon as its balance is lower than its amount; a cancelled deduction does not count. The buyer contacts you, and it is you who refunds her from the app, no later than 14 days after her request. The refund is in full: the card amount and the service fee. It is paid from your Mollie account, whose balance must cover it. The service fee refunded in this way is then returned to you. The fees Mollie charges for a refund (€0.25 at present) remain payable by you. Once refunded, the card can no longer be used.",
+          "### 7.8 After 14 days, and at the end of the card",
+          "After 14 days, or once the card has been used, you are no longer required to refund it. Any balance not used by the end date is yours to keep.",
+          "### 7.9 Leaving Glamia or disconnecting Mollie",
+          "Before deleting your account or withdrawing Glamia's access to your Mollie account while cards are still running, you refund the remaining balances to the people who received them. The app shows you what is still running and asks you to confirm. Card sales stop from that moment.",
+          "### 7.10 Suspension of sales",
+          "Glamia may suspend card sales on your page when online payments are switched off, when your deposits are paused, or when your Mollie account can no longer receive payments. Cards already sold remain usable and must still be honoured.",
+          "### 7.11 Your responsibility towards buyers",
+          "As the issuer of the card, you are answerable to the buyer and to the person who receives it for what the card promises: accepting it until its end date and refunding it in the cases set out above. Part 11 (“Your responsibility to us”) applies to gift cards."
+        ]
+      },
+      {
+        "titre": "8. Subscriptions and billing",
         "paragraphes": [
           "Paid plans are sold through the Apple App Store and billed by Apple. Renewals, cancellations and refunds follow Apple’s rules and your App Store account settings, not ours.",
           "If your subscription lapses, your account moves to a limited state: your data is kept, but some features stop. We will tell you before that happens."
         ]
       },
       {
-        "titre": "8. The Service is provided “as is”",
+        "titre": "9. The Service is provided “as is”",
         "paragraphes": [
           "We work hard to keep the Service available and accurate, but we do not promise that it will be uninterrupted, error-free, or fit for any particular purpose beyond what these Terms describe. To the fullest extent permitted by law, we exclude all implied warranties.",
           "The Service relies on third parties — Apple, Mollie, our host, our email provider, mobile networks. We are not liable for their failures, while doing what is reasonably in our power to limit their effect on you."
         ]
       },
       {
-        "titre": "9. Our liability to you",
+        "titre": "10. Our liability to you",
         "paragraphes": [
           "Nothing in these Terms limits or excludes our liability for death or personal injury caused by our negligence, for fraud or fraudulent misrepresentation, or for anything else that cannot lawfully be limited or excluded.",
           "Subject to that, and to the fullest extent permitted by law:"
@@ -589,13 +616,13 @@
         ]
       },
       {
-        "titre": "10. Your responsibility to us",
+        "titre": "11. Your responsibility to us",
         "paragraphes": [
           "You agree to cover us for any claim, loss, fine or reasonable cost we suffer because of the way you used the Service — in particular any claim from one of your clients, any breach of data protection law on your side, and any tax or consumer-law obligation of yours that you did not meet."
         ]
       },
       {
-        "titre": "11. Intellectual property",
+        "titre": "12. Intellectual property",
         "paragraphes": [
           "The Service — its design, code, brand and content — belongs to Glamia. These Terms give you permission to use it while your account is open; they do not transfer any ownership.",
           "What you put into Glamia stays yours: your service names, your prices, your photos, your client records. You give us only the permission we need to display and process them in order to run the Service for you.",
@@ -603,20 +630,20 @@
         ]
       },
       {
-        "titre": "12. Suspension and closing your account",
+        "titre": "13. Suspension and closing your account",
         "paragraphes": [
           "You may close your account at any time. You can export your client list before you go, including if your subscription has expired.",
           "We may suspend or close an account that breaches these Terms, that puts other users or their clients at risk, or that we are required to act on by law. Where it is reasonable to do so, we will warn you first."
         ]
       },
       {
-        "titre": "13. Changes",
+        "titre": "14. Changes",
         "paragraphes": [
           "We may change the Service and these Terms. If a change materially affects your rights, we will tell you in the app or by email before it takes effect. Continuing to use the Service after that means you accept the new Terms."
         ]
       },
       {
-        "titre": "14. Which law applies, and where disputes are heard",
+        "titre": "15. Which law applies, and where disputes are heard",
         "paragraphes": [
           "If your business is established in the United Kingdom, these Terms are governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.",
           "If your business is established in Canada, these Terms are governed by the laws of the Province of Ontario and the federal laws of Canada that apply there, and the courts of Ontario have exclusive jurisdiction.",
@@ -626,7 +653,7 @@
         ]
       },
       {
-        "titre": "15. Contact",
+        "titre": "16. Contact",
         "paragraphes": [
           "{contact}"
         ]
@@ -635,7 +662,7 @@
   },
   "confidentialite": {
     "titre": "Privacy Policy",
-    "maj": "Last updated: 21 November 2026",
+    "maj": "Last updated: 6 December 2026",
     "contact": "To exercise any of these rights, contact us at:",
     "sections": [
       {
@@ -644,7 +671,8 @@
           "Glamia is an appointment, client-management and payment application for beauty professionals.",
           "There are two different situations, and they matter:",
           "When you book an appointment with a professional, that professional decides what to record about you and why. She is the controller of your data. Glamia acts as her processor: we hold and handle it on her instructions, to run her booking page and her diary. Requests about your appointment record go to her first; we will help her answer.",
-          "When a professional creates a Glamia account, Glamia is the controller of her own account data."
+          "When a professional creates a Glamia account, Glamia is the controller of her own account data.",
+          "For gift cards, the professional who sells the card is the controller; Glamia acts as her processor, as it does for appointments. If you give a card, you pass on to us the first name and email address of the person who receives it: only do so in order to give them the card. The person who receives the card finds the link to this policy in the email that brings it to them."
         ]
       },
       {
@@ -659,6 +687,9 @@
           "the services chosen, and the date and time of the appointment;",
           "any optional comment or inspiration photo you send;",
           "answers to any question your professional asks before booking."
+        ],
+        "apres": [
+          "When a gift card is purchased, we collect:\n- the buyer's first name, surname and email address;\n- the first name and email address of the person the card is given to;\n- the message that comes with the card, if there is one;\n- the amount, the code, the end date, and every movement of the balance (purchase, deductions, corrections, refund), with the appointments it relates to."
         ]
       },
       {
@@ -675,7 +706,8 @@
           "We use your data only to run the booking service: managing your appointment, sending confirmations and reminders, processing payments and refunds, and letting you and your professional communicate about the appointment.",
           "If you are in the United Kingdom or the European Economic Area, our lawful bases are the performance of the service you asked for (Article 6(1)(b) UK GDPR / GDPR), our legal and accounting obligations for payment records (Article 6(1)(c)), and our legitimate interest in keeping the service secure and working (Article 6(1)(f)).",
           "If you are in Canada, we collect and use your information with your knowledge and consent, for the purposes described here, as required by PIPEDA.",
-          "If you are in the United States, we process your information for the business purposes described here."
+          "If you are in the United States, we process your information for the business purposes described here.",
+          "This data is used only to make the card work: sending it, displaying it, tracking its balance, using it when booking, sending balance and reminder emails, refunding it, and responding to a dispute. It is never used for advertising. Legal bases: performance of the purchase for the buyer (GDPR, Art. 6(1)(b)); our legitimate interest and that of the professional in delivering the card to the chosen person and tracking its use (Art. 6(1)(f)); our accounting obligations for payment records (Art. 6(1)(c)). To limit abuse (bursts of purchases, guessed codes), we keep an encrypted fingerprint of the IP address and of the email address, never the address itself (Art. 6(1)(f))."
         ]
       },
       {
@@ -695,6 +727,9 @@
           "Payments: Mollie B.V. (Amsterdam, the Netherlands), for secure payment processing.",
           "Email delivery: our emailing provider, for confirmations and reminders.",
           "Push notifications: Expo, to alert your professional on her phone."
+        ],
+        "apres": [
+          "A gift card's data is accessible to the professional who sold it. The payment is processed by Mollie B.V., which receives the data needed for the buyer's payment. The card's emails (card given, copy, balance, reminder, refund) go through our emailing provider. The sale notification sent to the professional goes through Expo and contains the first names of the buyer and of the person the card is given to."
         ]
       },
       {
@@ -708,7 +743,8 @@
         "titre": "8. How long we keep it",
         "paragraphes": [
           "Your appointment data is kept for as long as you have a commercial relationship with your professional, then deleted within 12 months of your last appointment.",
-          "Payment and invoicing records are kept for as long as our legal and accounting obligations require, which may be longer."
+          "Payment and invoicing records are kept for as long as our legal and accounting obligations require, which may be longer.",
+          "A gift card's data is kept until the end of the card (end date, balance used up or refund), then deleted. Payment records (amount, date, payment identifiers, the buyer's first name, surname and email) are kept for ten years, the legal retention period for accounting records. Proof of the terms accepted at purchase is kept for 18 months after the purchase. The fingerprints used to limit abuse are deleted after two days."
         ]
       },
       {
@@ -894,7 +930,7 @@
   },
   "conditionsClientes": {
     "titre": "Terms applicable to clients",
-    "maj": "Last updated: 21 November 2026",
+    "maj": "Last updated: 6 December 2026",
     "contact": "Glamia contact:",
     "sections": [
       {
@@ -919,15 +955,36 @@
         ]
       },
       {
-        "titre": "4. Complaints",
+        "titre": "4. Gift cards",
         "paragraphes": [
-          "Any question about your appointment, a delay, the service or a refund should first be addressed to the professional, whose contact details appear on her booking page and in the emails you have received.",
+          "### 4.1 Who sells the card, and where it can be used",
+          "The gift card is sold and issued by the professional whose name appears on the card. It can only be used with her, for her services. Glamia provides the purchase and tracking tool, but is not a party to the sale. The card cannot be exchanged for money, in whole or in part, except in the event of withdrawal (point 4.5).",
+          "### 4.2 The purchase",
+          "The card is worth 50, 80, 100 or 200 euros. A service fee is added, payable by the buyer. Its amount and the total are shown before payment. You pay the professional directly: the payment is processed by Mollie B.V. and paid into the professional's account, and Glamia never holds your funds. By paying, you ask for the card to be sent and usable straight away. After payment, the card is sent by email to the recipient, with your message if there is one, and a copy is sent to you.",
+          "### 4.3 Validity",
+          "The card is valid for one year from its purchase. Its end date is written on the card and in the emails. The recipient receives a reminder one month before that date if a balance remains. Any balance not used by the end date is lost and cannot be refunded.",
+          "### 4.4 Using the card",
+          "The recipient books on the professional's page and enters her code. The price of the service is deducted from the card at the salon. The card can be used several times. If the service costs more than the balance, the difference is paid directly to the professional. If the professional asks for a deposit and the card covers it, there is nothing to pay when booking. If the balance does not cover the whole deposit, the difference is paid online.",
+          "### 4.5 Changing your mind",
+          "The buyer may withdraw from the card within 14 days of its purchase, provided it has never been used. A card has been used as soon as its balance is lower than its amount. To do so, she contacts the professional (for example on Instagram or at the phone number shown on her page) and informs her of her decision by an unequivocal statement; she may also use the form below. The professional refunds her everything she paid, service fee included, to the payment method used, no later than 14 days after her request. The card can no longer be used after that. After these 14 days, or once the card has been used, it is no longer refundable.",
+          "Withdrawal form (to be sent to the professional):",
+          "“To [name of the professional]: I hereby give notice that I withdraw from the contract for the sale of the gift card below. Card code: … Ordered on: … Buyer's name: … Buyer's email address: … Date: …”",
+          "### 4.6 The balance and the code",
+          "The balance can be checked at any time, without an account, by entering the code on the card page. The recipient receives an email every time it changes. The code alone is enough to use the card: keep it as you would cash. The professional is not responsible for use by a person who has obtained the code. If it is lost, contact the professional: she can resend the card to the email address given at purchase.",
+          "### 4.7 No-shows and late cancellations",
+          "If the recipient does not show up for an appointment booked with the card, or cancels it too late, the professional may deduct from the card the deposit amount set by her cancellation terms, shown before booking. If the professional does not ask for a deposit, nothing is deducted."
+        ]
+      },
+      {
+        "titre": "5. Complaints",
+        "paragraphes": [
+          "Any question about your appointment, a delay, the service or a refund should first be addressed to the professional, whose contact details appear on her booking page and in the emails you have received. The same applies to a gift card: its balance, its use or its refund.",
           "For any difficulty with the operation of the booking page, you may contact Glamia.",
           "{contact}"
         ]
       },
       {
-        "titre": "5. Personal data",
+        "titre": "6. Personal data",
         "paragraphes": [
           "Your details are shared with the professional to manage your appointment. Their processing is described in the {confidentialite}."
         ]

@@ -501,7 +501,7 @@
   },
   "cgu": {
     "titre": "Conditions Générales d'Utilisation",
-    "maj": "Dernière mise à jour : 24 novembre 2026",
+    "maj": "Dernière mise à jour : 6 décembre 2026",
     "contact": "Pour toute question :",
     "sections": [
       {
@@ -563,21 +563,48 @@
         ]
       },
       {
-        "titre": "7. Abonnement et facturation",
+        "titre": "7. Les cartes cadeaux",
+        "paragraphes": [
+          "### 7.1 Ce qu'est une carte cadeau",
+          "Glamia vous permet de vendre des cartes cadeaux sur votre page de réservation. La carte cadeau est émise par vous : vous la vendez, vous en encaissez le prix, et vous vous engagez à l'honorer. Elle ne peut servir que chez vous. Glamia fournit l'outil (page d'achat, carte, e-mails, suivi du solde) mais n'est pas partie à la vente de la carte. La fonction est réservée aux comptes Ultra dont le compte Mollie est ouvert.",
+          "### 7.2 Activation et engagement d'un an",
+          "Les cartes cadeaux sont éteintes par défaut. Vous les allumez vous-même depuis l'application, en acceptant l'engagement suivant : accepter chaque carte vendue pendant un an à compter de son achat. Glamia garde la trace de cette acceptation (texte lu, date et heure). Vous pouvez éteindre les cartes à tout moment : la vente s'arrête aussitôt, et les cartes déjà vendues restent à honorer jusqu'à leur date de fin.",
+          "### 7.3 L'argent de la carte",
+          "Le paiement de la carte est traité par Mollie et arrive sur votre compte Mollie au moment de l'achat. Glamia ne détient jamais ces fonds. L'acheteuse paie des frais de service en plus du montant de la carte : vous recevez le montant de la carte en entier. La vente apparaît dans votre caisse ; les retraits faits ensuite au salon ne changent que le solde de la carte.",
+          "### 7.4 Montants et durée",
+          "Une carte vaut 50, 80, 100 ou 200 euros et reste valable un an à compter de son achat. Sa date de fin est écrite sur la carte, sur la page d'achat et dans les e-mails. Vous ne pouvez ni raccourcir cette durée ni changer la valeur d'une carte vendue. Une carte n'est pas liée à un soin précis : vous restez libre de vos prix, et c'est le prix du jour qui se retire de la carte.",
+          "### 7.5 Utilisation au salon",
+          "Quand un rendez-vous réservé avec une carte passe en « Validé », son prix se retire automatiquement du solde. Vous pouvez modifier ou annuler ce retrait. Si le soin coûte plus que le solde, votre cliente vous règle la différence directement. Le solde d'une carte ne descend jamais sous zéro. Si une cliente a oublié son code, vous retrouvez la carte dans l'application et faites le retrait vous-même.",
+          "### 7.6 Absence et annulation tardive",
+          "Si la cliente ne vient pas, ou annule trop tard selon votre règle d'acompte, vous pouvez retirer de la carte le montant de l'acompte prévu par cette règle, comme vous garderiez un acompte. Si vous n'avez pas de règle d'acompte, rien ne peut être retiré pour une absence.",
+          "### 7.7 Rétractation dans les 14 jours",
+          "L'acheteuse peut changer d'avis pendant 14 jours après l'achat, tant que la carte n'a jamais servi. Une carte a servi dès que son solde est inférieur à son montant ; un retrait annulé ne compte pas. L'acheteuse vous contacte, et c'est vous qui la remboursez depuis l'application, au plus tard 14 jours après sa demande. Le remboursement est intégral : montant de la carte et frais de service. Il part de votre compte Mollie, dont le solde doit le couvrir. Les frais de service ainsi remboursés vous sont ensuite rendus. Les frais que Mollie prélève pour un remboursement (0,25 € aujourd'hui) restent à votre charge. Une fois remboursée, la carte ne peut plus servir.",
+          "### 7.8 Après 14 jours, et à la fin de la carte",
+          "Après 14 jours, ou dès que la carte a servi, vous n'êtes plus tenue de la rembourser. Le solde qui n'a pas été utilisé à la date de fin vous reste acquis.",
+          "### 7.9 Quitter Glamia ou couper Mollie",
+          "Avant de supprimer votre compte ou de retirer à Glamia l'accès à votre compte Mollie alors que des cartes sont en cours, vous remboursez les soldes qui restent aux personnes qui les ont reçues. L'application vous montre ce qui reste en cours et vous demande de confirmer. La vente de cartes s'arrête dès cet instant.",
+          "### 7.10 Suspension de la vente",
+          "Glamia peut suspendre la vente de cartes sur votre page lorsque les paiements en ligne sont coupés, lorsque vos acomptes sont mis en pause, ou lorsque votre compte Mollie ne permet plus d'encaisser. Les cartes déjà vendues restent utilisables et à honorer.",
+          "### 7.11 Votre responsabilité envers les acheteuses",
+          "Comme émettrice de la carte, vous répondez envers l'acheteuse et la personne qui la reçoit de ce que la carte promet : l'accepter jusqu'à sa date de fin et rembourser dans les cas prévus ci-dessus. La partie 11 (« Ce que vous nous garantissez ») s'applique aux cartes cadeaux."
+        ]
+      },
+      {
+        "titre": "8. Abonnement et facturation",
         "paragraphes": [
           "Les abonnements payants sont vendus par l'App Store et facturés par Apple. Les renouvellements, résiliations et remboursements suivent les règles d'Apple et les réglages de votre compte App Store, pas les nôtres.",
           "Si votre abonnement s'interrompt, votre compte passe en mode restreint : vos données sont conservées, mais certaines fonctions s'arrêtent. Nous vous prévenons avant."
         ]
       },
       {
-        "titre": "8. Le Service est fourni en l'état",
+        "titre": "9. Le Service est fourni en l'état",
         "paragraphes": [
           "Nous mettons tout en œuvre pour que le Service soit disponible et exact, sans pouvoir garantir un fonctionnement ininterrompu ni exempt d'erreur. Nous sommes tenus d'une obligation de moyens.",
           "Le Service dépend de tiers — Apple, Mollie, hébergeur, prestataire d'emails, réseaux mobiles. Nous ne répondons pas de leurs défaillances, tout en faisant ce qui est raisonnablement en notre pouvoir pour en limiter l'effet sur vous."
         ]
       },
       {
-        "titre": "9. Notre responsabilité envers vous",
+        "titre": "10. Notre responsabilité envers vous",
         "paragraphes": [
           "Rien dans ces conditions ne limite ni n'exclut notre responsabilité en cas de dommage corporel, de dol ou de faute lourde, ni dans les cas où la loi l'interdit.",
           "Sous cette réserve, et dans la limite permise par la loi :"
@@ -589,13 +616,13 @@
         ]
       },
       {
-        "titre": "10. Ce que vous nous garantissez",
+        "titre": "11. Ce que vous nous garantissez",
         "paragraphes": [
           "Vous nous garantissez contre toute réclamation, condamnation, amende ou frais raisonnable que nous supporterions du fait de votre utilisation du Service — en particulier une réclamation de l'une de vos clientes, un manquement au RGPD de votre côté, ou une obligation fiscale ou de droit de la consommation que vous n'auriez pas respectée."
         ]
       },
       {
-        "titre": "11. Propriété intellectuelle",
+        "titre": "12. Propriété intellectuelle",
         "paragraphes": [
           "Le Service — sa conception, son code, sa marque, ses contenus — appartient à Glamia. Ces conditions vous donnent le droit de l'utiliser tant que votre compte est ouvert ; elles ne transfèrent aucune propriété.",
           "Ce que vous mettez dans Glamia reste à vous : vos noms de prestations, vos prix, vos photos, vos fiches clientes. Vous ne nous accordez que l'autorisation nécessaire pour les afficher et les traiter afin de faire fonctionner le Service pour vous.",
@@ -603,20 +630,20 @@
         ]
       },
       {
-        "titre": "12. Suspension et fermeture du compte",
+        "titre": "13. Suspension et fermeture du compte",
         "paragraphes": [
           "Vous pouvez fermer votre compte à tout moment. Vous pouvez exporter votre fichier clientes avant de partir, y compris si votre abonnement a expiré.",
           "Nous pouvons suspendre ou fermer un compte qui viole ces conditions, qui met en danger d'autres utilisatrices ou leurs clientes, ou lorsque la loi nous l'impose. Lorsque cela est raisonnablement possible, nous vous prévenons d'abord."
         ]
       },
       {
-        "titre": "13. Modifications",
+        "titre": "14. Modifications",
         "paragraphes": [
           "Nous pouvons faire évoluer le Service et ces conditions. Lorsqu'une modification touche substantiellement vos droits, nous vous en informons dans l'application ou par email avant son entrée en vigueur. Continuer à utiliser le Service après cette date vaut acceptation."
         ]
       },
       {
-        "titre": "14. Loi applicable et tribunal compétent",
+        "titre": "15. Loi applicable et tribunal compétent",
         "paragraphes": [
           "Ces conditions sont régies par le droit français.",
           "Tout litige relatif à leur formation, leur exécution ou leur interprétation relève de la compétence exclusive des tribunaux de Paris, y compris en cas de pluralité de défendeurs ou d'appel en garantie. Cette clause est conclue entre professionnels, conformément à l'article 48 du code de procédure civile.",
@@ -624,7 +651,7 @@
         ]
       },
       {
-        "titre": "15. Contact",
+        "titre": "16. Contact",
         "paragraphes": [
           "{contact}"
         ]
@@ -633,7 +660,7 @@
   },
   "confidentialite": {
     "titre": "Politique de confidentialité",
-    "maj": "Dernière mise à jour : 21 novembre 2026",
+    "maj": "Dernière mise à jour : 6 décembre 2026",
     "contact": "Pour exercer vos droits, écrivez-nous à :",
     "sections": [
       {
@@ -642,7 +669,8 @@
           "Glamia est une application de gestion de rendez-vous et d'encaissement pour professionnels de la beauté.",
           "Deux situations différentes coexistent, et la distinction compte :",
           "Quand vous prenez rendez-vous chez une professionnelle, c'est ELLE qui décide de ce qu'elle enregistre sur vous et pourquoi. Elle en est le responsable de traitement. Glamia agit comme son sous-traitant, au sens de l'article 28 du RGPD : nous conservons et traitons ces données sur ses instructions, pour faire fonctionner sa page de réservation et son agenda. Une demande sur votre fiche s'adresse d'abord à elle ; nous l'aidons à y répondre.",
-          "Quand une professionnelle crée un compte Glamia, Glamia est responsable de traitement pour ses propres données de compte."
+          "Quand une professionnelle crée un compte Glamia, Glamia est responsable de traitement pour ses propres données de compte.",
+          "Pour les cartes cadeaux, la professionnelle qui vend la carte est responsable de traitement ; Glamia agit comme son sous-traitant, comme pour les rendez-vous. Si vous offrez une carte, vous nous transmettez le prénom et l'adresse e-mail de la personne qui la reçoit : ne le faites que pour lui offrir la carte. La personne qui reçoit la carte trouve le lien vers cette politique dans l'e-mail qui la lui apporte."
         ]
       },
       {
@@ -657,6 +685,9 @@
           "prestations choisies, date et heure du rendez-vous ;",
           "commentaires et photos d'inspiration que vous envoyez, s'il y en a ;",
           "réponses aux questions que votre professionnelle pose avant la réservation."
+        ],
+        "apres": [
+          "Lors de l'achat d'une carte cadeau, nous collectons :\n- le prénom, le nom et l'adresse e-mail de l'acheteuse ;\n- le prénom et l'adresse e-mail de la personne à qui la carte est offerte ;\n- le mot qui accompagne la carte, s'il y en a un ;\n- le montant, le code, la date de fin, et chaque mouvement du solde (achat, retraits, corrections, remboursement), avec les rendez-vous auxquels il se rattache."
         ]
       },
       {
@@ -671,7 +702,8 @@
         "titre": "4. Pourquoi, et sur quelle base légale",
         "paragraphes": [
           "Vos données ne servent qu'à faire fonctionner la réservation : gérer votre rendez-vous, envoyer confirmations et rappels, traiter paiements et remboursements, et permettre à votre professionnelle et à vous d'échanger à propos du rendez-vous.",
-          "Nos bases légales sont l'exécution du service que vous avez demandé (article 6.1.b du RGPD), nos obligations légales et comptables pour les traces de paiement (article 6.1.c), et notre intérêt légitime à maintenir le service sûr et fonctionnel (article 6.1.f)."
+          "Nos bases légales sont l'exécution du service que vous avez demandé (article 6.1.b du RGPD), nos obligations légales et comptables pour les traces de paiement (article 6.1.c), et notre intérêt légitime à maintenir le service sûr et fonctionnel (article 6.1.f).",
+          "Ces données servent seulement à faire fonctionner la carte : l'envoyer, l'afficher, en suivre le solde, l'utiliser en réservant, envoyer les e-mails de solde et de rappel, la rembourser, et répondre à une contestation. Elles ne servent jamais à de la publicité. Bases légales : l'exécution de l'achat pour l'acheteuse (RGPD, art. 6.1.b) ; notre intérêt légitime et celui de la professionnelle à remettre la carte à la personne choisie et à en suivre l'usage (art. 6.1.f) ; nos obligations comptables pour les traces de paiement (art. 6.1.c). Pour limiter les abus (achats en rafale, codes devinés), nous gardons une empreinte chiffrée de l'adresse IP et de l'adresse e-mail, jamais l'adresse elle-même (art. 6.1.f)."
         ]
       },
       {
@@ -691,6 +723,9 @@
           "Paiements : Mollie B.V. (Amsterdam, Pays-Bas), pour le traitement sécurisé des paiements.",
           "Envoi des emails (confirmations, rappels) : notre prestataire d'emailing.",
           "Notifications : Expo, pour prévenir votre professionnelle sur son téléphone."
+        ],
+        "apres": [
+          "Les données d'une carte cadeau sont accessibles à la professionnelle qui l'a vendue. Le paiement est traité par Mollie B.V., qui reçoit les données nécessaires au paiement de l'acheteuse. Les e-mails de la carte (carte offerte, copie, solde, rappel, remboursement) passent par notre prestataire d'emailing. La notification de vente envoyée à la professionnelle passe par Expo et contient les prénoms de l'acheteuse et de la personne offerte."
         ]
       },
       {
@@ -704,7 +739,8 @@
         "titre": "8. Combien de temps nous les gardons",
         "paragraphes": [
           "Vos données de rendez-vous sont conservées pendant la durée de la relation avec votre professionnelle, puis supprimées dans les 12 mois qui suivent votre dernier rendez-vous.",
-          "Les traces de paiement et de facturation sont conservées le temps requis par nos obligations légales et comptables, qui peut être plus long."
+          "Les traces de paiement et de facturation sont conservées le temps requis par nos obligations légales et comptables, qui peut être plus long.",
+          "Les données d'une carte cadeau sont conservées jusqu'à la fin de la carte (date de fin, solde épuisé ou remboursement), puis supprimées. Les traces de paiement (montant, date, identifiants du paiement, prénom, nom et e-mail de l'acheteuse) sont conservées dix ans, durée légale de conservation des pièces comptables. La preuve des conditions acceptées à l'achat est conservée 18 mois après l'achat. Les empreintes servant à limiter les abus sont effacées après deux jours."
         ]
       },
       {
@@ -888,7 +924,7 @@
   },
   "conditionsClientes": {
     "titre": "Conditions applicables aux clientes",
-    "maj": "Dernière mise à jour : 21 novembre 2026",
+    "maj": "Dernière mise à jour : 6 décembre 2026",
     "contact": "Contact Glamia :",
     "sections": [
       {
@@ -913,15 +949,36 @@
         ]
       },
       {
-        "titre": "4. Réclamations",
+        "titre": "4. Cartes cadeaux",
         "paragraphes": [
-          "Toute question relative à votre rendez-vous, à un retard, à la prestation ou à un remboursement doit être adressée en priorité à la professionnelle, dont les coordonnées figurent sur sa page de réservation et dans les e-mails que vous avez reçus.",
+          "### 4.1 Qui vend la carte, et où elle sert",
+          "La carte cadeau est vendue et émise par la professionnelle dont le nom figure sur la carte. Elle ne peut servir que chez elle, pour ses prestations. Glamia fournit l'outil d'achat et de suivi, mais n'est pas partie à la vente. La carte ne peut pas être échangée contre de l'argent, ni en tout ni en partie, sauf en cas de rétractation (point 4.5).",
+          "### 4.2 L'achat",
+          "La carte vaut 50, 80, 100 ou 200 euros. Des frais de service s'y ajoutent, à la charge de l'acheteuse. Leur montant et le total sont indiqués avant le paiement. Vous réglez directement la professionnelle : le paiement est traité par Mollie B.V. et versé sur le compte de la professionnelle, et Glamia ne détient à aucun moment vos fonds. En payant, vous demandez que la carte soit envoyée et utilisable tout de suite. Après le paiement, la carte est envoyée par e-mail à la bénéficiaire, avec votre mot s'il y en a un, et une copie vous est envoyée.",
+          "### 4.3 Durée de validité",
+          "La carte est valable un an à compter de son achat. Sa date de fin est écrite sur la carte et dans les e-mails. La bénéficiaire reçoit un rappel un mois avant cette date s'il reste un solde. Le solde qui n'a pas été utilisé à la date de fin est perdu et ne peut pas être remboursé.",
+          "### 4.4 Utiliser la carte",
+          "La bénéficiaire réserve sur la page de la professionnelle et saisit son code. Le prix de la prestation se retire de la carte au salon. La carte peut servir en plusieurs fois. Si la prestation coûte plus que le solde, la différence se règle directement à la professionnelle. Si la professionnelle demande un acompte et que la carte le couvre, rien n'est à payer en réservant. Si le solde ne couvre pas tout l'acompte, la différence se paie en ligne.",
+          "### 4.5 Changer d'avis",
+          "L'acheteuse peut renoncer à la carte pendant 14 jours à compter de son achat, à condition qu'elle n'ait jamais servi. Une carte a servi dès que son solde est inférieur à son montant. Pour cela, elle contacte la professionnelle (par exemple sur Instagram ou au téléphone indiqué sur sa page) et lui fait part, sans ambiguïté, de sa décision ; elle peut aussi utiliser le formulaire ci-dessous. La professionnelle la rembourse de la totalité de ce qu'elle a payé, frais de service compris, sur le moyen de paiement utilisé, au plus tard 14 jours après sa demande. La carte ne peut plus servir ensuite. Après ces 14 jours, ou dès que la carte a servi, elle n'est plus remboursable.",
+          "Formulaire de rétractation (à envoyer à la professionnelle) :",
+          "« À l'attention de [nom de la professionnelle] : je vous notifie par la présente ma rétractation du contrat portant sur la vente de la carte cadeau ci-dessous. Code de la carte : … Commandée le : … Nom de l'acheteuse : … Adresse e-mail de l'acheteuse : … Date : … »",
+          "### 4.6 Le solde et le code",
+          "Le solde se consulte à tout moment, sans compte, en saisissant le code sur la page de la carte. La bénéficiaire reçoit un e-mail chaque fois qu'il change. Le code permet à lui seul d'utiliser la carte : gardez-le comme de l'argent liquide. La professionnelle n'est pas responsable d'une utilisation faite par une personne qui aurait obtenu le code. En cas de perte, contactez la professionnelle : elle peut renvoyer la carte à l'adresse e-mail donnée à l'achat.",
+          "### 4.7 Absence et annulation tardive",
+          "Si la bénéficiaire ne vient pas à un rendez-vous réservé avec la carte, ou l'annule trop tard, la professionnelle peut retirer de la carte le montant de l'acompte prévu par ses conditions d'annulation, affichées avant la réservation. Si la professionnelle ne demande pas d'acompte, rien n'est retiré."
+        ]
+      },
+      {
+        "titre": "5. Réclamations",
+        "paragraphes": [
+          "Toute question relative à votre rendez-vous, à un retard, à la prestation ou à un remboursement doit être adressée en priorité à la professionnelle, dont les coordonnées figurent sur sa page de réservation et dans les e-mails que vous avez reçus. Il en va de même pour une carte cadeau : son solde, son utilisation ou son remboursement.",
           "Pour toute difficulté liée au fonctionnement de la page de réservation, vous pouvez contacter Glamia.",
           "{contact}"
         ]
       },
       {
-        "titre": "5. Données personnelles",
+        "titre": "6. Données personnelles",
         "paragraphes": [
           "Vos coordonnées sont transmises à la professionnelle pour la gestion de votre rendez-vous. Leur traitement est décrit dans la {confidentialite}."
         ]
