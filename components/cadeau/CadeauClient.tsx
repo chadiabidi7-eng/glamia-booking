@@ -230,13 +230,13 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
   const palette = (serre = false) => (
     <div>
       {libelle(t.couleurCarte, t.couleurs[f.couleur])}
-      <div role="radiogroup" aria-label={t.couleurCarte} style={{ display: 'flex', flexWrap: serre ? 'wrap' : 'nowrap', justifyContent: serre ? 'flex-start' : 'space-between', gap: serre ? 4 : 6, padding: '2px 2px 0' }}>
+      <div role="radiogroup" aria-label={t.couleurCarte} style={{ display: 'flex', justifyContent: 'space-between', gap: serre ? 2 : 6, padding: '2px 2px 0' }}>
         {COULEURS_CARTE.map(c => {
           const choisi = c === f.couleur
           return (
             <button key={c} type="button" role="radio" aria-checked={choisi} aria-label={t.couleurs[c]} onClick={() => setF(v => ({ ...v, couleur: c }))} className="cc-presse"
-              style={{ width: 46, height: 46, borderRadius: 23, border: 0, padding: 0, cursor: 'pointer', display: 'grid', placeItems: 'center', background: 'transparent', boxShadow: choisi ? `0 0 0 2px ${ENCRE}` : 'none', transition: 'box-shadow 150ms ease-out' }}>
-              <span style={{ width: choisi ? 38 : 40, height: choisi ? 38 : 40, borderRadius: 20, background: `linear-gradient(135deg, ${DEGRADES[c].de}, ${DEGRADES[c].a})`, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.2)', transition: 'width 150ms ease-out, height 150ms ease-out' }} />
+              style={{ width: serre ? 36 : 46, height: serre ? 36 : 46, borderRadius: 23, border: 0, padding: 0, cursor: 'pointer', display: 'grid', placeItems: 'center', background: 'transparent', boxShadow: choisi ? `0 0 0 2px ${ENCRE}` : 'none', transition: 'box-shadow 150ms ease-out' }}>
+              <span style={{ width: (serre ? 28 : 38) + (choisi ? 0 : 2), height: (serre ? 28 : 38) + (choisi ? 0 : 2), borderRadius: 20, background: `linear-gradient(135deg, ${DEGRADES[c].de}, ${DEGRADES[c].a})`, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.2)', transition: 'width 150ms ease-out, height 150ms ease-out' }} />
             </button>
           )
         })}
@@ -368,7 +368,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
         </div>
       </div>
 
-      <div key={etape} className="cc-entree" style={{ maxWidth: 480, margin: '0 auto', padding: '28px 20px 0' }}>
+      <div key={etape} className="cc-entree" style={{ maxWidth: 480, margin: '0 auto', padding: '28px 20px 32px' }}>
         {etape === 1 && (
           <>
             <h1 className="cc-titre">{t.offrir}</h1>
@@ -430,7 +430,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
       </div>
 
       {/* L'action de l'étape : en bas, au pouce. À l'étape 3, la règle des 14 jours juste au-dessus de « Payer ». */}
-      <div style={{ position: etape === 3 ? 'static' : 'sticky', bottom: 0, marginTop: 28, background: '#fff', borderTop: `1px solid ${FILET}`, zIndex: 5 }}>
+      <div style={{ position: etape === 3 ? 'static' : 'sticky', bottom: 0, marginTop: 'auto', background: '#fff', borderTop: `1px solid ${FILET}`, zIndex: 5 }}>
         <div style={{ maxWidth: 480, margin: '0 auto', padding: `16px 20px calc(16px + env(safe-area-inset-bottom))` }}>
           {etape === 1 && bouton({ actif: montants.length > 0, onClick: () => allerA(2), children: t.continuer })}
           {etape === 2 && bouton({ actif: formulaireOk, onClick: () => (formulaireOk ? allerA(3) : toucherTout()), children: t.continuer })}
@@ -439,7 +439,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
               <div style={{ marginBottom: 16 }}>{regle14}</div>
               {erreurPayer}
               {bouton({ actif: formulaireOk, onClick: payer, chargement: envoi, children: <>{remplir(t.payer, { total: totalTexte })}</> })}
-              <p style={{ margin: '12px 0 0', textAlign: 'center', fontSize: 12.5, color: PALE, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}><Lock size={13} strokeWidth={2} />{remplir(t.securise, { pro: pro.nom })}</p>
+              <p style={{ margin: '12px 0 0', textAlign: 'center', fontSize: 12.5, lineHeight: 1.5, color: PALE, textWrap: 'balance' }}><Lock size={12} strokeWidth={2} style={{ display: 'inline-block', verticalAlign: '-1px', marginRight: 5 }} />{remplir(t.securise, { pro: pro.nom })}</p>
             </>
           )}
         </div>
@@ -508,7 +508,7 @@ const { t, langue, slug, pro, serif, ouverte, large, styleBouton, bouton, EnTete
           <h1 className="cc-titre" style={{ marginTop: 10, fontSize: 24 }}>{remplir(t.partieChez, { offerte: carte.offerte })}</h1>
           <p style={{ margin: '10px auto 0', maxWidth: 340, fontSize: 15, lineHeight: 1.55, color: DOUCE, textWrap: 'pretty' }}>{carte.avec_mot ? t.partieSousMot : t.partieSous}</p>
         </div>
-        <div className="cc-entree cc-entree-2" style={{ maxWidth: 480, margin: '0 auto', padding: '28px 20px 0' }}>
+        <div className="cc-entree cc-entree-2" style={{ maxWidth: 480, margin: '0 auto', padding: '28px 20px 32px' }}>
           <CarteVisuelle couleur={carte.couleur} pro={pro.nom} titre={t.carteCadeau} montant={montant} code={carte.code} pour={pour} fin={fin} taille={16} serif={serif} />
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 28 }}>
             <button type="button" onClick={enregistrer} className="cc-presse cc-secondaire" style={{ color: ACCENT_TEXTE }}><Download size={17} strokeWidth={2} />{t.enregistrerImage}</button>
@@ -523,7 +523,7 @@ const { t, langue, slug, pro, serif, ouverte, large, styleBouton, bouton, EnTete
   if (etat === 'ouvert') {
     return (
       <div className="cc-entree" style={{ maxWidth: 420, margin: '0 auto', padding: '72px 20px', textAlign: 'center' }}>
-        <CircleAlert size={30} strokeWidth={1.75} color={DOUCE} />
+        <CircleAlert size={30} strokeWidth={1.75} color={DOUCE} style={{ margin: '0 auto' }} />
         <h1 className="cc-titre" style={{ marginTop: 14, fontSize: 22 }}>{t.ouvertTitre}</h1>
         <p style={{ margin: '10px 0 28px', fontSize: 15, lineHeight: 1.55, color: DOUCE, textWrap: 'pretty' }}>{t.ouvertTexte}</p>
         {reprise
@@ -536,7 +536,7 @@ const { t, langue, slug, pro, serif, ouverte, large, styleBouton, bouton, EnTete
   if (etat === 'echec' || etat === 'inconnu') {
     return (
       <div className="cc-entree" style={{ maxWidth: 420, margin: '0 auto', padding: '72px 20px', textAlign: 'center' }}>
-        <CircleAlert size={30} strokeWidth={1.75} color={ROUGE} />
+        <CircleAlert size={30} strokeWidth={1.75} color={ROUGE} style={{ margin: '0 auto' }} />
         <h1 className="cc-titre" style={{ marginTop: 14, fontSize: 22 }}>{t.echecTitre}</h1>
         <p style={{ margin: '10px 0 28px', fontSize: 15, lineHeight: 1.55, color: DOUCE }}>{t.echecTexte}</p>
         {ouverte && bouton({ actif: true, onClick: reessayer, children: t.reessayer })}
@@ -598,7 +598,7 @@ const { t, langue, slug, pro, serif, ouverte, large, styleBouton, bouton, EnTete
     return (
       <>
         {entete}
-        <div className="cc-entree" style={{ maxWidth: 480, margin: '0 auto', padding: '24px 20px 0' }}>
+        <div className="cc-entree" style={{ maxWidth: 480, margin: '0 auto', padding: '24px 20px 32px' }}>
           <div className="cc-boite" style={{ textAlign: 'center', padding: '28px 22px 22px' }}>
             <div style={{ display: 'flex', justifyContent: 'center' }}><MiniCarte couleur={res.couleur} largeur={120} /></div>
             <p style={{ margin: '16px 0 0', fontSize: 11.5, fontWeight: 700, letterSpacing: '.1em', color: PALE }}>{remplir(t.carteCode, { code: res.code }).toUpperCase()}</p>
@@ -677,7 +677,7 @@ const { t, langue, slug, pro, serif, ouverte, large, styleBouton, bouton, EnTete
 /** Le bouton du bas, au pouce, toujours visible. */
 function BasDePage({ children }: { children: ReactNode }) {
   return (
-    <div style={{ position: 'sticky', bottom: 0, marginTop: 32, background: '#fff', borderTop: `1px solid ${FILET}` }}>
+    <div style={{ position: 'sticky', bottom: 0, marginTop: 'auto', background: '#fff', borderTop: `1px solid ${FILET}` }}>
       <div style={{ maxWidth: 480, margin: '0 auto', padding: '16px 20px calc(16px + env(safe-area-inset-bottom))' }}>{children}</div>
     </div>
   )
@@ -686,8 +686,10 @@ function BasDePage({ children }: { children: ReactNode }) {
 /** Le fond, la police et les petites règles communes de la page. */
 function Cadre({ children, large }: { children: ReactNode; large: boolean }) {
   return (
-    <div style={{ minHeight: '100dvh', background: FOND, fontFamily: SANS, color: ENCRE, WebkitFontSmoothing: 'antialiased', display: 'flex', flexDirection: 'column', paddingBottom: large ? 0 : undefined }}>
+    <div className="cc-cadre" style={{ minHeight: '100dvh', background: FOND, fontFamily: SANS, color: ENCRE, WebkitFontSmoothing: 'antialiased', display: 'flex', flexDirection: 'column', paddingBottom: large ? 0 : undefined }}>
       <style>{`
+        .cc-cadre > * { width: 100%; box-sizing: border-box; }
+        .cc-cadre > * > * { box-sizing: border-box; }
         .cc-titre { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; color: ${ENCRE}; text-wrap: balance; }
         .cc-champ { display: block; width: 100%; box-sizing: border-box; height: 50px; padding: 0 14px; border: 1px solid ${FILET}; border-radius: 12px; background: #fff; color: ${ENCRE}; font-size: 16px; font-family: inherit; outline: none; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; }
         .cc-champ:focus { border-color: ${ENCRE}33; box-shadow: 0 0 0 3px rgba(31,41,55,.08); }
