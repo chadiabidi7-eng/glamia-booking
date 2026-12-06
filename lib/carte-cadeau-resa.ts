@@ -35,6 +35,16 @@ export function natureDuCode(tape: string | null | undefined): 'carte' | 'parrai
 }
 
 /**
+ * Un code de parrainage tapé dans le champ de la carte ? Un début de carte (« K7QM »)
+ * a un chiffre dans ses 3 premiers signes : ce n'est jamais un parrainage, qui commence
+ * par le prénom. Sert à ne pas emmener un code de carte incomplet dans le mauvais champ.
+ */
+export function parrainageTape(tape: string): boolean {
+  const sans = tape.toUpperCase().replace(SEPARATEURS, '')
+  return natureDuCode(tape) === 'parrainage' && !/[0-9]/.test(sans.slice(0, 3))
+}
+
+/**
  * Pendant la frappe : majuscules, sans espace, et le tiret se pose tout seul après
  * le 4e signe (« k7qm4 » → « K7QM-4 »). Un code de parrainage (des lettres puis un
  * tiret) n'est pas touché : il garde son tiret à lui.
@@ -46,7 +56,9 @@ export function codeEnFrappe(tape: string): string {
   const tiret = brut.search(/[‐-―_.-]/)
   if (tiret >= 0 && tiret !== 4) return brut.slice(0, 14)
   if (sans.length <= 4) return sans
-  return `${sans.slice(0, 4)}-${sans.slice(4, 8)}`
+  // Plus de 8 signes : ce n'est pas une carte (un parrainage tapé sans tiret) — rien n'est coupé.
+  if (sans.length > 8) return sans.slice(0, 14)
+  return `${sans.slice(0, 4)}-${sans.slice(4)}`
 }
 
 type T = {

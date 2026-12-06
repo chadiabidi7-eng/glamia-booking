@@ -17,7 +17,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle, Gift } from 'lucide-react'
-import { codeCarteCanonique, codeEnFrappe, natureDuCode, remplirCarte, textesCarteResa, type CarteResa } from '@/lib/carte-cadeau-resa'
+import { codeCarteCanonique, codeEnFrappe, parrainageTape, remplirCarte, textesCarteResa, type CarteResa } from '@/lib/carte-cadeau-resa'
 import { langueActuelle } from '@/lib/i18n'
 
 type Raison = 'inconnu' | 'incomplet' | 'expiree' | 'inactive' | 'vide' | 'trop' | 'reseau' | 'parrainageIci'
@@ -54,7 +54,7 @@ export default function CarteCadeauResa({
   const verifier = async (tape: string, force = false) => {
     const canon = codeCarteCanonique(tape)
     if (!canon) {
-      if (natureDuCode(tape) === 'parrainage') {
+      if (parrainageTape(tape)) {
         if (onParrainage(tape)) { onCode(''); setRaison(null); setInfo(t.versParrainage); return }
         setRaison('parrainageIci'); return
       }
