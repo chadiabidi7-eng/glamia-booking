@@ -21,7 +21,9 @@ import { pale } from '@/lib/teinte'
 export type Montant = { montant: number; frais: number; total: number }
 type Pro = { nom: string; photo: string | null; ville: string | null; instagram: string | null }
 type Personne = { prenom: string; mail: string }
-type Formulaire = { montant: number; couleur: CouleurCarte; acheteuse: Personne; offerte: Personne; mot: string }
+/** L'acheteuse donne aussi son nom de famille, obligatoire comme pour un acompte (Chadi, 6 déc. 2026). */
+type Acheteuse = Personne & { nom: string }
+type Formulaire = { montant: number; couleur: CouleurCarte; acheteuse: Acheteuse; offerte: Personne; mot: string }
 type CartePayee = { code: string; montant: number; couleur: CouleurCarte; acheteuse: string; offerte: string; expire_le: string; avec_mot?: boolean }
 type Ctx = {
   t: typeof TEXTES_CADEAU['fr']; langue: LangueCadeau; slug: string; pro: Pro; serif: string; ouverte: boolean; large: boolean
@@ -57,7 +59,7 @@ function formaterCode(v: string): string {
   return s.length > 4 ? `${s.slice(0, 4)}-${s.slice(4)}` : s
 }
 
-const VIDE: Formulaire = { montant: 8000, couleur: 'rose', acheteuse: { prenom: '', mail: '' }, offerte: { prenom: '', mail: '' }, mot: '' }
+const VIDE: Formulaire = { montant: 8000, couleur: 'rose', acheteuse: { prenom: '', nom: '', mail: '' }, offerte: { prenom: '', mail: '' }, mot: '' }
 
 function useLarge(): boolean {
   const [large, setLarge] = useState(false)
@@ -106,7 +108,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
   useEffect(() => {
     try {
       const s = sessionStorage.getItem(cleStockage)
-      if (s) { const v = JSON.parse(s) as Formulaire; if (v && typeof v.montant === 'number') setF({ ...VIDE, ...v }) }
+      if (s) { const v = JSON.parse(s) as Formulaire; if (v && typeof v.montant === 'number') setF({ ...VIDE, ...v, acheteuse: { ...VIDE.acheteuse, ...(v.acheteuse ?? {}) } }) }
     } catch { /* navigation privée */ }
   }, [cleStockage])
   useEffect(() => { try { sessionStorage.setItem(cleStockage, JSON.stringify(f)) } catch { /* rien */ } }, [f, cleStockage])
@@ -117,13 +119,13 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
   const finDansUnAn = useMemo(() => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return d }, [])
 
   const champsOk = {
-    prenomA: prenomOk(f.acheteuse.prenom), mailA: mailOk(f.acheteuse.mail),
+    prenomA: prenomOk(f.acheteuse.prenom), nomA: prenomOk(f.acheteuse.nom), mailA: mailOk(f.acheteuse.mail),
     prenomO: prenomOk(f.offerte.prenom), mailO: mailOk(f.offerte.mail),
     mot: [...f.mot].length <= MOT_MAX,
   }
   const formulaireOk = Object.values(champsOk).every(Boolean)
   const [touches, setTouches] = useState<Record<string, boolean>>({})
-  const toucherTout = () => setTouches({ prenomA: true, mailA: true, prenomO: true, mailO: true, mot: true })
+  const toucherTout = () => setTouches({ prenomA: true, nomA: true, mailA: true, prenomO: true, mailO: true, mot: true })
 
   const [etape, setEtape] = useState<1 | 2 | 3>(1)
   const allerA = (e: 1 | 2 | 3) => { setEtape(e); window.scrollTo({ top: 0 }) }
@@ -144,7 +146,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'payer', slug, cle: cleRef.current, montant: f.montant, couleur: f.couleur,
-          acheteuse: { prenom: f.acheteuse.prenom.trim(), mail: f.acheteuse.mail.trim() },
+          acheteuse: { prenom: f.acheteuse.prenom.trim(), nom: f.acheteuse.nom.trim(), mail: f.acheteuse.mail.trim() },
           offerte: { prenom: f.offerte.prenom.trim(), mail: f.offerte.mail.trim() },
           mot: f.mot.trim() || null, langue, conditions_texte: texte14,
         }),
@@ -263,6 +265,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
     <>
       {rubrique(t.toi)}
       {Champ({ id: 'prenomA', libelle: t.tonPrenom, valeur: f.acheteuse.prenom, onChange: v => setF(x => ({ ...x, acheteuse: { ...x.acheteuse, prenom: v } })), ok: champsOk.prenomA, message: t.errPrenom, auto: 'given-name' })}
+      {Champ({ id: 'nomA', libelle: t.tonNom, valeur: f.acheteuse.nom, onChange: v => setF(x => ({ ...x, acheteuse: { ...x.acheteuse, nom: v } })), ok: champsOk.nomA, message: t.errNom, auto: 'family-name' })}
       {Champ({ id: 'mailA', libelle: t.tonEmail, valeur: f.acheteuse.mail, onChange: v => setF(x => ({ ...x, acheteuse: { ...x.acheteuse, mail: v } })), ok: champsOk.mailA, message: t.errMail, type: 'email', auto: 'email' })}
     </>
   )

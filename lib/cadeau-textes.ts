@@ -20,7 +20,7 @@ type T = {
   offrir: string; blocSous: string; etape: string; etapes: [string, string, string]
   sousTitre: string; sousTitreLarge: string; carteCadeau: string; valable1an: string
   montantCarte: string; couleurCarte: string; couleurs: Record<CouleurCarte, string>; continuer: string; retour: string
-  carteDe: string; toi: string; tonPrenom: string; tonEmail: string; laPersonne: string; sonPrenom: string; sonEmail: string
+  carteDe: string; toi: string; tonPrenom: string; tonNom: string; errNom: string; tonEmail: string; laPersonne: string; sonPrenom: string; sonEmail: string
   petitMot: string; facultatif: string; recapitulatif: string; pourDeLaPart: string; valableJusqua: string
   fraisService: string; total: string; envoyeeA: string; copiePourToi: string; valableUniquement: string
   regle14: string; contactInsta: string; payer: string; securise: string; securiseCourt: string; voirSoldeLien: string
@@ -54,6 +54,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     carteDe: 'Carte cadeau de {montant}',
     toi: 'Toi',
     tonPrenom: 'Ton prénom',
+    tonNom: 'Ton nom',
+    errNom: 'Écris ton nom.',
     tonEmail: 'Ton e-mail',
     laPersonne: "La personne à qui tu l'offres",
     sonPrenom: 'Son prénom',
@@ -138,6 +140,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     carteDe: '{montant} gift card',
     toi: 'You',
     tonPrenom: 'Your first name',
+    tonNom: 'Your last name',
+    errNom: 'Enter your last name.',
     tonEmail: 'Your email',
     laPersonne: "The person you're giving it to",
     sonPrenom: 'Their first name',
@@ -222,6 +226,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     carteDe: 'Tarjeta regalo de {montant}',
     toi: 'Tú',
     tonPrenom: 'Tu nombre',
+    tonNom: 'Tus apellidos',
+    errNom: 'Escribe tus apellidos.',
     tonEmail: 'Tu e-mail',
     laPersonne: 'La persona a quien se la regalas',
     sonPrenom: 'Su nombre',
@@ -306,6 +312,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     carteDe: 'Carta regalo da {montant}',
     toi: 'Tu',
     tonPrenom: 'Il tuo nome',
+    tonNom: 'Il tuo cognome',
+    errNom: 'Scrivi il tuo cognome.',
     tonEmail: 'La tua e-mail',
     laPersonne: 'La persona a cui la regali',
     sonPrenom: 'Il suo nome',
@@ -390,6 +398,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     carteDe: 'Geschenkkarte über {montant}',
     toi: 'Du',
     tonPrenom: 'Dein Vorname',
+    tonNom: 'Dein Nachname',
+    errNom: 'Gib deinen Nachnamen ein.',
     tonEmail: 'Deine E-Mail',
     laPersonne: 'Die Person, der du sie schenkst',
     sonPrenom: 'Ihr Vorname',
@@ -474,6 +484,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     carteDe: 'Cartão-presente de {montant}',
     toi: 'Tu',
     tonPrenom: 'O teu nome',
+    tonNom: 'O teu apelido',
+    errNom: 'Escreve o teu apelido.',
     tonEmail: 'O teu e-mail',
     laPersonne: 'A pessoa a quem o ofereces',
     sonPrenom: 'O nome dela',
