@@ -148,7 +148,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
           action: 'payer', slug, cle: cleRef.current, montant: f.montant, couleur: f.couleur,
           acheteuse: { prenom: f.acheteuse.prenom.trim(), nom: f.acheteuse.nom.trim(), mail: f.acheteuse.mail.trim() },
           offerte: { prenom: f.offerte.prenom.trim(), mail: f.offerte.mail.trim() },
-          mot: f.mot.trim() || null, langue, conditions_texte: texte14,
+          mot: f.mot.trim() || null, langue, conditions_texte: `${texte14} ${t.immediat}`,
         }),
       })
       const d = await r.json().catch(() => ({})) as { url?: string; error?: string }
@@ -297,7 +297,17 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
     const [avant, apres] = t.pourDeLaPart.split('{offerte}')
     return <>{avant}<b style={{ fontWeight: 700 }}>{offerte}</b>{remplir(apres ?? '', { acheteuse })}</>
   }
-  const regle14 = <p className="cc-justifie" style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: '#4b5563' }}>{texte14}</p>
+  // La règle des 14 jours, puis (clauses validées le 6 déc. 2026) la demande d'envoi immédiat
+  // et le formulaire de rétractation (point 4.5 des conditions des clientes) : discrets, jamais un pavé.
+  const regle14 = (
+    <>
+      <p className="cc-justifie" style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: '#4b5563' }}>{texte14}</p>
+      <p className="cc-justifie" style={{ margin: '6px 0 0', fontSize: 13.5, lineHeight: 1.6, color: '#4b5563' }}>{t.immediat}</p>
+      <p style={{ margin: '6px 0 0', fontSize: 12.5, lineHeight: 1.5 }}>
+        <a href={`/conditions-clientes?lang=${langue}#p4-5`} target="_blank" rel="noopener" style={{ color: PALE, textDecoration: 'underline', textUnderlineOffset: 2 }}>{t.formulaire}</a>
+      </p>
+    </>
+  )
   const erreurPayer = erreur && <p role="alert" style={{ margin: '0 0 12px', padding: '10px 12px', borderRadius: 12, background: '#FDF2F2', color: ROUGE, fontSize: 14, lineHeight: 1.5, display: 'flex', gap: 8 }}><CircleAlert size={16} strokeWidth={2} style={{ flex: 'none', marginTop: 2 }} />{erreur}</p>
   const totalTexte = sommeCadeau(prix.total, langue, true)
 

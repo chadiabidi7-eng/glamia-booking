@@ -23,7 +23,7 @@ type T = {
   carteDe: string; toi: string; tonPrenom: string; tonNom: string; errNom: string; tonEmail: string; laPersonne: string; sonPrenom: string; sonEmail: string
   petitMot: string; facultatif: string; recapitulatif: string; pourDeLaPart: string; valableJusqua: string
   fraisService: string; total: string; envoyeeA: string; copiePourToi: string; valableUniquement: string
-  regle14: string; contactInsta: string; payer: string; securise: string; securiseCourt: string; voirSoldeLien: string
+  regle14: string; immediat: string; formulaire: string; contactInsta: string; payer: string; securise: string; securiseCourt: string; voirSoldeLien: string
   errPrenom: string; errMail: string; errMot: string; errVenteFermee: string; errTrop: string; errMailEssai: string; errDemarrage: string
   verif: string; verifSous: string; verifLong: string; echecTitre: string; echecTexte: string; reessayer: string
   paiementRecu: string; partieChez: string; partieSousMot: string; partieSous: string
@@ -71,6 +71,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     copiePourToi: 'copie pour toi',
     valableUniquement: 'Valable uniquement chez {pro}.',
     regle14: "Tu peux changer d'avis pendant 14 jours si la carte n'a jamais servi : contacte {pro}{contact}, qui te rembourse {total}, frais de service compris. Après 14 jours, ou dès que la carte a servi, elle n'est plus remboursable.",
+    immediat: 'En payant, tu demandes que la carte soit envoyée et utilisable tout de suite.',
+    formulaire: 'Formulaire de rétractation',
     contactInsta: ' (Instagram @{insta})',
     payer: 'Payer {total}',
     securise: 'Paiement sécurisé par Mollie, versé à {pro}',
@@ -157,6 +159,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     copiePourToi: 'copy for you',
     valableUniquement: 'Valid only at {pro}.',
     regle14: "You can change your mind within 14 days if the card has never been used: contact {pro}{contact}, who will refund you {total}, service fee included. After 14 days, or once the card has been used, it can no longer be refunded.",
+    immediat: 'By paying, you ask for the card to be sent and usable straight away.',
+    formulaire: 'Withdrawal form',
     contactInsta: ' (Instagram @{insta})',
     payer: 'Pay {total}',
     securise: 'Secure payment by Mollie, paid to {pro}',
@@ -243,6 +247,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     copiePourToi: 'copia para ti',
     valableUniquement: 'Válida solo en {pro}.',
     regle14: 'Puedes cambiar de opinión durante 14 días si la tarjeta no se ha usado nunca: contacta con {pro}{contact}, que te devuelve {total}, gastos de servicio incluidos. Pasados 14 días, o en cuanto la tarjeta se haya usado, ya no es reembolsable.',
+    immediat: 'Al pagar, pides que la tarjeta se envíe y pueda usarse de inmediato.',
+    formulaire: 'Formulario de desistimiento',
     contactInsta: ' (Instagram @{insta})',
     payer: 'Pagar {total}',
     securise: 'Pago seguro con Mollie, abonado a {pro}',
@@ -329,6 +335,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     copiePourToi: 'copia per te',
     valableUniquement: 'Valida solo da {pro}.',
     regle14: 'Puoi cambiare idea entro 14 giorni se la carta non è mai stata usata: contatta {pro}{contact}, che ti rimborsa {total}, costi di servizio compresi. Dopo 14 giorni, o appena la carta è stata usata, non è più rimborsabile.',
+    immediat: 'Pagando, chiedi che la carta sia inviata e utilizzabile subito.',
+    formulaire: 'Modulo di recesso',
     contactInsta: ' (Instagram @{insta})',
     payer: 'Paga {total}',
     securise: 'Pagamento sicuro con Mollie, versato a {pro}',
@@ -415,6 +423,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     copiePourToi: 'Kopie für dich',
     valableUniquement: 'Nur gültig bei {pro}.',
     regle14: 'Du kannst es dir 14 Tage lang anders überlegen, wenn die Karte noch nie genutzt wurde: Melde dich bei {pro}{contact}, sie erstattet dir {total}, Servicegebühr inklusive. Nach 14 Tagen oder sobald die Karte genutzt wurde, ist keine Erstattung mehr möglich.',
+    immediat: 'Mit der Zahlung verlangst du, dass die Karte sofort verschickt wird und nutzbar ist.',
+    formulaire: 'Widerrufsformular',
     contactInsta: ' (Instagram @{insta})',
     payer: '{total} bezahlen',
     securise: 'Sichere Zahlung über Mollie, an {pro} ausgezahlt',
@@ -501,6 +511,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     copiePourToi: 'cópia para ti',
     valableUniquement: 'Válido apenas em {pro}.',
     regle14: 'Podes mudar de ideias durante 14 dias se o cartão nunca tiver sido usado: contacta {pro}{contact}, que te reembolsa {total}, taxa de serviço incluída. Depois de 14 dias, ou assim que o cartão tiver sido usado, deixa de ser reembolsável.',
+    immediat: 'Ao pagar, pedes que o cartão seja enviado e utilizável de imediato.',
+    formulaire: 'Formulário de livre resolução',
     contactInsta: ' (Instagram @{insta})',
     payer: 'Pagar {total}',
     securise: 'Pagamento seguro com Mollie, pago a {pro}',
