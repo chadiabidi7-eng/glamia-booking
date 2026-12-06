@@ -28,7 +28,10 @@ export async function GET(req: NextRequest) {
 
   // Pas encore tranché chez nous : on demande à l'écoute de relire chez Mollie.
   if (p.statut === 'cree') {
-    await fetch(`${SUPABASE}/functions/v1/mollie-ecoute`, {
+    // La différence d'acompte payée après une carte cadeau (3.4) a sa propre écoute :
+    // elle passe la main à celle des acomptes en réel, et relit elle-même un paiement d'essai.
+    const { data: carte } = await supabaseAdmin.from('cartes_cadeaux_rdv').select('id').eq('paiement_id', id).maybeSingle()
+    await fetch(`${SUPABASE}/functions/v1/${carte ? 'carte-cadeau-reservation-ecoute' : 'mollie-ecoute'}`, {
       method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ id: p.mollie_paiement_id as string }).toString(),
       signal: AbortSignal.timeout(50_000),

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Check, HeartHandshake, Send } from 'lucide-react'
 import { traduire } from '@/lib/i18n'
+import { natureDuCode } from '@/lib/carte-cadeau-resa'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LE PARRAINAGE SUR LA PAGE DE RÉSERVATION (Ultra, 7 nov. 2026)
@@ -85,8 +86,12 @@ export function RecompenseParrainage({ texte, rose, roseTexte }: { texte: string
   )
 }
 
-export function ChampCodeParrainage({ proId, valeur, onChange, verifie, onVerifie, sym, rose, roseTexte, styleInput, styleLabel }: {
+export function ChampCodeParrainage({ proId, valeur, onChange, verifie, onVerifie, sym, rose, roseTexte, styleInput, styleLabel, onCodeCarte, message }: {
   proId: string; valeur: string; onChange: (v: string) => void
+  /** Un code de carte cadeau tapé ici (3.4) : il part dans le champ de la carte, sans erreur. */
+  onCodeCarte?: (code: string) => void
+  /** Un mot venu de l'autre champ (« C'est un code de parrainage : on l'a mis au bon endroit. »). */
+  message?: string | null
   verifie: { code: string; prenom: string; gain: Gain } | null
   onVerifie: (v: { code: string; prenom: string; gain: Gain } | null) => void
   sym: string; rose: string; roseTexte: string; styleInput: React.CSSProperties; styleLabel: React.CSSProperties
@@ -95,6 +100,8 @@ export function ChampCodeParrainage({ proId, valeur, onChange, verifie, onVerifi
   const verifier = async (v: string) => {
     const code = v.trim().toUpperCase()
     if (code.length < 4) { onVerifie(null); setEtat('rien'); return }
+    // BON CODE, MAUVAIS CHAMP (3.4) : un code de carte cadeau n'est jamais une erreur ici.
+    if (onCodeCarte && natureDuCode(code) === 'carte') { onChange(''); onVerifie(null); setEtat('rien'); onCodeCarte(code); return }
     setEtat('verif')
     try {
       const r = await fetch('/api/parrainage/verifier', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pro_id: proId, code }) })
@@ -122,8 +129,9 @@ export function ChampCodeParrainage({ proId, valeur, onChange, verifie, onVerifi
           {traduire('parrainage.offertPar', { gain: texteGain(verifie.gain, sym), prenom: verifie.prenom })}
         </p>
       )}
+      {message && !verifie && etat !== 'faux' && <p style={{ margin: '6px 0 0', fontSize: 13, fontWeight: 600, color: roseTexte }}>{message}</p>}
       {etat === 'faux' && <p style={{ margin: '6px 0 0', fontSize: 12.5, color: '#b45309' }}>{traduire('parrainage.codeInconnu')}</p>}
-      {etat !== 'faux' && !verifie && <p style={{ fontSize: 12, color: '#9ca3af', margin: '4px 0 0' }}>{traduire('parrainage.champDetail')}</p>}
+      {etat !== 'faux' && !verifie && !message && <p style={{ fontSize: 12, color: '#9ca3af', margin: '4px 0 0' }}>{traduire('parrainage.champDetail')}</p>}
     </div>
   )
 }
