@@ -36,6 +36,22 @@ export async function POST(req: NextRequest) {
   if (!SECRET) return NextResponse.json({ ok: false, raison: 'reseau' }, { status: 503 })
   const proId = b.pro_id
 
+  // ── CETTE PRO PREND-ELLE DES CARTES ? (6 déc. 2026) ──
+  // « J'ai une carte cadeau » ne s'affiche que chez une pro qui vend des cartes ou qui
+  // en a encore à honorer : une réservation chez une pro sans carte reste exactement
+  // celle d'avant. Une réponse qui tarde ou échoue : pas de champ.
+  if (b.action === 'accepte') {
+    const { data: une } = await supabaseAdmin.from('cartes_cadeaux').select('id')
+      .eq('pro_id', proId).eq('etat', 'active').limit(1).maybeSingle()
+    if (une) return NextResponse.json({ accepte: true })
+    if (typeof b.slug !== 'string' || !b.slug) return NextResponse.json({ accepte: false })
+    const r = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://gdgfgbxoapgmrbttdyac.supabase.co'}/functions/v1/carte-cadeau-achat`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${SECRET}` },
+      body: JSON.stringify({ action: 'etat', slug: b.slug }), signal: AbortSignal.timeout(10_000), cache: 'no-store',
+    }).then(x => x.json()).catch(() => null) as { ouverte?: boolean } | null
+    return NextResponse.json({ accepte: r?.ouverte === true })
+  }
+
   // Le prix réel, recalculé ici comme pour un acompte (jamais celui du navigateur).
   const pc = await prixEtCliente(proId, b).catch(() => null)
   const base = {

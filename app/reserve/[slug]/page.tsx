@@ -685,6 +685,8 @@ export default function ReservationPage() {
   const [messageCarte, setMessageCarte] = useState<string | null>(null)
   const [messageParrainage, setMessageParrainage] = useState<string | null>(null)
   const [propayTour, setPropayTour] = useState(0)
+  // Le champ « J'ai une carte cadeau » n'existe que chez une pro qui prend des cartes (6 déc. 2026).
+  const [cartesAcceptees, setCartesAcceptees] = useState(false)
   const [codeSaisi, setCodeSaisi] = useState(() => (typeof window !== 'undefined' ? (new URLSearchParams(window.location.search).get('code') ?? '').toUpperCase() : ''))
   const [codeVerifie, setCodeVerifie] = useState<{ code: string; prenom: string; gain: GainParrainage } | null>(null)
 
@@ -2873,6 +2875,16 @@ export default function ReservationPage() {
   }
   // Le créneau ou le panier change : la carte sera revérifiée en revenant à la confirmation.
   useEffect(() => { if (step !== 5 && carteResaRef.current) { carteResaRef.current = null; setCarteResa(null) } }, [step])
+  // Une seule question au serveur, en arrivant à la confirmation : cette pro prend-elle des cartes ?
+  useEffect(() => {
+    if (step !== 5 || !pro?.id || cartesAcceptees) return
+    let fini = false
+    fetch('/api/cadeau/reserver', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'accepte', pro_id: pro.id, slug }) })
+      .then(r => r.json()).then((d: { accepte?: boolean }) => { if (!fini && d?.accepte === true) setCartesAcceptees(true) })
+      .catch(() => { /* pas de champ */ })
+    return () => { fini = true }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, pro?.id])
 
   // ── Premier créneau : recherche automatique ──
   useEffect(() => {
@@ -5843,7 +5855,7 @@ export default function ReservationPage() {
                 la même taille. Il n'y a plus de saut : le contenu se pose dans
                 un emplacement qui l'attendait déjà. */}
             {/* ── « J'AI UNE CARTE CADEAU » (3.4, lot 3) : toujours là, avec ou sans acompte ── */}
-            {pro && (
+            {pro && (cartesAcceptees || !!codeCarte || !!carteResa) && (
               <CarteCadeauResa
                 proId={pro.id}
                 nomPro={pro.pseudo || pro.prenom || ''}
