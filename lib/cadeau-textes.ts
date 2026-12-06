@@ -33,6 +33,7 @@ type T = {
   mvt: Record<'retrait' | 'correction' | 'absence' | 'remboursement' | 'expiration', string>
   reserverAvecMa: string; codeInconnu: string; codeIncomplet: string; tropEssais: string; expiree: string; remboursee: string
   fermee: string; voirPage: string; autreCode: string; erreurReseau: string
+  ouvertTitre: string; ouvertTexte: string; reprendre: string; modifier: string
 }
 
 export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
@@ -115,6 +116,10 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     voirPage: 'Voir la page de {pro}',
     autreCode: 'Voir une autre carte',
     erreurReseau: 'La connexion a coupé. Réessaie.',
+    ouvertTitre: "Le paiement n'est pas terminé",
+    ouvertTexte: "Rien n'a été débité et la carte n'est pas encore partie. Tu peux reprendre le paiement là où tu l'as laissé.",
+    reprendre: 'Reprendre le paiement',
+    modifier: 'Modifier la carte',
   },
   en: {
     offrir: 'Give a gift card',
@@ -195,6 +200,10 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     voirPage: "See {pro}'s page",
     autreCode: 'Check another card',
     erreurReseau: 'The connection dropped. Try again.',
+    ouvertTitre: "The payment isn't finished",
+    ouvertTexte: "Nothing has been charged and the card hasn't been sent yet. You can pick up the payment where you left it.",
+    reprendre: 'Resume the payment',
+    modifier: 'Edit the card',
   },
   es: {
     offrir: 'Regalar una tarjeta regalo',
@@ -275,6 +284,10 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     voirPage: 'Ver la página de {pro}',
     autreCode: 'Ver otra tarjeta',
     erreurReseau: 'Se ha cortado la conexión. Inténtalo de nuevo.',
+    ouvertTitre: 'El pago no ha terminado',
+    ouvertTexte: 'No se ha cobrado nada y la tarjeta aún no se ha enviado. Puedes retomar el pago donde lo dejaste.',
+    reprendre: 'Retomar el pago',
+    modifier: 'Modificar la tarjeta',
   },
   it: {
     offrir: 'Regala una carta regalo',
@@ -355,6 +368,10 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     voirPage: 'Vedi la pagina di {pro}',
     autreCode: "Vedi un'altra carta",
     erreurReseau: 'La connessione si è interrotta. Riprova.',
+    ouvertTitre: 'Il pagamento non è terminato',
+    ouvertTexte: "Non è stato addebitato nulla e la carta non è ancora partita. Puoi riprendere il pagamento da dove l'hai lasciato.",
+    reprendre: 'Riprendi il pagamento',
+    modifier: 'Modifica la carta',
   },
   de: {
     offrir: 'Eine Geschenkkarte schenken',
@@ -435,6 +452,10 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     voirPage: 'Seite von {pro} ansehen',
     autreCode: 'Andere Karte ansehen',
     erreurReseau: 'Die Verbindung ist abgebrochen. Versuch es noch einmal.',
+    ouvertTitre: 'Die Zahlung ist nicht abgeschlossen',
+    ouvertTexte: 'Es wurde nichts abgebucht und die Karte ist noch nicht verschickt. Du kannst die Zahlung dort fortsetzen, wo du aufgehört hast.',
+    reprendre: 'Zahlung fortsetzen',
+    modifier: 'Karte ändern',
   },
   pt: {
     offrir: 'Oferecer um cartão-presente',
@@ -515,6 +536,10 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     voirPage: 'Ver a página de {pro}',
     autreCode: 'Ver outro cartão',
     erreurReseau: 'A ligação caiu. Tenta outra vez.',
+    ouvertTitre: 'O pagamento não está concluído',
+    ouvertTexte: 'Nada foi cobrado e o cartão ainda não foi enviado. Podes retomar o pagamento onde o deixaste.',
+    reprendre: 'Retomar o pagamento',
+    modifier: 'Alterar o cartão',
   },
 }
 

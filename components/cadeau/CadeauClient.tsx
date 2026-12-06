@@ -227,10 +227,10 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
     </div>
   )
 
-  const palette = () => (
+  const palette = (serre = false) => (
     <div>
       {libelle(t.couleurCarte, t.couleurs[f.couleur])}
-      <div role="radiogroup" aria-label={t.couleurCarte} style={{ display: 'flex', justifyContent: 'space-between', gap: 6, padding: '2px 2px 0' }}>
+      <div role="radiogroup" aria-label={t.couleurCarte} style={{ display: 'flex', flexWrap: serre ? 'wrap' : 'nowrap', justifyContent: serre ? 'flex-start' : 'space-between', gap: serre ? 4 : 6, padding: '2px 2px 0' }}>
         {COULEURS_CARTE.map(c => {
           const choisi = c === f.couleur
           return (
@@ -326,7 +326,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
               <div>
                 {libelle(t.montantCarte)}
                 {choixMontants()}
-                <div style={{ marginTop: 24 }}>{palette()}</div>
+                <div style={{ marginTop: 24 }}>{palette(true)}</div>
               </div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginTop: 40 }}>
@@ -337,7 +337,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
           </div>
           <aside style={{ position: 'sticky', top: 24, background: '#fff', borderRadius: 20, padding: 24, boxShadow: '0 0 0 1px rgba(31,41,55,.07), 0 10px 30px -18px rgba(31,41,55,.25)' }}>
             <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: ENCRE }}>{t.recapitulatif}</h2>
-            <p style={{ margin: '10px 0 0', fontSize: 14.5, color: ENCRE, lineHeight: 1.5 }}>{pourDeLaPart()}</p>
+            {(f.offerte.prenom.trim() || f.acheteuse.prenom.trim()) && <p style={{ margin: '10px 0 0', fontSize: 14.5, color: ENCRE, lineHeight: 1.5 }}>{pourDeLaPart()}</p>}
             <p style={{ margin: '2px 0 0', fontSize: 14, color: DOUCE }}>{remplir(t.valableJusqua, { date: dateCadeau(finDansUnAn, langue) })}</p>
             <div style={{ height: 1, background: FILET, margin: '16px 0 8px' }} />
             {ligneRecap(t.carteCadeau, sommeCadeau(prix.montant, langue, true))}
@@ -453,7 +453,8 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
 // C · AU RETOUR DE MOLLIE
 function Retour({ c }: { c: Ctx }) {
 const { t, langue, slug, pro, serif, ouverte, large, styleBouton, bouton, EnTete, ACCENT, ACCENT_TEXTE, ACCENT_VOILE, min, max, cleStockage, paiementRetour, codeInitial, versAchat } = c
-  const [etat, setEtat] = useState<'attente' | 'payee' | 'echec' | 'inconnu'>('attente')
+  const [etat, setEtat] = useState<'attente' | 'payee' | 'echec' | 'inconnu' | 'ouvert'>('attente')
+  const [reprise, setReprise] = useState<string | null>(null)
   const [carte, setCarte] = useState<CartePayee | null>(null)
   const [long, setLong] = useState(false)
   const [copie, setCopie] = useState(false)
@@ -464,7 +465,7 @@ const { t, langue, slug, pro, serif, ouverte, large, styleBouton, bouton, EnTete
       if (fini) return
       essais++
       const d = await fetch('/api/cadeau', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'apres', slug, paiement: paiementRetour }) })
-        .then(r => r.json()).catch(() => null) as { etat?: string; carte?: CartePayee } | null
+        .then(r => r.json()).catch(() => null) as { etat?: string; carte?: CartePayee; url?: string | null } | null
       if (fini) return
       if (d?.etat === 'payee' && d.carte) {
         setCarte(d.carte); setEtat('payee'); fini = true
@@ -472,6 +473,8 @@ const { t, langue, slug, pro, serif, ouverte, large, styleBouton, bouton, EnTete
         return
       }
       if (d?.etat === 'echec') { setEtat('echec'); fini = true; return }
+      // Revenue sans payer : le paiement reste ouvert chez Mollie. On le lui dit, avec de quoi le reprendre.
+      if (d?.etat === 'ouvert') { setReprise(d.url && /^https:\/\/([a-z0-9-]+\.)*mollie\.com\//i.test(d.url) ? d.url : null); setEtat('ouvert'); fini = true; return }
       if (d?.etat === 'inconnu') { setEtat('inconnu'); fini = true; return }
       if (essais >= 6) setLong(true)
       if (essais < 45) setTimeout(demander, 2000)
@@ -515,6 +518,19 @@ const { t, langue, slug, pro, serif, ouverte, large, styleBouton, bouton, EnTete
         </div>
         <BasDePage><a href={`/reserve/${slug}?carte=${encodeURIComponent(carte.code)}`} className="cc-presse" style={{ ...styleBouton(true), textDecoration: 'none' }}>{t.reserverAvecCette}</a></BasDePage>
       </>
+    )
+  }
+  if (etat === 'ouvert') {
+    return (
+      <div className="cc-entree" style={{ maxWidth: 420, margin: '0 auto', padding: '72px 20px', textAlign: 'center' }}>
+        <CircleAlert size={30} strokeWidth={1.75} color={DOUCE} />
+        <h1 className="cc-titre" style={{ marginTop: 14, fontSize: 22 }}>{t.ouvertTitre}</h1>
+        <p style={{ margin: '10px 0 28px', fontSize: 15, lineHeight: 1.55, color: DOUCE, textWrap: 'pretty' }}>{t.ouvertTexte}</p>
+        {reprise
+          ? <a href={reprise} className="cc-presse" style={{ ...styleBouton(true), textDecoration: 'none' }}>{t.reprendre}</a>
+          : ouverte && bouton({ actif: true, onClick: () => versAchat(3), children: t.modifier })}
+        {reprise && ouverte && <button type="button" onClick={() => versAchat(3)} className="cc-lien" style={{ marginTop: 10, color: DOUCE, fontWeight: 500 }}>{t.modifier}</button>}
+      </div>
     )
   }
   if (etat === 'echec' || etat === 'inconnu') {
@@ -678,7 +694,7 @@ function Cadre({ children, large }: { children: ReactNode; large: boolean }) {
         .cc-boite { background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 0 0 1px rgba(31,41,55,.07), 0 1px 2px rgba(31,41,55,.04); }
         .cc-justifie { text-align: justify; hyphens: none; -webkit-hyphens: none; word-break: normal; overflow-wrap: normal; }
         .cc-lien { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: transparent; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; }
-        .cc-secondaire { height: 48px; border-radius: 14px; border: 0; background: #fff; box-shadow: 0 0 0 1px ${FILET}; font-size: 14.5px; font-weight: 600; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .cc-secondaire { height: 48px; padding: 0 8px; border-radius: 14px; border: 0; background: #fff; box-shadow: 0 0 0 1px ${FILET}; font-size: 14px; white-space: nowrap; font-weight: 600; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
         .cc-presse:active { transform: scale(0.96); }
         .cc-presse[aria-disabled="true"]:active { transform: none; }
         @keyframes ccEntree { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }

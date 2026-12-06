@@ -43,6 +43,8 @@ export default function CarteVisuelle({ couleur, pro, titre, montant, code, pour
   style?: CSSProperties
 }) {
   const g = DEGRADES[couleur]
+  // Avec « Pour Inès, de la part de Camille », le montant descend moins bas : le ruban remonte pour ne pas le couper.
+  const ruban = pour ? '31%' : '38%'
   return (
     <div
       role="img"
@@ -56,8 +58,8 @@ export default function CarteVisuelle({ couleur, pro, titre, montant, code, pour
       }}
     >
       <span aria-hidden style={{ position: 'absolute', top: 0, bottom: 0, right: '27%', width: '.32em', background: 'rgba(255,255,255,.22)' }} />
-      <span aria-hidden style={{ position: 'absolute', left: 0, right: 0, top: '38%', height: '.32em', background: 'rgba(255,255,255,.22)' }} />
-      <span aria-hidden style={{ position: 'absolute', right: 'calc(27% - .9em)', top: 'calc(38% - .85em)', width: '2.1em', height: '2.1em', borderRadius: '50%', background: 'rgba(255,255,255,.28)', boxShadow: '0 0 0 .3em rgba(255,255,255,.12)' }} />
+      <span aria-hidden style={{ position: 'absolute', left: 0, right: 0, top: ruban, height: '.32em', background: 'rgba(255,255,255,.22)' }} />
+      <span aria-hidden style={{ position: 'absolute', right: 'calc(27% - .9em)', top: `calc(${ruban} - .85em)`, width: '2.1em', height: '2.1em', borderRadius: '50%', background: 'rgba(255,255,255,.28)', boxShadow: '0 0 0 .3em rgba(255,255,255,.12)' }} />
       <div style={{ position: 'absolute', inset: 0, padding: '1.25em 1.4em', display: 'flex', flexDirection: 'column' }}>
         <div style={{ fontSize: '.66em', fontWeight: 700, letterSpacing: '.22em', textTransform: 'uppercase', opacity: 0.95, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '70%' }}>{pro}</div>
         <div style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 500, fontSize: '1.45em', marginTop: '.15em', letterSpacing: '-.005em', lineHeight: 1.2 }}>{titre}</div>
