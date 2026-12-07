@@ -189,7 +189,7 @@
     "paiementPasPret": "Die Zahlung ist noch nicht bereit. Warte kurz und versuch es noch einmal.",
     "carteRefusee": "Die Karte konnte nicht bestätigt werden.",
     "mesInspirationsPleines": "Meine Inspirationen (3/3)",
-    "ajouterInspirations": "Meine Inspirationen hinzufügen",
+    "ajouterInspirations": "Inspirationen hinzufügen",
     "emailPlaceholder": "deine@email.de",
     "fraisReservation": "Buchungsgebühr",
     "fraisEnPlus": "+ %{somme} Buchungsgebühr",
