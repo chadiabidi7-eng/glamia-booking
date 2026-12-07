@@ -563,12 +563,12 @@
         ]
       },
       {
-        "titre": "7. Os cartões-presente",
+        "titre": "7. Os cartões-oferta",
         "paragraphes": [
-          "### 7.1 O que é um cartão-presente",
-          "A Glamia permite-te vender cartões-presente na tua página de marcações. O cartão-presente é emitido por ti: és tu quem o vende, quem recebe o preço e quem se compromete a aceitá-lo. Só pode ser usado contigo. A Glamia fornece a ferramenta (página de compra, cartão, e-mails, acompanhamento do saldo), mas não é parte na venda do cartão. A função está reservada às contas Ultra cuja conta Mollie está aberta.",
+          "### 7.1 O que é um cartão-oferta",
+          "A Glamia permite-te vender cartões-oferta na tua página de marcações. O cartão-oferta é emitido por ti: és tu quem o vende, quem recebe o preço e quem se compromete a aceitá-lo. Só pode ser usado contigo. A Glamia fornece a ferramenta (página de compra, cartão, e-mails, acompanhamento do saldo), mas não é parte na venda do cartão. A função está reservada às contas Ultra cuja conta Mollie está aberta.",
           "### 7.2 Ativação e compromisso de um ano",
-          "Os cartões-presente estão desativados por defeito. És tu quem os ativa na aplicação, aceitando o seguinte compromisso: aceitar cada cartão vendido durante um ano a contar da sua compra. A Glamia guarda registo desta aceitação (texto lido, data e hora). Podes desativar os cartões a qualquer momento: a venda para de imediato, e os cartões já vendidos continuam a ter de ser aceites até à sua data de fim.",
+          "Os cartões-oferta estão desativados por defeito. És tu quem os ativa na aplicação, aceitando o seguinte compromisso: aceitar cada cartão vendido durante um ano a contar da sua compra. A Glamia guarda registo desta aceitação (texto lido, data e hora). Podes desativar os cartões a qualquer momento: a venda para de imediato, e os cartões já vendidos continuam a ter de ser aceites até à sua data de fim.",
           "### 7.3 O dinheiro do cartão",
           "O pagamento do cartão é processado pela Mollie e chega à tua conta Mollie no momento da compra. A Glamia nunca detém esses fundos. A compradora paga uma taxa de serviço além do valor do cartão: recebes o valor do cartão na totalidade. A venda aparece na tua caixa; os descontos feitos depois no salão só alteram o saldo do cartão.",
           "### 7.4 Valores e duração",
@@ -586,7 +586,7 @@
           "### 7.10 Suspensão da venda",
           "A Glamia pode suspender a venda de cartões na tua página quando os pagamentos online estiverem desligados, quando os teus sinais estiverem em pausa ou quando a tua conta Mollie já não permitir receber pagamentos. Os cartões já vendidos continuam utilizáveis e têm de ser aceites.",
           "### 7.11 A tua responsabilidade perante as compradoras",
-          "Como emitente do cartão, respondes perante a compradora e perante a pessoa que o recebe por aquilo que o cartão promete: aceitá-lo até à sua data de fim e reembolsar nos casos previstos acima. A parte 11 («O que nos garantes») aplica-se aos cartões-presente."
+          "Como emitente do cartão, respondes perante a compradora e perante a pessoa que o recebe por aquilo que o cartão promete: aceitá-lo até à sua data de fim e reembolsar nos casos previstos acima. A parte 11 («O que nos garantes») aplica-se aos cartões-oferta."
         ]
       },
       {
@@ -670,7 +670,7 @@
           "Coexistem duas situações diferentes, e a distinção importa:",
           "Quando fazes uma marcação com uma profissional, é ELA quem decide o que regista sobre ti e porquê. Ela é a responsável pelo tratamento. A Glamia atua como sua subcontratante, nos termos do artigo 28.º do RGPD: guardamos e tratamos esses dados segundo as instruções dela, para fazer funcionar a página de marcações e a agenda dela. Um pedido sobre a tua ficha dirige-se primeiro a ela; nós ajudamo-la a responder.",
           "Quando uma profissional cria uma conta Glamia, a Glamia é responsável pelo tratamento dos dados da conta dela.",
-          "No caso dos cartões-presente, a profissional que vende o cartão é a responsável pelo tratamento; a Glamia atua como sua subcontratante, tal como para as marcações. Se ofereceres um cartão, transmites-nos o nome próprio e o endereço de e-mail da pessoa que o recebe: fá-lo apenas para lhe oferecer o cartão. A pessoa que recebe o cartão encontra a ligação para esta política no e-mail que lho entrega."
+          "No caso dos cartões-oferta, a profissional que vende o cartão é a responsável pelo tratamento; a Glamia atua como sua subcontratante, tal como para as marcações. Se ofereceres um cartão, transmites-nos o nome próprio e o endereço de e-mail da pessoa que o recebe: fá-lo apenas para lhe oferecer o cartão. A pessoa que recebe o cartão encontra a ligação para esta política no e-mail que lho entrega."
         ]
       },
       {
@@ -687,7 +687,7 @@
           "respostas às perguntas que a tua profissional faz antes da marcação."
         ],
         "apres": [
-          "Na compra de um cartão-presente, recolhemos:\n- o nome próprio, o apelido e o endereço de e-mail da compradora;\n- o nome próprio e o endereço de e-mail da pessoa a quem o cartão é oferecido;\n- a mensagem que acompanha o cartão, se houver;\n- o valor, o código, a data de fim e cada movimento do saldo (compra, descontos, correções, reembolso), com as marcações a que se refere."
+          "Na compra de um cartão-oferta, recolhemos:\n- o nome próprio, o apelido e o endereço de e-mail da compradora;\n- o nome próprio e o endereço de e-mail da pessoa a quem o cartão é oferecido;\n- a mensagem que acompanha o cartão, se houver;\n- o valor, o código, a data de fim e cada movimento do saldo (compra, descontos, correções, reembolso), com as marcações a que se refere."
         ]
       },
       {
@@ -725,7 +725,7 @@
           "Notificações: Expo, para avisar a tua profissional no telemóvel dela."
         ],
         "apres": [
-          "Os dados de um cartão-presente são acessíveis à profissional que o vendeu. O pagamento é processado pela Mollie B.V., que recebe os dados necessários ao pagamento da compradora. Os e-mails do cartão (cartão oferecido, cópia, saldo, lembrete, reembolso) passam pelo nosso prestador de envio de e-mails. A notificação de venda enviada à profissional passa pela Expo e contém os nomes próprios da compradora e da pessoa a quem o cartão é oferecido."
+          "Os dados de um cartão-oferta são acessíveis à profissional que o vendeu. O pagamento é processado pela Mollie B.V., que recebe os dados necessários ao pagamento da compradora. Os e-mails do cartão (cartão oferecido, cópia, saldo, lembrete, reembolso) passam pelo nosso prestador de envio de e-mails. A notificação de venda enviada à profissional passa pela Expo e contém os nomes próprios da compradora e da pessoa a quem o cartão é oferecido."
         ]
       },
       {
@@ -740,7 +740,7 @@
         "paragraphes": [
           "Os dados das tuas marcações são guardados enquanto durar a relação com a tua profissional e depois eliminados nos 12 meses seguintes à tua última marcação.",
           "Os registos de pagamento e de faturação são guardados durante o tempo exigido pelas nossas obrigações legais e contabilísticas, que pode ser mais longo.",
-          "Os dados de um cartão-presente são guardados até ao fim do cartão (data de fim, saldo esgotado ou reembolso) e depois eliminados. Os registos de pagamento (valor, data, identificadores do pagamento, nome próprio, apelido e e-mail da compradora) são guardados durante dez anos, prazo legal de conservação dos documentos contabilísticos. A prova das condições aceites na compra é guardada durante 18 meses após a compra. As impressões que servem para limitar abusos são apagadas ao fim de dois dias."
+          "Os dados de um cartão-oferta são guardados até ao fim do cartão (data de fim, saldo esgotado ou reembolso) e depois eliminados. Os registos de pagamento (valor, data, identificadores do pagamento, nome próprio, apelido e e-mail da compradora) são guardados durante dez anos, prazo legal de conservação dos documentos contabilísticos. A prova das condições aceites na compra é guardada durante 18 meses após a compra. As impressões que servem para limitar abusos são apagadas ao fim de dois dias."
         ]
       },
       {
@@ -949,10 +949,10 @@
         ]
       },
       {
-        "titre": "4. Cartões-presente",
+        "titre": "4. Cartões-oferta",
         "paragraphes": [
           "### 4.1 Quem vende o cartão, e onde pode ser usado",
-          "O cartão-presente é vendido e emitido pela profissional cujo nome consta do cartão. Só pode ser usado com ela, nos serviços dela. A Glamia fornece a ferramenta de compra e de acompanhamento, mas não é parte na venda. O cartão não pode ser trocado por dinheiro, nem total nem parcialmente, salvo em caso de livre resolução (ponto 4.5).",
+          "O cartão-oferta é vendido e emitido pela profissional cujo nome consta do cartão. Só pode ser usado com ela, nos serviços dela. A Glamia fornece a ferramenta de compra e de acompanhamento, mas não é parte na venda. O cartão não pode ser trocado por dinheiro, nem total nem parcialmente, salvo em caso de livre resolução (ponto 4.5).",
           "### 4.2 A compra",
           "O cartão vale 50, 80, 100 ou 200 euros. Acresce-lhe uma taxa de serviço, a cargo da compradora. O seu valor e o total são indicados antes do pagamento. Pagas diretamente à profissional: o pagamento é processado pela Mollie B.V. e transferido para a conta da profissional, e a Glamia nunca detém os teus fundos. Ao pagar, pedes que o cartão seja enviado e utilizável de imediato. Após o pagamento, o cartão é enviado por e-mail à beneficiária, com a tua mensagem se houver, e recebes uma cópia.",
           "### 4.3 Validade",
@@ -962,7 +962,7 @@
           "### 4.5 Mudar de ideias",
           "A compradora pode resolver a compra do cartão no prazo de 14 dias a contar da compra, desde que nunca tenha sido usado. Um cartão foi usado assim que o seu saldo é inferior ao seu valor. Para isso, contacta a profissional (por exemplo no Instagram ou pelo telefone indicado na página dela) e comunica-lhe a sua decisão de forma inequívoca; também pode usar o formulário abaixo. A profissional reembolsa-a da totalidade do que pagou, taxa de serviço incluída, no meio de pagamento utilizado, o mais tardar 14 dias após o pedido. Depois disso, o cartão já não pode ser usado. Passados estes 14 dias, ou assim que o cartão tiver sido usado, deixa de ser reembolsável.",
           "Formulário de livre resolução (a enviar à profissional):",
-          "«À atenção de [nome da profissional]: pela presente comunico que exerço o meu direito de livre resolução do contrato de venda do cartão-presente abaixo indicado. Código do cartão: … Encomendado em: … Nome da compradora: … Endereço de e-mail da compradora: … Data: …»",
+          "«À atenção de [nome da profissional]: pela presente comunico que exerço o meu direito de livre resolução do contrato de venda do cartão-oferta abaixo indicado. Código do cartão: … Encomendado em: … Nome da compradora: … Endereço de e-mail da compradora: … Data: …»",
           "### 4.6 O saldo e o código",
           "O saldo pode ser consultado a qualquer momento, sem conta, introduzindo o código na página do cartão. A beneficiária recebe um e-mail sempre que ele muda. O código basta, sozinho, para usar o cartão: guarda-o como se fosse dinheiro. A profissional não é responsável por uma utilização feita por alguém que tenha obtido o código. Em caso de perda, contacta a profissional: ela pode reenviar o cartão para o endereço de e-mail indicado na compra.",
           "### 4.7 Falta e cancelamento tardio",
@@ -972,7 +972,7 @@
       {
         "titre": "5. Reclamações",
         "paragraphes": [
-          "Qualquer questão relativa à tua marcação, a um atraso, ao serviço ou a um reembolso deve ser dirigida em primeiro lugar à profissional, cujos contactos constam da página de marcações dela e dos e-mails que recebeste. O mesmo se aplica a um cartão-presente: o seu saldo, a sua utilização ou o seu reembolso.",
+          "Qualquer questão relativa à tua marcação, a um atraso, ao serviço ou a um reembolso deve ser dirigida em primeiro lugar à profissional, cujos contactos constam da página de marcações dela e dos e-mails que recebeste. O mesmo se aplica a um cartão-oferta: o seu saldo, a sua utilização ou o seu reembolso.",
           "Para qualquer dificuldade relacionada com o funcionamento da página de marcações, podes contactar a Glamia.",
           "{contact}"
         ]

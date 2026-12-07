@@ -493,20 +493,20 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     modifier: 'Karte ändern',
   },
   pt: {
-    offrir: 'Oferecer um cartão-presente',
+    offrir: 'Oferecer um cartão-oferta',
     blocSous: 'De {min} a {max}, válido 1 ano. Enviado por e-mail num minuto.',
     etape: 'Passo {n}/3 — {nom}',
     etapes: ['Valor', 'Para quem', 'Pagamento'],
     sousTitre: 'Para usar em {pro}, no tratamento que escolher.',
     sousTitreLarge: 'Para usar em {pro}, no tratamento que escolher. Enviado logo por e-mail.',
-    carteCadeau: 'Cartão-presente',
+    carteCadeau: 'Cartão-oferta',
     valable1an: 'Válido 1 ano',
     montantCarte: 'Valor do cartão',
     couleurCarte: 'Cor do cartão',
     couleurs: { rose: 'Rosa Glamia', prune: 'Ameixa', sauge: 'Salva', champagne: 'Champanhe', nuit: 'Noite', terracotta: 'Terracota' },
     continuer: 'Continuar',
     retour: 'Voltar',
-    carteDe: 'Cartão-presente de {montant}',
+    carteDe: 'Cartão-oferta de {montant}',
     toi: 'Tu',
     tonPrenom: 'O teu nome',
     tonNom: 'O teu apelido',
@@ -539,7 +539,7 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     errPrenom: 'Escreve um nome.',
     errMail: 'Este endereço de e-mail não parece completo.',
     errMot: '200 caracteres no máximo.',
-    errVenteFermee: '{pro} não está a vender cartões-presente neste momento. Nada foi cobrado.',
+    errVenteFermee: '{pro} não está a vender cartões-oferta neste momento. Nada foi cobrado.',
     errTrop: 'Demasiadas tentativas em pouco tempo. Tenta outra vez dentro de uma hora.',
     errMailEssai: 'Página de teste: só são aceites endereços de teste.',
     errDemarrage: 'O pagamento não conseguiu começar. Nada foi cobrado: tenta outra vez daqui a pouco.',
@@ -574,7 +574,7 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     tropEssais: 'Demasiados códigos testados. Tenta outra vez dentro de uma hora.',
     expiree: 'Este cartão terminou a {date}.',
     remboursee: 'Este cartão foi reembolsado.',
-    fermee: '{pro} não oferece cartões-presente de momento.',
+    fermee: '{pro} não oferece cartões-oferta de momento.',
     voirPage: 'Ver a página de {pro}',
     autreCode: 'Ver outro cartão',
     erreurReseau: 'A ligação caiu. Tenta outra vez.',
@@ -605,4 +605,4 @@ export function dateCadeau(instant: Date | string, langue: LangueCadeau): string
 }
 
 /** Les alias de la page par langue (l'app donne toujours le lien dans la langue de la pro). */
-export const ALIAS_CADEAU = ['cadeau', 'gift', 'regalo', 'geschenk', 'presente'] as const
+export const ALIAS_CADEAU = ['cadeau', 'gift', 'regalo', 'geschenk', 'presente', 'oferta'] as const
