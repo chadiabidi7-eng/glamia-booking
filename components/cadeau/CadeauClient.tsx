@@ -148,7 +148,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
           action: 'payer', slug, cle: cleRef.current, montant: f.montant, couleur: f.couleur,
           acheteuse: { prenom: f.acheteuse.prenom.trim(), nom: f.acheteuse.nom.trim(), mail: f.acheteuse.mail.trim() },
           offerte: { prenom: f.offerte.prenom.trim(), mail: f.offerte.mail.trim() },
-          mot: f.mot.trim() || null, langue, conditions_texte: `${texte14} ${t.immediat}`,
+          mot: f.mot.trim() || null, langue, conditions_texte: `${texte14} ${t.immediat} ${remplir(t.regleCourte, { pro: pro.nom })}`,
         }),
       })
       const d = await r.json().catch(() => ({})) as { url?: string; error?: string }
@@ -299,14 +299,14 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
   }
   // La règle des 14 jours, puis (clauses validées le 6 déc. 2026) la demande d'envoi immédiat
   // et le formulaire de rétractation (point 4.5 des conditions des clientes) : discrets, jamais un pavé.
+  // LE LÉGAL RESTE DISCRET (Chadi, 7 déc. 2026 : « on vend et on fait du marketing ») : une petite
+  // ligne grise SOUS le bouton Payer, jamais un pavé au-dessus. Le texte complet (texte14 + immediat)
+  // reste la preuve enregistrée avec la carte (conditions_texte).
   const regle14 = (
-    <>
-      <p className="cc-justifie" style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: '#4b5563' }}>{texte14}</p>
-      <p className="cc-justifie" style={{ margin: '6px 0 0', fontSize: 13.5, lineHeight: 1.6, color: '#4b5563' }}>{t.immediat}</p>
-      <p style={{ margin: '6px 0 0', fontSize: 12.5, lineHeight: 1.5 }}>
-        <a href={`/conditions-clientes?lang=${langue}#p4-5`} target="_blank" rel="noopener" style={{ color: PALE, textDecoration: 'underline', textUnderlineOffset: 2 }}>{t.formulaire}</a>
-      </p>
-    </>
+    <p style={{ margin: '10px 0 0', textAlign: 'center', fontSize: 12, lineHeight: 1.5, color: PALE, textWrap: 'balance' }}>
+      {remplir(t.regleCourte, { pro: pro.nom })}{' '}
+      <a href={`/conditions-clientes?lang=${langue}#p4-5`} target="_blank" rel="noopener" style={{ color: PALE, textDecoration: 'underline', textUnderlineOffset: 2 }}>{t.formulaire}</a>
+    </p>
   )
   const erreurPayer = erreur && <p role="alert" style={{ margin: '0 0 12px', padding: '10px 12px', borderRadius: 12, background: '#FDF2F2', color: ROUGE, fontSize: 14, lineHeight: 1.5, display: 'flex', gap: 8 }}><CircleAlert size={16} strokeWidth={2} style={{ flex: 'none', marginTop: 2 }} />{erreur}</p>
   const totalTexte = sommeCadeau(prix.total, langue, true)
@@ -358,11 +358,11 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
             <div style={{ height: 1, background: FILET, margin: '8px 0' }} />
             {ligneRecap(<b>{t.total}</b>, <b>{totalTexte}</b>, { fontSize: 18 })}
             <p style={{ margin: '14px 0 16px', display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 14, color: ENCRE }}><Store size={17} strokeWidth={1.75} color={ACCENT_TEXTE} style={{ flex: 'none', marginTop: 1 }} />{remplir(t.valableUniquement, { pro: pro.nom })}</p>
-            {regle14}
             <div style={{ marginTop: 18 }}>
               {erreurPayer}
               {bouton({ actif: formulaireOk, onClick: payer, chargement: envoi, children: <>{remplir(t.payer, { total: totalTexte })}</> })}
             </div>
+            {regle14}
             <p style={{ margin: '12px 0 0', textAlign: 'center', fontSize: 12.5, color: PALE, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}><Lock size={13} strokeWidth={2} />{t.securiseCourt}</p>
           </aside>
         </div>
@@ -449,9 +449,9 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
           {etape === 2 && bouton({ actif: formulaireOk, onClick: () => (formulaireOk ? allerA(3) : toucherTout()), children: t.continuer })}
           {etape === 3 && (
             <>
-              <div style={{ marginBottom: 16 }}>{regle14}</div>
               {erreurPayer}
               {bouton({ actif: formulaireOk, onClick: payer, chargement: envoi, children: <>{remplir(t.payer, { total: totalTexte })}</> })}
+              {regle14}
               <p style={{ margin: '12px 0 0', textAlign: 'center', fontSize: 12.5, lineHeight: 1.5, color: PALE, textWrap: 'balance' }}><Lock size={12} strokeWidth={2} style={{ display: 'inline-block', verticalAlign: '-1px', marginRight: 5 }} />{remplir(t.securise, { pro: pro.nom })}</p>
             </>
           )}
