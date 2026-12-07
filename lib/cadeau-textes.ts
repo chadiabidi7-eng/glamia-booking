@@ -20,7 +20,7 @@ type T = {
   offrir: string; blocSous: string; etape: string; etapes: [string, string, string]
   sousTitre: string; sousTitreLarge: string; carteCadeau: string; valable1an: string
   montantCarte: string; couleurCarte: string; couleurs: Record<CouleurCarte, string>; continuer: string; retour: string
-  carteDe: string; toi: string; tonPrenom: string; tonNom: string; errNom: string; tonEmail: string; laPersonne: string; sonPrenom: string; sonEmail: string
+  carteDe: string; toi: string; tonPrenom: string; tonNom: string; errNom: string; tonNomComplet: string; errNomComplet: string; tonEmail: string; laPersonne: string; sonPrenom: string; sonEmail: string
   petitMot: string; facultatif: string; recapitulatif: string; pourDeLaPart: string; valableJusqua: string
   fraisService: string; total: string; envoyeeA: string; copiePourToi: string; valableUniquement: string
   regle14: string; regleCourte: string; immediat: string; formulaire: string; contactInsta: string; payer: string; securise: string; securiseCourt: string; voirSoldeLien: string
@@ -55,6 +55,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     toi: 'Toi',
     tonPrenom: 'Ton prénom',
     tonNom: 'Ton nom',
+    tonNomComplet: "Ton prénom et ton nom",
+    errNomComplet: "Écris ton prénom et ton nom.",
     errNom: 'Écris ton nom.',
     tonEmail: 'Ton e-mail',
     laPersonne: "La personne à qui tu l'offres",
@@ -144,6 +146,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     toi: 'You',
     tonPrenom: 'Your first name',
     tonNom: 'Your last name',
+    tonNomComplet: "Your full name",
+    errNomComplet: "Enter your first and last name.",
     errNom: 'Enter your last name.',
     tonEmail: 'Your email',
     laPersonne: "The person you're giving it to",
@@ -233,6 +237,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     toi: 'Tú',
     tonPrenom: 'Tu nombre',
     tonNom: 'Tus apellidos',
+    tonNomComplet: "Tu nombre y apellidos",
+    errNomComplet: "Escribe tu nombre y apellidos.",
     errNom: 'Escribe tus apellidos.',
     tonEmail: 'Tu e-mail',
     laPersonne: 'La persona a quien se la regalas',
@@ -322,6 +328,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     toi: 'Tu',
     tonPrenom: 'Il tuo nome',
     tonNom: 'Il tuo cognome',
+    tonNomComplet: "Nome e cognome",
+    errNomComplet: "Scrivi nome e cognome.",
     errNom: 'Scrivi il tuo cognome.',
     tonEmail: 'La tua e-mail',
     laPersonne: 'La persona a cui la regali',
@@ -411,6 +419,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     toi: 'Du',
     tonPrenom: 'Dein Vorname',
     tonNom: 'Dein Nachname',
+    tonNomComplet: "Dein Vor- und Nachname",
+    errNomComplet: "Gib deinen Vor- und Nachnamen ein.",
     errNom: 'Gib deinen Nachnamen ein.',
     tonEmail: 'Deine E-Mail',
     laPersonne: 'Die Person, der du sie schenkst',
@@ -500,6 +510,8 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     toi: 'Tu',
     tonPrenom: 'O teu nome',
     tonNom: 'O teu apelido',
+    tonNomComplet: "O teu nome e apelido",
+    errNomComplet: "Escreve o teu nome e apelido.",
     errNom: 'Escreve o teu apelido.',
     tonEmail: 'O teu e-mail',
     laPersonne: 'A pessoa a quem o ofereces',

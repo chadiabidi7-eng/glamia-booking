@@ -59,6 +59,11 @@ function formaterCode(v: string): string {
   return s.length > 4 ? `${s.slice(0, 4)}-${s.slice(4)}` : s
 }
 
+// PRÉNOM ET NOM EN UN SEUL CHAMP (Chadi, 7 déc. 2026 : simplifier le formulaire). On garde la
+// saisie entière dans acheteuse.prenom ; le prénom est le premier mot, le nom le reste.
+const decouper = (v: string) => { const m = v.trim().replace(/\s+/g, ' ').split(' '); return { prenom: m[0] ?? '', nom: m.slice(1).join(' ') } }
+const nomCompletOk = (v: string) => { const d = decouper(v); return /\p{L}/u.test(d.prenom) && /\p{L}/u.test(d.nom) && v.trim().length <= 120 }
+
 const VIDE: Formulaire = { montant: 8000, couleur: 'rose', acheteuse: { prenom: '', nom: '', mail: '' }, offerte: { prenom: '', mail: '' }, mot: '' }
 
 function useLarge(): boolean {
@@ -119,13 +124,13 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
   const finDansUnAn = useMemo(() => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return d }, [])
 
   const champsOk = {
-    prenomA: prenomOk(f.acheteuse.prenom), nomA: prenomOk(f.acheteuse.nom), mailA: mailOk(f.acheteuse.mail),
+    prenomA: nomCompletOk(f.acheteuse.prenom), mailA: mailOk(f.acheteuse.mail),
     prenomO: prenomOk(f.offerte.prenom), mailO: mailOk(f.offerte.mail),
     mot: [...f.mot].length <= MOT_MAX,
   }
   const formulaireOk = Object.values(champsOk).every(Boolean)
   const [touches, setTouches] = useState<Record<string, boolean>>({})
-  const toucherTout = () => setTouches({ prenomA: true, nomA: true, mailA: true, prenomO: true, mailO: true, mot: true })
+  const toucherTout = () => setTouches({ prenomA: true, mailA: true, prenomO: true, mailO: true, mot: true })
 
   const [etape, setEtape] = useState<1 | 2 | 3>(1)
   const allerA = (e: 1 | 2 | 3) => { setEtape(e); window.scrollTo({ top: 0 }) }
@@ -146,7 +151,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'payer', slug, cle: cleRef.current, montant: f.montant, couleur: f.couleur,
-          acheteuse: { prenom: f.acheteuse.prenom.trim(), nom: f.acheteuse.nom.trim(), mail: f.acheteuse.mail.trim() },
+          acheteuse: { ...decouper(f.acheteuse.prenom), mail: f.acheteuse.mail.trim() },
           offerte: { prenom: f.offerte.prenom.trim(), mail: f.offerte.mail.trim() },
           mot: f.mot.trim() || null, langue, conditions_texte: `${texte14} ${t.immediat} ${remplir(t.regleCourte, { pro: pro.nom })}`,
         }),
@@ -264,8 +269,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
   const champsToi = (
     <>
       {rubrique(t.toi)}
-      {Champ({ id: 'prenomA', libelle: t.tonPrenom, valeur: f.acheteuse.prenom, onChange: v => setF(x => ({ ...x, acheteuse: { ...x.acheteuse, prenom: v } })), ok: champsOk.prenomA, message: t.errPrenom, auto: 'given-name' })}
-      {Champ({ id: 'nomA', libelle: t.tonNom, valeur: f.acheteuse.nom, onChange: v => setF(x => ({ ...x, acheteuse: { ...x.acheteuse, nom: v } })), ok: champsOk.nomA, message: t.errNom, auto: 'family-name' })}
+      {Champ({ id: 'prenomA', libelle: t.tonNomComplet, valeur: f.acheteuse.prenom, onChange: v => setF(x => ({ ...x, acheteuse: { ...x.acheteuse, prenom: v } })), ok: champsOk.prenomA, message: t.errNomComplet, auto: 'name' })}
       {Champ({ id: 'mailA', libelle: t.tonEmail, valeur: f.acheteuse.mail, onChange: v => setF(x => ({ ...x, acheteuse: { ...x.acheteuse, mail: v } })), ok: champsOk.mailA, message: t.errMail, type: 'email', auto: 'email' })}
     </>
   )
@@ -293,7 +297,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
   /** « Pour Inès, de la part de Camille » avec le prénom offert en gras, quelle que soit la langue. */
   const pourDeLaPart = () => {
     const offerte = f.offerte.prenom.trim() || '…'
-    const acheteuse = f.acheteuse.prenom.trim() || '…'
+    const acheteuse = decouper(f.acheteuse.prenom).prenom || '…'
     const [avant, apres] = t.pourDeLaPart.split('{offerte}')
     return <>{avant}<b style={{ fontWeight: 700 }}>{offerte}</b>{remplir(apres ?? '', { acheteuse })}</>
   }
