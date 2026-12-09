@@ -95,7 +95,7 @@ export async function profilHorairesPour(admin: SupabaseClient, piloteId: string
 
 /** Les rendez-vous qui occupent CETTE personne (la pro : ceux sans assistante), rangés par jour. */
 export async function occupationsDe(
-  admin: SupabaseClient, piloteId: string, praticienneId: string | null, debut: string, fin: string, exclureRdv?: string, exclureTenue?: string,
+  admin: SupabaseClient, piloteId: string, praticienneId: string | null, debut: string, fin: string, exclureRdv?: string, exclureTenue?: string | string[],
 ): Promise<Map<string, { heure: string; duree: number }[]>> {
   let q = admin
     .from('rendez_vous')
@@ -119,7 +119,8 @@ export async function occupationsDe(
   t = praticienneId ? t.eq('praticienne_id', praticienneId) : t.is('praticienne_id', null)
   const [{ data: rdvs }, { data: tenus }] = await Promise.all([q, t])
   const parJour = new Map<string, { heure: string; duree: number }[]>()
-  for (const r of [...(rdvs ?? []), ...(tenus ?? []).filter(x => x.intent_id !== exclureTenue).map(x => ({ id: null, date: x.date, duree: x.duree }))]) {
+  const ignores = new Set(Array.isArray(exclureTenue) ? exclureTenue : exclureTenue ? [exclureTenue] : [])
+  for (const r of [...(rdvs ?? []), ...(tenus ?? []).filter(x => !ignores.has(x.intent_id as string)).map(x => ({ id: null, date: x.date, duree: x.duree }))]) {
     if (exclureRdv && r.id === exclureRdv) continue
     const d = new Date(r.date as string)
     const jour = (r.date as string).slice(0, 10)
@@ -154,7 +155,7 @@ export async function tenusCommeRdv(
 }
 
 /** Les rendez-vous existants d'une personne pour UN jour — pour le juge de création. */
-export async function rdvExistantsDe(admin: SupabaseClient, piloteId: string, praticienneId: string | null, date: string, exclureTenue?: string) {
+export async function rdvExistantsDe(admin: SupabaseClient, piloteId: string, praticienneId: string | null, date: string, exclureTenue?: string | string[]) {
   const m = await occupationsDe(admin, piloteId, praticienneId, date, date, undefined, exclureTenue)
   return m.get(date) ?? []
 }

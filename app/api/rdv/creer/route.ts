@@ -181,7 +181,13 @@ export async function POST(req: NextRequest) {
 
     // Le créneau tenu pendant le paiement ne gêne que les autres : le serveur, qui crée le
     // rendez-vous de CE paiement-là, passe (jamais un appel direct qui se dirait du même paiement).
-    const rdvExistants = await rdvExistantsDe(supabaseAdmin, pro_id, praticienneId, date, parLeServeur && intentId ? intentId : undefined)
+    // SES AUTRES PAIEMENTS NE LA BLOQUENT PAS (Lina Studio, 8 déc. 2026) : une cliente relance
+    // le paiement (la page rend le créneau de la 1re tentative à la 2e), puis paie la 1re, restée
+    // ouverte. Son rendez-vous était refusé, « occupé »… par sa propre 2e tentative, et elle devait
+    // être remboursée. Le serveur ignore donc aussi les créneaux tenus par les paiements NON PAYÉS
+    // de la même cliente (même e-mail) chez la même pro, des 2 dernières heures.
+    const tenusIgnores = parLeServeur && intentId ? [intentId, ...(await autresTentativesDeLaCliente(pro_id, intentId))] : undefined
+    const rdvExistants = await rdvExistantsDe(supabaseAdmin, pro_id, praticienneId, date, tenusIgnores)
 
     const verdict = creneauReservable({
       date, heure, duree,
@@ -307,5 +313,24 @@ export async function POST(req: NextRequest) {
   } catch (e) {
     console.error('[rdv/creer] erreur', e)
     return NextResponse.json({ error: 'erreur_interne' }, { status: 500 })
+  }
+}
+
+/** Les créneaux tenus par les autres tentatives NON PAYÉES de la même cliente (même e-mail, même pro, 2 dernières heures). */
+async function autresTentativesDeLaCliente(proId: string, intentId: string): Promise<string[]> {
+  try {
+    const { data: paye } = await supabaseAdmin.from('mollie_paiements').select('id, cliente_mail')
+      .eq('pro_id', proId).eq('mollie_paiement_id', intentId).maybeSingle()
+    const mail = String((paye as { cliente_mail?: string | null } | null)?.cliente_mail ?? '').trim()
+    if (!paye || !mail) return []
+    const depuis = new Date(Date.now() - 2 * 3600_000).toISOString()
+    const { data: autres } = await supabaseAdmin.from('mollie_paiements').select('id, mollie_paiement_id')
+      .eq('pro_id', proId).ilike('cliente_mail', mail).neq('id', (paye as { id: string }).id)
+      .in('statut', ['cree', 'echoue', 'expire', 'annule']).gte('cree_le', depuis).limit(20)
+    return ((autres ?? []) as { id: string; mollie_paiement_id: string | null }[])
+      .flatMap(a => [`cle:${a.id}`, ...(a.mollie_paiement_id ? [a.mollie_paiement_id] : [])])
+  } catch (e) {
+    console.error('[rdv/creer] autres tentatives de la cliente illisibles', proId, e)
+    return []
   }
 }
