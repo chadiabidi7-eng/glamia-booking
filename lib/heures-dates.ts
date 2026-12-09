@@ -212,5 +212,7 @@ export function moisLongs(): string[] {
  * prend une capitale. Les autres langues gardent leur affichage, inchangé.
  */
 export const casseDate = (): 'capitalize' | 'none' => (langueActuelle() === 'it' || langueActuelle() === 'pt' ? 'none' : 'capitalize');
+// Portugais du Portugal : le jour s'écrit toujours en minuscule (« quarta-feira, 9 de dezembro »),
+// même en tête de ligne (relevé le 9 déc. 2026). La capitale de tête reste pour l'italien seul.
 export const premiereCapitale = (t: string) =>
-  ((langueActuelle() === 'it' || langueActuelle() === 'pt') && t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+  (langueActuelle() === 'it' && t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
