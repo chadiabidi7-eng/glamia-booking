@@ -9,6 +9,7 @@ import BandeauHorizon, { moisAtteintLimite } from '@/components/reserve/BandeauH
 import { langueActuelle, poserLangue, poserLangueSansPro, traduire } from '@/lib/i18n'
 import { etiquette, joursCourts as joursCourtsDimanche, moisLongs as moisLongsLangue } from '@/lib/heures-dates'
 import { poserPays } from '@/lib/heures-dates'
+import { EncartGlamia } from '@/components/LienGlamia'
 
 // ─────────────────────────────────────────────
 // Types
@@ -877,6 +878,11 @@ import { traduire } from '@/lib/i18n';
             <h2 style={S.h2}>{traduire('commun.erreur')}</h2>
             <p style={S.grayText}>{traduire('confirmation.erreurDetail')}</p>
           </div>
+        )}
+
+        {/* Pour les pros qui passent (11 déc. 2026) : une fois le rendez-vous réglé, jamais pendant le choix. */}
+        {(state === 'confirmed' || state === 'already_confirmed' || state === 'rescheduled') && (
+          <EncartGlamia langue={langueActuelle()} />
         )}
       </div>
     </div>
