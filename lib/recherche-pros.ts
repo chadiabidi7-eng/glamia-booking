@@ -94,6 +94,13 @@ export type ProTrouvee = {
   photos: string[]
   /** Son prix le plus bas parmi ce qu'elle propose vraiment (« à partir de »), dans sa monnaie. */
   prixMin: { montant: number; devise: string } | null
+  /**
+   * Ce qu'elle propose vraiment, pour le texte des pages ville et métier (11 déc. 2026) :
+   * le métier, le nom écrit par la pro, le prix. Mêmes règles que « À partir de »
+   * (allumé, prix réel, hors déposes, retouches et options). Lu côté serveur
+   * seulement : la page le retire avant d'envoyer la liste au navigateur.
+   */
+  prestations?: { m: Metier; n: string; p: number }[]
   /** Page d'une ville : elle n'est pas dans la ville mais à moins de 10 km de son centre (« Tout près »). */
   prochaine?: boolean
   /** Elle a choisi la ville à montrer : on ne la range que dans celle-là. */
@@ -486,8 +493,10 @@ async function assembler(directes: Profil[], deduites: { pro_id: string; lat: nu
   const noteDe = new Map((notes ?? []).map(n => [n.pro_id as string, n]))
   const metiersDe = new Map<string, Metier[]>()
   const prixDe = new Map<string, number>()
+  const prestationsDe = new Map<string, { m: Metier; n: string; p: number }[]>()
   for (const c of catalogues ?? []) {
     const ms = new Set<Metier>()
+    const siennes: { m: Metier; n: string; p: number }[] = []
     for (const [cat, liste] of Object.entries((c.data ?? {}) as Record<string, unknown>)) {
       if (!Array.isArray(liste) || !liste.some(t => (t as { active?: boolean })?.active !== false)) continue
       const m = metierDe(cat)
@@ -501,9 +510,11 @@ async function assembler(directes: Profil[], deduites: { pro_id: string; lat: nu
         if (typeof it.duree === 'number' && it.duree < 10) continue
         const avant = prixDe.get(c.pro_id as string)
         if (avant === undefined || it.prix < avant) prixDe.set(c.pro_id as string, it.prix)
+        if (m && typeof it.nom === 'string' && it.nom.trim() && siennes.length < 40) siennes.push({ m, n: it.nom.replace(/\s+/g, ' ').trim().slice(0, 70), p: it.prix })
       }
     }
     metiersDe.set(c.pro_id as string, METIERS.filter(m => ms.has(m)))
+    prestationsDe.set(c.pro_id as string, siennes)
   }
 
   // La prochaine disponibilité, quatre pros à la fois.
@@ -533,6 +544,7 @@ async function assembler(directes: Profil[], deduites: { pro_id: string; lat: nu
       avecPhotos: Array.isArray(p.photos_travail) && p.photos_travail.length >= 3,
       accroche: ((p.bio ?? p.message_accueil ?? '').replace(/\s+/g, ' ').trim().slice(0, 160)) || null,
       prixMin: prixDe.has(p.id) ? { montant: prixDe.get(p.id)!, devise: (p.devise || 'EUR').toUpperCase() } : null,
+      prestations: prestationsDe.get(p.id) ?? [],
       photos: (Array.isArray(p.photos_travail) ? p.photos_travail : []).filter((u): u is string => typeof u === 'string' && /^https:\/\//.test(u)).slice(0, 4),
       enAvant: p.pro_pay_actif === true,
       rangDuJour: rangDuJour(p.id),
@@ -614,7 +626,7 @@ const donneesVilleEnCache = unstable_cache(async (slug: string): Promise<Donnees
   const vus = new Set<string>([ville.slug])
   const voisines = trouvees.filter((v): v is { nom: string; slug: string } => !!v && !vus.has(v.slug) && !!vus.add(v.slug))
   return { ville, pros, voisines }
-}, ['beaute-ville-v3'], { revalidate: 300 })
+}, ['beaute-ville-v4'], { revalidate: 300 })
 
 export const donneesVille = cache((slug: string) => donneesVilleEnCache(slug))
 
