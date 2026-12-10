@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { List, Map as IconeCarte, Star } from 'lucide-react'
 import ChoixVille, { POSITION_CLE } from '@/components/beaute/ChoixVille'
 import Entete from '@/components/beaute/Entete'
@@ -51,7 +51,7 @@ function prixLisible(p: { montant: number; devise: string }, locale: string) {
   } catch { return `${p.montant} ${p.devise}` }
 }
 
-export default function Recherche({ langue, titre, chute, pros, centre, autourDuPoint = false, baseResa = '', villeSlug, metierInitial = null, voisines = [] }: {
+export default function Recherche({ langue, titre, chute, pros, centre, autourDuPoint = false, baseResa = '', villeSlug, metierInitial = null, voisines = [], apres = null }: {
   langue: Langue
   titre: string
   chute: string
@@ -67,6 +67,8 @@ export default function Recherche({ langue, titre, chute, pros, centre, autourDu
   metierInitial?: Metier | null
   /** Les villes des pros « Tout près », quand elles ont leur page. */
   voisines?: { nom: string; slug: string }[]
+  /** Sous la liste : le texte de la page (prix, questions, liens), rendu par le serveur. */
+  apres?: ReactNode
 }) {
   const T = TEXTES[langue]
   const [metier, setMetier] = useState<Metier | null>(metierInitial)
@@ -273,6 +275,9 @@ export default function Recherche({ langue, titre, chute, pros, centre, autourDu
               </div>
             </nav>
           )}
+
+          {/* Le texte parle du métier de l'adresse : la cliente change de filtre, il s'efface. */}
+          {metier === metierInitial && apres}
         </main>
 
         <aside className={`beaute-carte${vue === 'liste' ? ' cachee' : ''}`}>

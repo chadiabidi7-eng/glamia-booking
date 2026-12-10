@@ -9,12 +9,12 @@ export type Metier = 'manucure' | 'pedicure' | 'cils' | 'sourcils' | 'coiffure' 
 
 /** « à Lyon », « au Plessis-Robinson », « aux Lilas » : l'article de la ville se contracte. */
 export const aVille = (v: string) => (/^Le /.test(v) ? `au ${v.slice(3)}` : /^Les /.test(v) ? `aux ${v.slice(4)}` : `à ${v}`)
-const presDe = (v: string) => (/^Le /.test(v) ? `près du ${v.slice(3)}` : /^Les /.test(v) ? `près des ${v.slice(4)}` : `près de ${v}`)
+export const presDe = (v: string) => (/^Le /.test(v) ? `près du ${v.slice(3)}` : /^Les /.test(v) ? `près des ${v.slice(4)}` : `près de ${v}`)
 
 /** Portugais : « em Lisboa », mais « no Porto » / « perto do Porto » (villes masculines, 3 déc. 2026). */
 const VILLES_MASCULINES_PT = /^(Porto|Funchal|Barreiro|Montijo|Seixal|Cartaxo|Entroncamento|Fundão|Sabugal)$/
-const emVille = (v: string) => (VILLES_MASCULINES_PT.test(v) ? `no ${v}` : `em ${v}`)
-const deVille = (v: string) => (VILLES_MASCULINES_PT.test(v) ? `do ${v}` : `de ${v}`)
+export const emVille = (v: string) => (VILLES_MASCULINES_PT.test(v) ? `no ${v}` : `em ${v}`)
+export const deVille = (v: string) => (VILLES_MASCULINES_PT.test(v) ? `do ${v}` : `de ${v}`)
 
 export const TEXTES = {
   fr: {

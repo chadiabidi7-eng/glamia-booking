@@ -14,7 +14,9 @@ export const metadata: Metadata = { robots: { index: false, follow: true } }
 export default async function Autour({ searchParams }: { searchParams: Promise<{ lat?: string; lon?: string; l?: string }> }) {
   const { lat, lon, l } = await searchParams
   const la = Number(lat), lo = Number(lon)
-  const [pros, langue, base] = await Promise.all([prosAutour(la, lo), langueDuVisiteur(), baseResa()])
+  const [brutes, langue, base] = await Promise.all([prosAutour(la, lo), langueDuVisiteur(), baseResa()])
+  // Leur liste de prestations ne sert qu'au texte des pages ville : elle reste sur le serveur.
+  const pros = brutes.map(p => { const q = { ...p }; delete q.prestations; return q })
   const centre = Number.isFinite(la) && Number.isFinite(lo) ? { lat: la, lon: lo } : null
   const libelle = (l ?? '').trim().slice(0, 80)
   return libelle
