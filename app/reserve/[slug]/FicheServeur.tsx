@@ -93,8 +93,18 @@ export default function FicheServeur({ slug, nom, langue, metiers, ville, pays, 
   const donnees: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'BeautySalon',
+    '@id': `${url}#pro`,
     name: nom,
     url,
+    // ON RÉSERVE ICI, EN LIGNE (11 déc. 2026) : l'action que la page permet, rien de plus.
+    potentialAction: {
+      '@type': 'ReserveAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: url,
+        actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'],
+      },
+    },
     ...(image ? { image } : {}),
     ...(bio ? { description: bio.slice(0, 500) } : metiers ? { description: metiers } : {}),
     ...(ville || pays ? { address: { '@type': 'PostalAddress', ...(ville ? { addressLocality: ville } : {}), ...(pays ? { addressCountry: pays } : {}) } } : {}),
@@ -123,9 +133,25 @@ export default function FicheServeur({ slug, nom, langue, metiers, ville, pays, 
     } : {}),
   }
 
+  // LA PAGE ET QUI LA FAIT TOURNER (11 déc. 2026). La pro est le sujet de la
+  // page (`mainEntity`) ; Glamia en est le fournisseur (`provider` d'une
+  // CreativeWork : « the service provider, service operator »). C'est vrai, et
+  // c'est ce qui relie ces pages à glamia.pro aux yeux des moteurs.
+  const page = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': url,
+    url,
+    name: nom,
+    inLanguage: L,
+    mainEntity: { '@id': `${url}#pro` },
+    provider: { '@type': 'Organization', name: 'Glamia', url: 'https://glamia.pro' },
+  }
+
   return (
     <section id="fiche-serveur" lang={L} style={{ maxWidth: 640, margin: '0 auto', padding: '32px 20px', fontFamily: 'system-ui, sans-serif', color: '#1f2937' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page).replace(/</g, '\\u003c') }} />
       <h1 style={{ fontSize: 22, margin: 0 }}>{nom}</h1>
       {(metiers || ville) && <p style={{ margin: '4px 0 0', color: '#6b7280' }}>{[metiers, ville].filter(Boolean).join(' · ')}</p>}
       {/* UNE PHRASE QUI DIT CE QUE LA CLIENTE CHERCHE (25 oct. 2026) : son
