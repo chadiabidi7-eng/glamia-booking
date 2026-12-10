@@ -317,6 +317,7 @@
     "lienExpireDetail": "This confirmation link is no longer valid.",
     "demanderNouveauLien": "Contact your professional for a new link.",
     "dejaConfirme": "Already confirmed",
+    "decalerAu": "Move to %{date} at %{heure}",
     "votreRdvChez": "Your appointment with",
     "estDejaConfirme": "is already confirmed.",
     "rdvAnnule": "Appointment cancelled",

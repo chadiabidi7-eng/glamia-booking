@@ -331,6 +331,7 @@
     "lienExpireDetail": "Este enlace de confirmación ya no es válido.",
     "demanderNouveauLien": "Pide un nuevo enlace a tu profesional.",
     "dejaConfirme": "Cita ya confirmada",
+    "decalerAu": "Cambiar al %{date} a las %{heure}",
     "votreRdvChez": "Tu cita con",
     "estDejaConfirme": "ya está confirmada.",
     "rdvAnnule": "Cita cancelada",

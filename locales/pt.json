@@ -317,6 +317,7 @@
     "lienExpireDetail": "Este link de confirmação já não é válido.",
     "demanderNouveauLien": "Contacta a tua profissional para receberes um novo link.",
     "dejaConfirme": "Marcação já confirmada",
+    "decalerAu": "Mudar para %{date} às %{heure}",
     "votreRdvChez": "A tua marcação com",
     "estDejaConfirme": "já está confirmada.",
     "rdvAnnule": "Marcação cancelada",

@@ -317,6 +317,7 @@
     "lienExpireDetail": "Dieser Bestätigungslink ist nicht mehr gültig.",
     "demanderNouveauLien": "Bitte deine Beauty-Expertin um einen neuen Link.",
     "dejaConfirme": "Termin schon bestätigt",
+    "decalerAu": "Verschieben auf %{date} um %{heure}",
     "votreRdvChez": "Dein Termin bei",
     "estDejaConfirme": "ist bereits bestätigt.",
     "rdvAnnule": "Termin abgesagt",

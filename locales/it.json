@@ -317,6 +317,7 @@
     "lienExpireDetail": "Questo link di conferma non è più valido.",
     "demanderNouveauLien": "Chiedi un nuovo link alla tua professionista.",
     "dejaConfirme": "Appuntamento già confermato",
+    "decalerAu": "Spostare a %{date} alle %{heure}",
     "votreRdvChez": "Il tuo appuntamento da",
     "estDejaConfirme": "è già confermato.",
     "rdvAnnule": "Appuntamento disdetto",

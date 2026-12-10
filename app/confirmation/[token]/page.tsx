@@ -7,6 +7,7 @@ import { formatPrix } from '@/lib/devise'
 import { isDayWorking, isDayBlocked, dernierJourReservable, horizonDe, type CreneauBloque, type HorairesSpecifiques } from '@/lib/creneaux'
 import BandeauHorizon, { moisAtteintLimite } from '@/components/reserve/BandeauHorizon'
 import { langueActuelle, poserLangue, poserLangueSansPro, traduire } from '@/lib/i18n'
+import { etiquette, joursCourts as joursCourtsDimanche, moisLongs as moisLongsLangue } from '@/lib/heures-dates'
 import { poserPays } from '@/lib/heures-dates'
 
 // ─────────────────────────────────────────────
@@ -204,10 +205,16 @@ const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 's
 const MOIS_IT = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 const JOURS_IT = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato']
 /** « à 14:00 » ; « alle 14:00 » en italien. */
-const motA = () => (langueActuelle() === 'it' ? 'alle' : 'à')
+// Le mot devant l'heure, dans la langue de la page (10 déc. 2026 : « À 10:00 »
+// restait en français sur les pages anglaises, espagnoles, allemandes et portugaises).
+const MOT_A: Record<string, string> = { fr: 'à', it: 'alle', en: 'at', es: 'a las', de: 'um', pt: 'às' }
+const motA = () => MOT_A[langueActuelle()] ?? 'à'
 /** Les dates en italien restent en minuscules (seule la première lettre de la ligne prend une capitale). */
-const casseDate = (): 'capitalize' | 'none' => (langueActuelle() === 'it' ? 'none' : 'capitalize')
-const premiereCapitale = (t: string) => (langueActuelle() === 'it' && t ? t.charAt(0).toUpperCase() + t.slice(1) : t)
+// Une capitale à chaque mot en français seulement (inchangé). Ailleurs la date s'écrit comme la langue
+// l'écrit : « Freitag, 11. Dezember 2026 um 10:00 », « viernes, 11 de diciembre », « sexta-feira ».
+const casseDate = (): 'capitalize' | 'none' => (langueActuelle() === 'fr' ? 'capitalize' : 'none')
+// Capitale de tête en italien et en espagnol ; le portugais garde « sexta-feira » en minuscule (9 déc. 2026).
+const premiereCapitale = (t: string) => (['it', 'es'].includes(langueActuelle()) && t ? t.charAt(0).toUpperCase() + t.slice(1) : t)
 
 // ─────────────────────────────────────────────
 // Helpers
@@ -217,6 +224,11 @@ function formatDateFr(iso: string): string {
   // L'italien seulement : « venerdì 23 ottobre 2026 ». Les autres langues
   // gardent l'écriture d'avant, inchangée.
   if (langueActuelle() === 'it') return `${JOURS_IT[d.getDay()]} ${d.getDate()} ${MOIS_IT[d.getMonth()]} ${d.getFullYear()}`
+  // Anglais, espagnol, allemand, portugais : écrits par le navigateur dans la langue de la page
+  // (« Freitag, 11. Dezember 2026 », « sexta-feira, 11 de dezembro de 2026 »).
+  if (langueActuelle() !== 'fr') {
+    try { return d.toLocaleDateString(etiquette(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) } catch { /* repli français */ }
+  }
   const jour = JOURS[d.getDay()]
   return `${jour} ${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`
 }
@@ -237,8 +249,16 @@ const MOIS_LONG_FR = [
 const JOURS_COURT_IT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom']
 const MOIS_LONG_IT = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre']
 // L'italien a ses noms ; les autres langues gardent ceux d'avant.
-const joursCourts = () => (langueActuelle() === 'it' ? JOURS_COURT_IT : JOURS_COURT_FR)
-const moisLongs = () => (langueActuelle() === 'it' ? MOIS_LONG_IT : MOIS_LONG_FR)
+// Le français et l'italien gardent leurs listes ; les autres langues prennent celles du navigateur
+// (lundi en premier, 3 lettres au plus : le portugais donnerait « segunda »).
+const joursCourts = () => {
+  const l = langueActuelle()
+  if (l === 'it') return JOURS_COURT_IT
+  if (l === 'fr') return JOURS_COURT_FR
+  const c = joursCourtsDimanche().map(j => (j.length > 4 ? j.slice(0, 3) : j))
+  return [...c.slice(1), c[0]]
+}
+const moisLongs = () => (langueActuelle() === 'it' ? MOIS_LONG_IT : langueActuelle() === 'fr' ? MOIS_LONG_FR : moisLongsLangue())
 
 // ─────────────────────────────────────────────
 // Component
@@ -784,7 +804,7 @@ import { traduire } from '@/lib/i18n';
                     disabled={acting}
                     style={{ marginTop: 16 }}
                   >
-                    {acting ? traduire('resa.decalageEnCours') : `Décaler au ${formatDateFr(decDate)} à ${decHeure}`}
+                    {acting ? traduire('resa.decalageEnCours') : traduire('confirmation.decalerAu', { date: formatDateFr(decDate), heure: decHeure })}
                   </button>
                 )}
               </div>

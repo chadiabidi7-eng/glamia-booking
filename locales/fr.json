@@ -317,6 +317,7 @@
     "lienExpireDetail": "Ce lien de confirmation n'est plus valide.",
     "demanderNouveauLien": "Contactez votre professionnelle pour un nouveau lien.",
     "dejaConfirme": "RDV déjà confirmé",
+    "decalerAu": "Décaler au %{date} à %{heure}",
     "votreRdvChez": "Votre rendez-vous chez",
     "estDejaConfirme": "est déjà confirmé.",
     "rdvAnnule": "RDV annulé",
