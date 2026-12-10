@@ -408,6 +408,8 @@ const RAYON_TOUT_PRES_KM = 10
 /** Les actes de suivi : pas un prix d'appel. */
 const SUIVI = /^(d[ée]pose|retrait|remplissage|retouche|retirada|relleno|removal|refill)/i
 /** Les options qu'on ajoute à une prestation (nail art, réparation, supplément…) : pas une prestation à elles seules. */
+/** Les frais (déplacement…) : pas une prestation, jamais dans le texte des pages (11 déc. 2026). */
+const FRAIS = /(d[ée]placement|frais|travel|desplazamiento|trasferta|anfahrt|fahrtkosten|desloca[çc][ãa]o)/i
 const OPTION = /(nail ?art|r[ée]paration|suppl[ée]ment|d[ée]co|longueur|french|option|strass|ajout|add-?on|extra|reparaci[oó]n|repair)/i
 
 /** Distance à vol d'oiseau, en km (positions déjà floutées de 150 à 400 m : à quelques centaines de mètres près). */
@@ -510,7 +512,7 @@ async function assembler(directes: Profil[], deduites: { pro_id: string; lat: nu
         if (typeof it.duree === 'number' && it.duree < 10) continue
         const avant = prixDe.get(c.pro_id as string)
         if (avant === undefined || it.prix < avant) prixDe.set(c.pro_id as string, it.prix)
-        if (m && typeof it.nom === 'string' && it.nom.trim() && siennes.length < 40) siennes.push({ m, n: it.nom.replace(/\s+/g, ' ').trim().slice(0, 70), p: it.prix })
+        if (m && typeof it.nom === 'string' && it.nom.trim() && !FRAIS.test(it.nom) && siennes.length < 40) siennes.push({ m, n: it.nom.replace(/\s+/g, ' ').trim().slice(0, 70), p: it.prix })
       }
     }
     metiersDe.set(c.pro_id as string, METIERS.filter(m => ms.has(m)))

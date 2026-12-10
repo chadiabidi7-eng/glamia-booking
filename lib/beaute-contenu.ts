@@ -77,7 +77,9 @@ export function calculer(d: NonNullable<DonneesVille>, langue: Langue, metier: M
   // Le prix d'appel : sur une page métier, le plus bas de ce métier ; sinon, le « à partir de » des cartes.
   let min: number | null = null
   for (const p of memeDevise) {
-    const prix = metier ? prestationsDe(p).filter(x => x.m === metier).map(x => x.p) : p.prixMin ? [p.prixMin.montant] : []
+    // Sans métier : ses prestations quand on les a (les frais de déplacement en sont exclus), sinon son « à partir de ».
+    const siennes = prestationsDe(p)
+    const prix = metier ? siennes.filter(x => x.m === metier).map(x => x.p) : siennes.length ? siennes.map(x => x.p) : p.prixMin ? [p.prixMin.montant] : []
     for (const x of prix) if (min === null || x < min) min = x
   }
 
