@@ -1010,5 +1010,12 @@
     "payeTitre": "O teu serviço está pago",
     "payeTexte": "Obrigada! Vais receber a confirmação do pagamento por e-mail.",
     "fermeTexte": "Contacta %{pro} para pagares o teu serviço."
+  },
+  "glamia": {
+    "ligneAvant": "Marcação online com a ",
+    "ligneApres": ", a app das profissionais de beleza por conta própria",
+    "encartQuestion": "És profissional de beleza?",
+    "encartTexte": "Cria grátis a tua página de marcações com a Glamia.",
+    "encartLien": "Conhecer a Glamia"
   }
 }

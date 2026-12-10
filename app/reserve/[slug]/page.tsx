@@ -11,6 +11,7 @@ import IconeCategorie from '@/components/IconeCategorie'
 import { couleurValide, enRgba, pale } from '@/lib/teinte'
 import { LogoInstagram, LogoTikTok, LogoSnapchat } from '@/components/LogosReseaux'
 import PiedProGlamia from '@/components/PiedProGlamia'
+import { LigneGlamia } from '@/components/LienGlamia'
 import { libelleCategorie } from '@/lib/categorie-autre'
 import { nomSoinAffiche, nomSpecialiteAffiche, soinsAffiches } from '@/lib/catalogue-affiche'
 import { formatPrix, symboleDevise } from '@/lib/devise';
@@ -5017,6 +5018,8 @@ export default function ReservationPage() {
             </div>
 
             {phoneStatus === 'idle' && <div style={{ marginTop: 20 }}>{elementVitrine}</div>}
+            {/* La ligne vers glamia.pro, sous tout le contenu de la pro (11 déc. 2026) : discrète, pour Google et les curieuses. */}
+            {phoneStatus === 'idle' && <LigneGlamia langue={langueActuelle()} nouvelOnglet />}
             {/* De l'espace sous la vitrine : la bannière « Glamia pour les pros », fixée en bas, ne cache pas la fin (Chadi, 9 oct. 2026). */}
             {phoneStatus === 'idle' && <div style={{ height: 90 }} />}
           </div>

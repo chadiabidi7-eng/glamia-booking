@@ -1016,5 +1016,12 @@
     "payeTitre": "Your service is paid",
     "payeTexte": "Thank you! You will receive the payment confirmation by email.",
     "fermeTexte": "Contact %{pro} to pay for your service."
+  },
+  "glamia": {
+    "ligneAvant": "Online booking with ",
+    "ligneApres": ", the app for independent beauty pros",
+    "encartQuestion": "Are you a beauty pro?",
+    "encartTexte": "Create your booking page for free with Glamia.",
+    "encartLien": "Discover Glamia"
   }
 }

@@ -1010,5 +1010,12 @@
     "payeTitre": "Deine Behandlung ist bezahlt",
     "payeTexte": "Danke! Die Zahlungsbestätigung bekommst du per E-Mail.",
     "fermeTexte": "Kontaktiere %{pro}, um deine Behandlung zu bezahlen."
+  },
+  "glamia": {
+    "ligneAvant": "Online-Buchung mit ",
+    "ligneApres": ", der App für selbstständige Beauty-Expertinnen",
+    "encartQuestion": "Du bist Beauty-Expertin?",
+    "encartTexte": "Erstelle mit Glamia kostenlos deine Buchungsseite.",
+    "encartLien": "Glamia entdecken"
   }
 }

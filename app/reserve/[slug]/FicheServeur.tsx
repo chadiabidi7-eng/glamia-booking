@@ -17,6 +17,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { nomSoinAffiche } from '@/lib/catalogue-affiche'
+import { LigneGlamia } from '@/components/LienGlamia'
 
 type Prestation = { nom: string; prix: number | null; duree: number | null; aPartir: boolean }
 
@@ -163,6 +164,8 @@ export default function FicheServeur({ slug, nom, langue, metiers, ville, pays, 
       )}
       <p style={{ margin: '20px 0 0' }}><a href={url}>{M.reserver}</a></p>
       {lienVille && <p style={{ margin: '8px 0 0' }}><a href={lienVille.url}>{M.ville} {lienVille.nom}</a></p>}
+      {/* La même ligne que sous la page affichée : c'est celle-ci que lisent Google et les assistants. */}
+      <LigneGlamia langue={L} />
     </section>
   )
 }

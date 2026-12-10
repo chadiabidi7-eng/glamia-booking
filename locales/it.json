@@ -1010,5 +1010,12 @@
     "payeTitre": "La tua prestazione è pagata",
     "payeTexte": "Grazie! Riceverai la conferma del pagamento via e-mail.",
     "fermeTexte": "Contatta %{pro} per pagare la tua prestazione."
+  },
+  "glamia": {
+    "ligneAvant": "Prenotazione online con ",
+    "ligneApres": ", l'app delle professioniste beauty indipendenti",
+    "encartQuestion": "Sei una professionista della bellezza?",
+    "encartTexte": "Crea gratis la tua pagina di prenotazione con Glamia.",
+    "encartLien": "Scopri Glamia"
   }
 }
