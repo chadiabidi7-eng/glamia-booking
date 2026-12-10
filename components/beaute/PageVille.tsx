@@ -9,14 +9,20 @@ import { donneesVille, villesAvecProsEnCache, type ProTrouvee, type VilleAvecPro
 
 /**
  * La liste des villes du sitemap (gardée une heure) sert aux liens du bas de page.
- * Pas encore prête au bout de 3 secondes (cache vide) : la page sort sans ces
- * liens plutôt que de faire attendre ; la liste continue de se remplir pour la suivante.
+ * Pas encore prête au bout de 3 secondes (cache vide, juste après une mise en
+ * ligne) : la page sort sans ces liens plutôt que de faire attendre.
+ * UN SEUL CALCUL À LA FOIS par serveur : cache vide, cent pages demandées en même
+ * temps partagent le même calcul au lieu d'en lancer cent sur la base.
  */
+let calculEnCours: Promise<VilleAvecPros[] | null> | null = null
 async function villesPourLesLiens(): Promise<VilleAvecPros[] | null> {
-  const t0 = Date.now()
-  const liste = villesAvecProsEnCache().then(v => { console.log('[beaute] villes', v.length, Date.now() - t0, 'ms'); return v }).catch(e => { console.error('[beaute] villes erreur', e); return null })
+  if (!calculEnCours) {
+    calculEnCours = villesAvecProsEnCache().catch(() => null)
+    const fini = () => { calculEnCours = null }
+    calculEnCours.then(fini, fini)
+  }
   const attente = new Promise<null>(r => setTimeout(() => r(null), 3000))
-  return Promise.race([liste, attente])
+  return Promise.race([calculEnCours, attente])
 }
 
 /** Le navigateur reçoit les pros sans leur liste de prestations : elle ne sert qu'au texte, ici. */
@@ -25,9 +31,7 @@ const sansPrestations = (pros: ProTrouvee[]) => pros.map(p => { const q = { ...p
 // La page d'une ville, ou d'une ville pour un métier (/beaute/lyon/cils).
 // Les deux lisent la même ville en cache : un métier ne coûte rien de plus à la base.
 export default async function PageVille({ slug, metier = null }: { slug: string; metier?: Metier | null }) {
-  const t0 = Date.now()
-  const [d, langue, base, villes] = await Promise.all([donneesVille(slug).then(x => { console.log('[beaute] ville', slug, Date.now() - t0, 'ms'); return x }), langueDuVisiteur(), baseResa(), villesPourLesLiens()])
-  console.log('[beaute] page', slug, villes ? villes.length : 'sans villes', Date.now() - t0, 'ms')
+  const [d, langue, base, villes] = await Promise.all([donneesVille(slug), langueDuVisiteur(), baseResa(), villesPourLesLiens()])
   if (!d) notFound()
   const T = TEXTES[langue]
   // « Cils au » + « Plessis-Robinson » : l'article de la ville se contracte en français.
