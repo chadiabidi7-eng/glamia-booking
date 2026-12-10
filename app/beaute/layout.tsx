@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import PiedGlamia from '@/components/beaute/PiedGlamia'
+import { langueDuVisiteur } from '@/lib/beaute-langue'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA RECHERCHE DES CLIENTES — un site, pas une story : la police du système,
@@ -14,7 +16,8 @@ export const metadata: Metadata = {
   // l'accueil et les villes qui ont des pros, oui ; « Autour de moi » et les villes vides, non.
 }
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const langue = await langueDuVisiteur()
   return (
     <div className="glamia-site">
       <style>{`
@@ -36,6 +39,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         .glamia-site .bouton-pro:active { transform: scale(0.97); }
       `}</style>
       {children}
+      <PiedGlamia langue={langue} />
     </div>
   )
 }
