@@ -957,7 +957,10 @@ const S: Record<string, React.CSSProperties> = {
     borderRadius: '50%',
     objectFit: 'cover' as const,
     border: `3px solid ${PINK}`,
-    marginBottom: 12,
+    // Centrée au-dessus du nom : le style général du site met les images en bloc,
+    // le « text-align: center » ne suffisait pas (photo collée à gauche, 10 déc. 2026).
+    display: 'block',
+    margin: '0 auto 12px',
   },
   avatarPlaceholder: {
     width: 72,
