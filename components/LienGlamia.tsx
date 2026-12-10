@@ -40,9 +40,9 @@ export function LigneGlamia({ langue, nouvelOnglet = false }: { langue: string |
 }
 
 /** L'encart sobre de fin de parcours : la cliente vient de réserver ou de confirmer. */
-export function EncartGlamia({ langue, nouvelOnglet = true }: { langue: string | null | undefined; nouvelOnglet?: boolean }) {
+export function EncartGlamia({ langue, nouvelOnglet = true, filet = true }: { langue: string | null | undefined; nouvelOnglet?: boolean; /** Sans le filet du haut, quand la page en trace déjà un juste en dessous. */ filet?: boolean }) {
   return (
-    <div style={{ marginTop: 24, padding: '14px 16px', borderTop: '1px solid #f0ebe6', textAlign: 'center' }}>
+    <div style={{ marginTop: filet ? 24 : 0, padding: filet ? '14px 16px' : '0 16px 20px', borderTop: filet ? '1px solid #f0ebe6' : 'none', textAlign: 'center' }}>
       <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: '#6b7280', textWrap: 'balance' }}>
         <span style={{ fontWeight: 600, color: '#4b5563' }}>{traduireDans(langue, 'glamia.encartQuestion')}</span>
         {' '}{traduireDans(langue, 'glamia.encartTexte')}

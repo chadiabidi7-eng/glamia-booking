@@ -11,7 +11,7 @@ import IconeCategorie from '@/components/IconeCategorie'
 import { couleurValide, enRgba, pale } from '@/lib/teinte'
 import { LogoInstagram, LogoTikTok, LogoSnapchat } from '@/components/LogosReseaux'
 import PiedProGlamia from '@/components/PiedProGlamia'
-import { LigneGlamia } from '@/components/LienGlamia'
+import { EncartGlamia, LigneGlamia } from '@/components/LienGlamia'
 import { libelleCategorie } from '@/lib/categorie-autre'
 import { nomSoinAffiche, nomSpecialiteAffiche, soinsAffiches } from '@/lib/catalogue-affiche'
 import { formatPrix, symboleDevise } from '@/lib/devise';
@@ -3967,6 +3967,9 @@ export default function ReservationPage() {
           </div>
 
           <p style={{ fontSize: 12, color: '#9ca3af', marginBottom: 32 }}>{traduire('resa.aBientot')}</p>
+
+          {/* Pour les pros qui passent (11 déc. 2026) : la réservation est faite, on peut en parler. */}
+          <EncartGlamia langue={langueActuelle()} filet={false} />
 
           {/* LE slogan, exactement comme en pied de mail (confirmation, rappel, annulation,
               campagne) : une seule ligne, 9,5 px, gras 600, interlettrage 0.08em, rose Glamia
