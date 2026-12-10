@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { METIER_SLUG, TEXTES, type Langue, type Metier } from '@/lib/beaute-textes'
 import type { DonneesVille, ProTrouvee } from '@/lib/recherche-pros'
 import { SITE_RESA, siteRecherche } from '@/lib/site-recherche'
+import { calculer } from '@/lib/beaute-contenu'
+import { TEXTES_CONTENU } from '@/lib/beaute-contenu-textes'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CE QUE GOOGLE LIT DES PAGES DE LA RECHERCHE (13 oct. 2026).
@@ -49,13 +51,19 @@ export function metadataVille(d: DonneesVille, langue: Langue, metier?: Metier |
   const pros = prosDeLaPage(d, metier)
   const dansLaVille = pros.filter(p => !p.prochaine)
   const base = dansLaVille.length ? dansLaVille : pros
-  const prix = base.some(p => p.prixMin), avis = base.some(p => p.note !== null)
-  const metiersTitre = metier ? S.metiers[metier] : listeMetiers(metiersFrequents(base, 3), langue)
-  const title = dansLaVille.length
-    ? S.villeTitre(metiersTitre, nomVille, dansLaVille.length, S.plus(prix, avis))
-    : pros.length ? S.procheTitre(metiersTitre, nomVille, pros.length) : S.videTitre(metiersTitre, nomVille)
-  const description = S.villeDescription(nomVille,
-    metier ? S.metiers[metier] : listeMetiers(metiersFrequents(base, 5), langue), prix, avis)
+  // PLUS PRÈS DES RECHERCHES (11 déc. 2026) : « Pédicure à Guingamp : prix et
+  // rendez-vous en ligne », et une description avec le nombre de pros et le prix
+  // d'appel, calculés comme le texte de la page (lib/beaute-contenu.ts).
+  let title: string, description: string
+  if (pros.length) {
+    const c = calculer(d, langue, metier ?? null, null)
+    const X = TEXTES_CONTENU[langue]
+    title = X.seoTitre(c, nomVille, listeMetiers(metiersFrequents(base, 3), langue))
+    description = X.seoDescription(c, nomVille, listeMetiers(metiersFrequents(base, 3), langue))
+  } else {
+    title = S.videTitre(metier ? S.metiers[metier] : '', nomVille)
+    description = S.villeDescription(nomVille, metier ? S.metiers[metier] : '', false, false)
+  }
   const url = adresseVille(d.ville.slug, metier)
   return {
     title,
