@@ -220,7 +220,20 @@ export function contenuDeLaPage(d: NonNullable<DonneesVille>, langue: Langue, me
       note: X.noteMetiers(c),
     }
   }
-  return { intro: X.intro(c), tableau, titreFaq: X.titreFaq, faq: X.faq(c), liens: liens(d, c, villes) }
+  const brut: Contenu = { intro: X.intro(c), tableau, titreFaq: X.titreFaq, faq: X.faq(c), liens: liens(d, c, villes) }
+  return langue === 'fr' ? typoFr(brut) : brut
+}
+
+/** En français, l'espace avant « ? : ; ! » et dans les guillemets est insécable : le « ? » ne part jamais seul à la ligne. */
+const insecable = (t: string) => t.replace(/ ([?:;!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
+function typoFr(c: Contenu): Contenu {
+  return {
+    intro: c.intro.map(insecable),
+    tableau: c.tableau && { ...c.tableau, titre: insecable(c.tableau.titre), note: insecable(c.tableau.note) },
+    titreFaq: c.titreFaq,
+    faq: c.faq.map(f => ({ q: insecable(f.q), r: insecable(f.r) })),
+    liens: c.liens,
+  }
 }
 
 /** Le JSON-LD FAQPage : mot pour mot les questions et réponses affichées. */
