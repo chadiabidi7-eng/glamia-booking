@@ -9,8 +9,9 @@ import { donneesVille, villesAvecProsEnCache, type ProTrouvee, type VilleAvecPro
 
 /**
  * La liste des villes du sitemap (gardée une heure) sert aux liens du bas de page.
- * Pas encore prête au bout de 3 secondes (cache vide, juste après une mise en
- * ligne) : la page sort sans ces liens plutôt que de faire attendre.
+ * Le cache rend la liste en quelques dizaines de millisecondes. Juste après une
+ * mise en ligne il est vide, et le calcul prend une à deux minutes (mesuré le
+ * 11 déc. 2026) : la page n'attend que 600 ms, puis sort sans ces liens.
  * UN SEUL CALCUL À LA FOIS par serveur : cache vide, cent pages demandées en même
  * temps partagent le même calcul au lieu d'en lancer cent sur la base.
  */
@@ -21,7 +22,7 @@ async function villesPourLesLiens(): Promise<VilleAvecPros[] | null> {
     const fini = () => { calculEnCours = null }
     calculEnCours.then(fini, fini)
   }
-  const attente = new Promise<null>(r => setTimeout(() => r(null), 3000))
+  const attente = new Promise<null>(r => setTimeout(() => r(null), 600))
   return Promise.race([calculEnCours, attente])
 }
 
