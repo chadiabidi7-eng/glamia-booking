@@ -139,8 +139,10 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
   const cleRef = useRef<string | null>(null)
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
-  const contact = pro.instagram ? remplir(t.contactInsta, { insta: pro.instagram }) : ''
-  const texte14 = remplir(t.regle14, { pro: pro.nom, contact, total: sommeCadeau(prix.total, langue, true) })
+  // LA PREUVE = MOT POUR MOT CE QUE L'ACHETEUSE A SOUS LES YEUX (Chadi, 15 déc. 2026) : la ligne grise
+  // sous le bouton Payer et son lien vers le formulaire de rétractation. Avant, on enregistrait aussi
+  // deux phrases jamais affichées, dont une qui redisait la même chose (« En payant, tu demandes… » deux fois).
+  const texteConsenti = () => `${remplir(t.regleCourte, { pro: pro.nom })} ${t.formulaire} : ${window.location.origin}/conditions-clientes?lang=${langue}#p4-5`
   const payer = async () => {
     if (!formulaireOk) { toucherTout(); if (!large) allerA(2); return }
     if (envoi) return
@@ -153,7 +155,7 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
           action: 'payer', slug, cle: cleRef.current, montant: f.montant, couleur: f.couleur,
           acheteuse: { ...decouper(f.acheteuse.prenom), mail: f.acheteuse.mail.trim() },
           offerte: { prenom: f.offerte.prenom.trim(), mail: f.offerte.mail.trim() },
-          mot: f.mot.trim() || null, langue, conditions_texte: `${texte14} ${t.immediat} ${remplir(t.regleCourte, { pro: pro.nom })}`,
+          mot: f.mot.trim() || null, langue, conditions_texte: texteConsenti(),
         }),
       })
       const d = await r.json().catch(() => ({})) as { url?: string; error?: string }
@@ -304,8 +306,8 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
   // La règle des 14 jours, puis (clauses validées le 6 déc. 2026) la demande d'envoi immédiat
   // et le formulaire de rétractation (point 4.5 des conditions des clientes) : discrets, jamais un pavé.
   // LE LÉGAL RESTE DISCRET (Chadi, 7 déc. 2026 : « on vend et on fait du marketing ») : une petite
-  // ligne grise SOUS le bouton Payer, jamais un pavé au-dessus. Le texte complet (texte14 + immediat)
-  // reste la preuve enregistrée avec la carte (conditions_texte).
+  // ligne grise SOUS le bouton Payer, jamais un pavé au-dessus. C'est cette ligne, mot pour mot, qui est
+  // enregistrée avec la carte comme preuve (texteConsenti).
   const regle14 = (
     <p style={{ margin: '10px 0 0', textAlign: 'center', fontSize: 12, lineHeight: 1.5, color: PALE, textWrap: 'balance' }}>
       {remplir(t.regleCourte, { pro: pro.nom })}{' '}
