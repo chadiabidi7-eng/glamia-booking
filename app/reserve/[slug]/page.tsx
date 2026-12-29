@@ -3054,7 +3054,7 @@ export default function ReservationPage() {
     try { return sessionStorage.getItem(`glamia_paiement_${proId}`) } catch { return null }
   }
   function retenirCle(proId: string, cle: string) {
-    try { sessionStorage.setItem(`glamia_paiement_${proId}`, cle) } catch { /* sans mémoire : le créneau se libère seul en 15 minutes */ }
+    try { sessionStorage.setItem(`glamia_paiement_${proId}`, cle) } catch { /* sans mémoire : le créneau se libère seul en 20 minutes */ }
   }
 
   async function controlerCreneau(): Promise<{ ok: true } | { ok: false; message?: string }> {

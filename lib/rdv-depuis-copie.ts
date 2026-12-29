@@ -79,8 +79,28 @@ export async function rdvDepuisCopie(admin: SupabaseClient, p: {
     body: JSON.stringify({ pro_id: proId, telephone: copie.cliente.telephone, creer: true,
       prenom: copie.cliente.prenom ?? '', nom: copie.cliente.nom ?? '', email: copie.cliente.email ?? '' }),
   })
-  const { cliente, creee } = await repCli.json().catch(() => ({})) as { cliente?: { id: string }; creee?: boolean }
-  // Pas de fiche cliente : c'est une panne (la cliente existe, elle vient de payer) — on réessaiera.
+  const lu = await repCli.json().catch(() => ({})) as { cliente?: { id: string }; creee?: boolean }
+  let cliente = lu.cliente
+  let creee = lu.creee
+  // LA FICHE EST TOUJOURS CRÉÉE APRÈS UN PAIEMENT (Chadi, 29 déc. 2026). Le guichet répond sans
+  // fiche quand le numéro ne se lit pas (Yasmine chez Madame Z : « 00472608621 », lu comme un numéro
+  // norvégien de 7 chiffres), quand la cliente est bloquée ou que la page est réservée aux
+  // clientes : elle a payé, on crée sa fiche avec le numéro tel qu'elle l'a tapé, la pro corrigera.
+  if (!cliente?.id && repCli.ok) {
+    const tape = String(copie.cliente.telephone ?? '').trim()
+    const { data: existante } = tape
+      ? await admin.from('clientes').select('id').eq('pro_id', proId).eq('telephone', tape).limit(1).maybeSingle()
+      : { data: null }
+    if (existante?.id) { cliente = { id: existante.id as string }; creee = false }
+    else {
+      const { data: nouvelle } = await admin.from('clientes').insert({
+        pro_id: proId, prenom: (copie.cliente.prenom ?? '').trim(), nom: (copie.cliente.nom ?? '').trim(),
+        telephone: tape, email: (copie.cliente.email ?? '').trim() || null, source: 'booking',
+      }).select('id').single()
+      if (nouvelle?.id) { cliente = { id: nouvelle.id as string }; creee = true }
+    }
+  }
+  // Toujours pas de fiche : c'est une panne (base injoignable) — on réessaiera.
   if (!cliente?.id) throw new PanneCreation(`cliente ${repCli.status}`)
 
   // ── LE RENDEZ-VOUS, TEL QUE LA PAGE L'AURAIT ENVOYÉ ─────────────────────

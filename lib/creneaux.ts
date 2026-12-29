@@ -407,3 +407,15 @@ export function creneauReservable(args: {
   }
   return { ok: true }
 }
+
+/** Après paiement, le seul refus possible : un autre rendez-vous chevauche déjà l'heure. */
+export function autreRdvSurLHeure(heure: string, duree: number, existants: { heure: string; duree: number }[]): { ok: true } | { ok: false; raison: string; message: string } {
+  const [h, m] = heure.split(':').map(Number)
+  const debut = h * 60 + m, fin = debut + duree
+  const pris = existants.some(r => {
+    const [rh, rm] = r.heure.split(':').map(Number)
+    const d = rh * 60 + rm
+    return debut < d + r.duree && fin > d
+  })
+  return pris ? { ok: false, raison: 'occupe', message: 'Ce créneau vient d’être pris.' } : { ok: true }
+}

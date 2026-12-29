@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
     }
     const { data: tenu, error: errTenu } = await supabaseAdmin.rpc('tenir_creneau', {
       p_id: `cle:${cle}`, p_pro: proId, p_praticienne: praticienne,
-      p_date: `${b.date}T${b.heure}:00.000Z`, p_duree: dureeTenue, p_minutes: 15,
+      p_date: `${b.date}T${b.heure}:00.000Z`, p_duree: dureeTenue, p_minutes: 20,
     })
     if (errTenu) return NextResponse.json({ error: 'mollie' }, { status: 503 })
     if (tenu !== true) return NextResponse.json({ error: 'occupe' }, { status: 409 })

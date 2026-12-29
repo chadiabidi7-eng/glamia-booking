@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
-import { creneauReservable, delaiEntreClientes, delaiDe } from '@/lib/creneaux'
+import { autreRdvSurLHeure, creneauReservable, delaiEntreClientes, delaiDe } from '@/lib/creneaux'
 import { assistanteValide, dureeChezAssistante, profilHorairesPour, rdvExistantsDe } from '@/lib/equipe'
 import { prixReelDuPanier, remisesVerifiees } from '@/lib/prix-serveur'
 import { enregistrerParrainage, remiseParrainage } from '@/lib/parrainage-serveur'
@@ -55,7 +55,15 @@ export async function POST(req: NextRequest) {
     // ── ÉQUIPE : avec qui. Le rendez-vous reste chez la pro ; il porte qui le
     // fait. On refuse un identifiant qui n'est pas une assistante de CETTE pro.
     const assistante = typeof praticienne_id === 'string' && praticienne_id ? await assistanteValide(supabaseAdmin, pro_id, praticienne_id) : null
-    if (typeof praticienne_id === 'string' && praticienne_id && !assistante) {
+    // UN RENDEZ-VOUS PAYÉ N'EST JAMAIS REFUSÉ (Chadi, 29 déc. 2026) : la page a déjà tout vérifié
+    // avant le paiement, et le créneau était tenu pour la cliente. Seule exception : un autre
+    // rendez-vous occupe déjà l'heure. Le serveur qui crée le rendez-vous d'un paiement se
+    // présente avec la clé partagée ET le numéro du paiement.
+    const payeParLeServeur = (() => {
+      const cle = process.env.REPARATION_SECRET
+      return !!cle && req.headers.get('authorization') === `Bearer ${cle}` && typeof (body as { intent_id?: unknown }).intent_id === 'string'
+    })()
+    if (typeof praticienne_id === 'string' && praticienne_id && !assistante && !payeParLeServeur) {
       return NextResponse.json({ ok: false, raison: 'assistante_inconnue' }, { status: 409 })
     }
     const praticienneId = assistante?.id ?? null
@@ -114,7 +122,7 @@ export async function POST(req: NextRequest) {
       .eq('id', cliente_id)
       .eq('pro_id', pro_id)
       .maybeSingle()
-    if (clienteBloc?.bloquee_le) {
+    if (clienteBloc?.bloquee_le && !payeParLeServeur) {
       console.warn('[rdv/creer] cliente bloquée', pro_id, cliente_id)
       return NextResponse.json({ ok: false, raison: 'indisponible' }, { status: 403 })
     }
@@ -189,7 +197,10 @@ export async function POST(req: NextRequest) {
     const tenusIgnores = parLeServeur && intentId ? [intentId, ...(await autresTentativesDeLaCliente(pro_id, intentId))] : undefined
     const rdvExistants = await rdvExistantsDe(supabaseAdmin, pro_id, praticienneId, date, tenusIgnores)
 
-    const verdict = creneauReservable({
+    // Après paiement : ni délai, ni horaires, ni grille ne sont revérifiés (28 déc. 2026, Madame Z :
+    // la cliente a fini de payer 3 minutes après la limite de 48 h, le serveur a refusé et l'a
+    // remboursée). On regarde seulement si un autre rendez-vous est déjà sur l'heure.
+    const verdict = payeParLeServeur ? autreRdvSurLHeure(heure, duree, rdvExistants) : creneauReservable({
       date, heure, duree,
       joursDifferents: ((heures as { jours_differents?: unknown }).jours_differents ?? {}) as never,
       horaires: (heures.horaires ?? {}) as never,
@@ -206,7 +217,7 @@ export async function POST(req: NextRequest) {
     })
 
     if (!verdict.ok) {
-      console.log('[rdv/creer] refus', verdict.raison, pro_id, date, heure)
+      console.log('[rdv/creer] refus', verdict.raison, pro_id, date, heure, JSON.stringify({ paye: payeParLeServeur, duree, rdvExistants }))
       return NextResponse.json({ ...verdict, ok: false }, { status: 409 })
     }
 
@@ -220,7 +231,7 @@ export async function POST(req: NextRequest) {
     // navigateur raconte ne correspond alors à rien de réel, et laisser passer
     // reviendrait à accepter n'importe quel prix.
     const reel = await prixReelDuPanier(pro_id, body.techniques, body.offre_id, date)
-    if (Array.isArray(body.techniques) && body.techniques.length > 0 && !reel) {
+    if (Array.isArray(body.techniques) && body.techniques.length > 0 && !reel && !payeParLeServeur) {
       console.error('[rdv/creer] panier refusé', pro_id, JSON.stringify(body.techniques).slice(0, 300))
       return NextResponse.json({ ok: false, raison: 'prestation_inconnue' }, { status: 409 })
     }
@@ -245,8 +256,8 @@ export async function POST(req: NextRequest) {
     let dureeReelle = reel?.duree ?? duree
     if (praticienneId && reel) {
       const chezElle = await dureeChezAssistante(supabaseAdmin, pro_id, praticienneId, reel.techniques)
-      if (chezElle === null) return NextResponse.json({ ok: false, raison: 'prestation_inconnue' }, { status: 409 })
-      dureeReelle = chezElle
+      if (chezElle === null && !payeParLeServeur) return NextResponse.json({ ok: false, raison: 'prestation_inconnue' }, { status: 409 })
+      if (chezElle !== null) dureeReelle = chezElle
     }
 
     const { data: cree, error } = await supabaseAdmin
@@ -334,3 +345,4 @@ async function autresTentativesDeLaCliente(proId: string, intentId: string): Pro
     return []
   }
 }
+
