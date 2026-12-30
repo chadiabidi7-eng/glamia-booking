@@ -210,12 +210,10 @@ const JOURS_IT = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', '
 // restait en français sur les pages anglaises, espagnoles, allemandes et portugaises).
 const MOT_A: Record<string, string> = { fr: 'à', it: 'alle', en: 'at', es: 'a las', de: 'um', pt: 'às' }
 const motA = () => MOT_A[langueActuelle()] ?? 'à'
-/** Les dates en italien restent en minuscules (seule la première lettre de la ligne prend une capitale). */
-// Une capitale à chaque mot en français seulement (inchangé). Ailleurs la date s'écrit comme la langue
-// l'écrit : « Freitag, 11. Dezember 2026 um 10:00 », « viernes, 11 de diciembre », « sexta-feira ».
-const casseDate = (): 'capitalize' | 'none' => (langueActuelle() === 'fr' ? 'capitalize' : 'none')
-// Capitale de tête en italien et en espagnol ; le portugais garde « sexta-feira » en minuscule (9 déc. 2026).
-const premiereCapitale = (t: string) => (['it', 'es'].includes(langueActuelle()) && t ? t.charAt(0).toUpperCase() + t.slice(1) : t)
+// Le mois garde la casse de sa langue : « Dimanche 29 novembre 2026 » (Chadi, 30 déc. 2026).
+const casseDate = (): 'capitalize' | 'none' => 'none'
+// Capitale de tête en français, en italien et en espagnol ; le portugais garde « sexta-feira » en minuscule (9 déc. 2026).
+const premiereCapitale = (t: string) => (['fr', 'it', 'es'].includes(langueActuelle()) && t ? t.charAt(0).toUpperCase() + t.slice(1) : t)
 
 // ─────────────────────────────────────────────
 // Helpers

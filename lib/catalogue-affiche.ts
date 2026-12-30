@@ -24,7 +24,7 @@ import { langueActuelle } from '@/lib/i18n'
 // ─────────────────────────────────────────────────────────────────────────────
 
 type Noms = Record<string, string>
-type Technique = { cle: string; origine: string; noms: Noms }
+type Technique = { cle: string; origine: string; noms: Noms; anciens?: string[] }
 type Categorie = { cle: string; origine: string; noms: Noms; techniques: Technique[] }
 
 const CATEGORIES = (donnees as { categories: Categorie[] }).categories
@@ -70,7 +70,7 @@ export function nomSoinAffiche(nomEnregistre: string, categorieEnregistree?: str
   const trouves = new Set<string>()
   for (const cat of cats) {
     for (const t of cat.techniques) {
-      if (t.origine === nom || Object.values(t.noms).includes(nom)) trouves.add(nomDans(t.noms, t.origine, l))
+      if (t.origine === nom || Object.values(t.noms).includes(nom) || t.anciens?.includes(nom)) trouves.add(nomDans(t.noms, t.origine, l))
     }
   }
   return trouves.size === 1 ? [...trouves][0] : nomEnregistre

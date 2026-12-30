@@ -1,5 +1,5 @@
 {
-  "_source": "Généré depuis Glamia-3.0 (de/pt ajoutés depuis Glamia-iOS-3.4, 5 déc. 2026) : constants/prestations.ts et locales/{fr,en,es,it,de,pt}.json (clé « catalogue »). Ne pas modifier à la main.",
+  "_source": "Généré depuis Glamia-3.0 (de/pt ajoutés depuis Glamia-iOS-3.4, 5 déc. 2026 ; allemand remis à jour le 30 déc. 2026, « anciens » = noms encore enregistrés chez des pros) : constants/prestations.ts et locales/{fr,en,es,it,de,pt}.json (clé « catalogue »). Ne pas modifier à la main.",
   "categories": [
     {
       "cle": "manucure",
@@ -13,9 +13,12 @@
             "en": "Gel polish",
             "es": "Esmalte semipermanente",
             "it": "Semipermanente",
-            "de": "Shellac / UV-Lack",
+            "de": "Gellack / Shellac",
             "pt": "Verniz gel"
-          }
+          },
+          "anciens": [
+            "Shellac / UV-Lack"
+          ]
         },
         {
           "cle": "manucureSimple",
@@ -37,9 +40,12 @@
             "en": "Gel tips",
             "es": "Uñas de gel con tips",
             "it": "Ricostruzione con tip in gel",
-            "de": "Gelnägel mit Tips",
+            "de": "Neumodellage mit Tips",
             "pt": "Unhas de gel com tips"
-          }
+          },
+          "anciens": [
+            "Gelnägel mit Tips"
+          ]
         },
         {
           "cle": "demiCapsules",
@@ -61,9 +67,12 @@
             "en": "Baby boomer",
             "es": "Babyboomer",
             "it": "Baby boomer",
-            "de": "Baby Boomer",
+            "de": "Babyboomer",
             "pt": "Baby boomer"
-          }
+          },
+          "anciens": [
+            "Baby Boomer"
+          ]
         },
         {
           "cle": "reparationOngle",
@@ -73,9 +82,12 @@
             "en": "Broken nail repair",
             "es": "Reparación de uña rota",
             "it": "Riparazione unghia rotta",
-            "de": "Reparatur abgebrochener Nagel",
+            "de": "Nagelreparatur",
             "pt": "Reparação de unha partida"
-          }
+          },
+          "anciens": [
+            "Reparatur abgebrochener Nagel"
+          ]
         },
         {
           "cle": "remplissageGel",
@@ -121,9 +133,12 @@
             "en": "Gel French",
             "es": "Francesa semipermanente",
             "it": "French semipermanente",
-            "de": "French Shellac",
+            "de": "French Gellack",
             "pt": "Francesinha em verniz gel"
-          }
+          },
+          "anciens": [
+            "French Shellac"
+          ]
         },
         {
           "cle": "gainage",
@@ -133,9 +148,12 @@
             "en": "Overlay / strengthening",
             "es": "Refuerzo / endurecido",
             "it": "Copertura in gel / rinforzo",
-            "de": "Gelverstärkung",
+            "de": "Naturnagelverstärkung",
             "pt": "Reforço em gel"
-          }
+          },
+          "anciens": [
+            "Gelverstärkung"
+          ]
         },
         {
           "cle": "depose",
@@ -171,9 +189,12 @@
             "en": "Gel polish",
             "es": "Esmalte semipermanente",
             "it": "Semipermanente",
-            "de": "Shellac / UV-Lack",
+            "de": "Gellack / Shellac",
             "pt": "Verniz gel"
-          }
+          },
+          "anciens": [
+            "Shellac / UV-Lack"
+          ]
         },
         {
           "cle": "beautePieds",
@@ -207,9 +228,12 @@
             "en": "Gel French",
             "es": "Francesa semipermanente",
             "it": "French semipermanente",
-            "de": "French Shellac",
+            "de": "French Gellack",
             "pt": "Francesinha em verniz gel"
-          }
+          },
+          "anciens": [
+            "French Shellac"
+          ]
         },
         {
           "cle": "gainage",
@@ -219,9 +243,12 @@
             "en": "Overlay / strengthening",
             "es": "Refuerzo / endurecido",
             "it": "Copertura in gel / rinforzo",
-            "de": "Gelverstärkung",
+            "de": "Naturnagelverstärkung",
             "pt": "Reforço em gel"
-          }
+          },
+          "anciens": [
+            "Gelverstärkung"
+          ]
         },
         {
           "cle": "depose",

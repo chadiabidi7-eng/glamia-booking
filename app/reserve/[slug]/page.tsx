@@ -14,7 +14,7 @@ import PiedProGlamia from '@/components/PiedProGlamia'
 import { EncartGlamia, LigneGlamia } from '@/components/LienGlamia'
 import { libelleCategorie } from '@/lib/categorie-autre'
 import { nomSoinAffiche, nomSpecialiteAffiche, soinsAffiches } from '@/lib/catalogue-affiche'
-import { formatPrix, symboleDevise } from '@/lib/devise';
+import { ecrirePrix, formatPrix, symboleDevise } from '@/lib/devise';
 import { conditionsAffichees, quandLAdresse } from '@/lib/vitrine';
 import Vitrine, { EnTeteVitrine, TexteReplie } from '@/components/reserve/Vitrine';
 import CarteFidelite from '@/components/reserve/CarteFidelite';
@@ -216,7 +216,7 @@ type PropayInfo = {
 // lisait « 20 € » pour 20 francs. Le symbole vient du paiement lui-même —
 // c'est le serveur qui l'annonce, à partir de la caisse de la pro.
 const fmtCentimes = (c: number, sym = '€') =>
-  `${(c / 100).toFixed(2).replace(/\.00$/, '').replace('.', langueActuelle() === 'en' ? '.' : ',')} ${sym}`
+  ecrirePrix(c / 100, sym)
 
 // LES COULEURS DE LA PAGE. Rose Glamia par défaut ; la couleur choisie par une
 // pro Ultra les remplace dès que sa vitrine est chargée (voir teinterPage, en
@@ -333,13 +333,16 @@ function normalizeStr(str: string) {
 }
 
 
+/** « 2nd », « 3rd », « 4th », « 11th », « 21st » : seul l'anglais s'en sert. */
+const rangAnglais = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`
+
 function formatDuree(min: number) {
   // 0 min = un supplément compris dans le temps d'un autre soin (15 oct. 2026).
   if (min === 0) return traduire('resa.enSupplement')
   if (min < 60) return `${min} min`
   const h = Math.floor(min / 60)
   const m = min % 60
-  if (m === 0) return `${h}h`
+  if (m === 0) return langueActuelle() === 'de' ? `${h} Std.` : `${h}h`
   // Comme l'app : « 2h30 » en français, « 2h 30m » en anglais, « 2h 30min »
   // en espagnol et en italien (24 oct. 2026).
   const langue = langueActuelle()
@@ -4376,7 +4379,7 @@ export default function ReservationPage() {
                     <p style={{ margin: 0, fontSize: 14, color: '#1f2937', lineHeight: 1.5 }}>
                       {traduire('resa.reductionPersonnelle', {
                         pro: pro.pseudo || `${pro.prenom} ${pro.nom}`,
-                        valeur: `−${reductionCliente.valeur}${reductionCliente.type === 'euros' ? ` ${symboleDevise(pro?.devise)}` : ' %'}`,
+                        valeur: reductionCliente.type === 'euros' ? `−${formatPrix(reductionCliente.valeur, pro?.devise)}` : `−${reductionCliente.valeur}${langueActuelle() === 'en' ? '%' : ' %'}`,
                       })}
                       {reductionCliente.restants == null
                         ? traduire('resa.reductionTousRdv')
@@ -4420,7 +4423,7 @@ export default function ReservationPage() {
                         <span style={{ flex: 1, minWidth: 0 }}>
                           <span style={{ display: 'block', fontWeight: 800, fontSize: 14.5, color: PINK_FONCE }}>{traduire('resa.laisserAvis')}</span>
                           <span style={{ display: 'block', fontSize: 12.5, color: '#A9819B', marginTop: 2 }}>
-                            {a.prestations ? `${a.prestations} · ` : ''}
+                            {a.prestations ? `${soinsAffiches(a.prestations)} · ` : ''}
                             <span style={{ textTransform: casseDate() }}>{premiereCapitale(formatRdvDate(a.date))}</span>
                           </span>
                         </span>
@@ -4946,7 +4949,7 @@ export default function ReservationPage() {
                         {/* On nomme le rendez-vous qui récompense, pas ce qui reste avant (même phrase que dans l'app). */}
                         {prochainPalier && (
                           <p style={{ fontSize: 12, color: '#6b7280', margin: 0 }}>
-                            {n === 1 ? traduire('resa.prochainRdv', { label: libelle(prochainPalier) }) : traduire('resa.paliersDansNRdv', { label: libelle(prochainPalier), count: n })}
+                            {n === 1 ? traduire('resa.prochainRdv', { label: libelle(prochainPalier) }) : traduire('resa.paliersDansNRdv', { label: libelle(prochainPalier), count: n, rang: rangAnglais(n) })}
                           </p>
                         )}
                         {fideliteFiche && fideliteFiche.cartes_completees > 0 && (

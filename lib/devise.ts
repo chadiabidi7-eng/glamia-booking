@@ -1,3 +1,5 @@
+import { langueActuelle } from '@/lib/i18n'
+
 // Devises francophones — symbole d'affichage seulement (aucune conversion).
 // Convention française : symbole APRÈS, avec espace (« 30 € », « 30 FCFA »).
 // La page de résa affiche les prix dans la devise choisie par LA PRO.
@@ -23,5 +25,20 @@ export function symboleDevise(code: string | null | undefined): string {
 /** Formate un montant avec le symbole de la devise (« 30 € »). null → ''. */
 export function formatPrix(montant: number | null | undefined, devise: string | null | undefined): string {
   if (montant === null || montant === undefined) return '';
-  return `${montant} ${symboleDevise(devise)}`;
+  return ecrirePrix(montant, symboleDevise(devise));
+}
+
+/**
+ * Un montant et son symbole, comme l'app (30 déc. 2026) : « 12,50 € », et « €12.50 » en anglais, où un
+ * signe (€, £, $) passe devant ; un sigle (CHF, kr) reste derrière.
+ */
+export function ecrirePrix(montant: number, symbole = '€'): string {
+  const n = Number(montant);
+  if (!Number.isFinite(n)) return `${montant} ${symbole}`;
+  const en = langueActuelle() === 'en';
+  const brut = Math.abs(n).toFixed(2).replace(/\.00$/, '');
+  const [entier, cents] = brut.split('.');
+  const texte = en ? entier.replace(/\B(?=(\d{3})+$)/g, ',') + (cents ? `.${cents}` : '') : brut.replace('.', ',');
+  const signe = n < 0 ? '-' : '';
+  return en && /[€£$¥฿]$/.test(symbole) ? `${signe}${symbole}${texte}` : `${signe}${texte} ${symbole}`;
 }

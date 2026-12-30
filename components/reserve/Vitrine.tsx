@@ -4,7 +4,7 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, ChevronUp, CircleAlert, Gift, Star, Tag, X } from 'lucide-react'
-import { traduire } from '@/lib/i18n'
+import { langueActuelle, traduire } from '@/lib/i18n'
 import { lisibleSurBlanc } from '@/lib/couleur-lisible'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -184,7 +184,7 @@ export function EnTeteVitrine(props: {
           {props.note !== null && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}>
               <Star size={13} fill={ACCENT} color={ACCENT} strokeWidth={0} />
-              {props.note.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+              {props.note.toLocaleString(langueActuelle() === 'en' ? 'en-GB' : 'fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
               <span style={{ color: ENCRE_DOUCE, fontWeight: 500 }}>({props.nbAvis})</span>
             </span>
           )}
@@ -323,7 +323,7 @@ export default function Vitrine(props: {
               {props.note !== null && (
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap' }}>
                   <Star size={14} fill={ACCENT} color={ACCENT} strokeWidth={0} />
-                  {props.note.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                  {props.note.toLocaleString(langueActuelle() === 'en' ? 'en-GB' : 'fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
                   <span style={{ color: ENCRE_DOUCE, fontWeight: 500 }}>({props.nbAvis})</span>
                 </span>
               )}

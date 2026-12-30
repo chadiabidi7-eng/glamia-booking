@@ -128,7 +128,7 @@ export function formatDuree(minutes: number, options?: { espace?: boolean }): st
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   if (minutes < 60) return options?.espace === false ? `${minutes}min` : `${minutes} min`;
-  if (m === 0) return `${h}h`;
+  if (m === 0) return langueActuelle() === 'de' ? `${h} Std.` : `${h}h`;
   // L'italien, comme l'app : « 1h 30min ».
   if (langueActuelle() === 'it') return `${h}h ${m}min`;
   if (langueActuelle() === 'de') return `${h} Std. ${m} Min.`;
@@ -205,15 +205,11 @@ export function moisLongs(): string[] {
 }
 
 /**
- * LA CASSE D'UNE DATE EN ITALIEN (23 oct. 2026).
- *
- * Les dates de la page portent une capitale à chaque mot (« Mercredi 19 Août »).
- * L'italien écrit « venerdì 23 ottobre » : seule la première lettre de la ligne
- * prend une capitale. Les autres langues gardent leur affichage, inchangé.
+ * LA CASSE D'UNE DATE (30 déc. 2026, Chadi) : « Dimanche 29 novembre 2026 ». Le mois garde la casse de
+ * sa langue ; seule la première lettre de la ligne prend une capitale, en français, italien et espagnol.
  */
-export const casseDate = (): 'capitalize' | 'none' => (langueActuelle() === 'it' || langueActuelle() === 'pt' || langueActuelle() === 'es' ? 'none' : 'capitalize');
-// Espagnol (30 déc. 2026) : « jueves, 31 de diciembre » — « De » en capitale était une faute ; capitale de tête seulement, comme l'italien.
+export const casseDate = (): 'capitalize' | 'none' => 'none';
 // Portugais du Portugal : le jour s'écrit toujours en minuscule (« quarta-feira, 9 de dezembro »),
-// même en tête de ligne (relevé le 9 déc. 2026). La capitale de tête reste pour l'italien seul.
+// même en tête de ligne (relevé le 9 déc. 2026).
 export const premiereCapitale = (t: string) =>
-  ((langueActuelle() === 'it' || langueActuelle() === 'es') && t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+  (['fr', 'it', 'es'].includes(langueActuelle()) && t ? t.charAt(0).toUpperCase() + t.slice(1) : t);

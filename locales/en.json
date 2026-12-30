@@ -170,7 +170,7 @@
     },
     "photoTransmise": "Your inspiration photo has been sent",
     "montreInspiration": "Show %{pro} what you have in mind — she gets a notification.",
-    "paliersDansNRdv": "%{label} on your %{count}th appointment",
+    "paliersDansNRdv": "%{label} on your %{rang} appointment",
     "prochainRdv": "Next appointment: %{label}",
     "auProchainRdv": "%{label} on your next appointment",
     "montreInspirationAjoute": "Show %{pro} what you have in mind — add up to 3 photos (optional).",
