@@ -590,7 +590,7 @@ function ConfirmationPage() {
               <p style={S.cardLabel}>{traduire('confirmation.votreRdv')}</p>
               <div style={S.cardRow}>
                 <span style={S.cardIcon}><Calendar size={18} color={GLAMIA_PINK} /></span>
-                <span style={S.cardValue}>{formatDateFr(rdv.date)}</span>
+                <span style={S.cardValue}>{premiereCapitale(formatDateFr(rdv.date))}</span>
               </div>
               <div style={S.cardRow}>
                 <span style={S.cardIcon}><Clock size={18} color={GLAMIA_PINK} /></span>

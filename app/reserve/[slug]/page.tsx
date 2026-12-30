@@ -3805,7 +3805,7 @@ export default function ReservationPage() {
           <div style={{ background: PINK_LIGHT, borderRadius: 16, padding: 16, textAlign: 'left', marginBottom: 16 }}>
             {[
               { icon: <User size={18} color={GLAMIA_PINK} />, label: `${clientePrenom} ${clienteNom}` },
-              { icon: <Calendar size={18} color={GLAMIA_PINK} />, label: formatDateLong(date) },
+              { icon: <Calendar size={18} color={GLAMIA_PINK} />, label: premiereCapitale(formatDateLong(date)) },
               { icon: <Clock size={18} color={GLAMIA_PINK} />, label: `${heure} · ${formatDuree(dureeChoisie)}` },
               ...(quiChoisi ? [{ icon: <User size={18} color={GLAMIA_PINK} />, label: traduire('resa.avecMaj', { prenom: prenomDe(quiChoisi) }) }] : []),
               ...((recapFige?.final ?? prixFinal) > 0 || (recapFige?.total ?? prixTotal) > 0 ? [{ icon: <CreditCard size={18} color={GLAMIA_PINK} />, label: (recapFige?.final ?? prixFinal) !== (recapFige?.total ?? prixTotal) ? formatPrix((recapFige?.final ?? prixFinal), pro?.devise) : formatPrix((recapFige?.total ?? prixTotal), pro?.devise) }] : []),
@@ -5635,7 +5635,7 @@ export default function ReservationPage() {
               {/* Infos principales */}
               {[
                 { icon: <User size={20} color={GLAMIA_PINK} />, label: traduire('resa.libelleCliente'), value: `${clientePrenom} ${clienteNom}` },
-                { icon: <Calendar size={20} color={GLAMIA_PINK} />, label: traduire('resa.libelleDate'), value: formatDateLong(date) },
+                { icon: <Calendar size={20} color={GLAMIA_PINK} />, label: traduire('resa.libelleDate'), value: premiereCapitale(formatDateLong(date)) },
                 { icon: <Clock size={20} color={GLAMIA_PINK} />, label: traduire('resa.libelleHeure'), value: `${heure} · ${formatDuree(dureeChoisie)}` },
                 // ÉQUIPE : avec qui, quand ce n'est pas la pro.
                 ...(quiChoisi ? [{ icon: <User size={20} color={GLAMIA_PINK} />, label: traduire('resa.avecQui'), value: prenomDe(quiChoisi) }] : []),
