@@ -236,12 +236,13 @@ export async function lireXlsx(octets: Uint8Array): Promise<string[][]> {
 // ── LE FICHIER, QUEL QU'IL SOIT ───────────────────────────────────────────────
 export type Lecture = { ok: true; tableau: Tableau } | { ok: false; raison: 'format' | 'xls' | 'vide' }
 
-export async function lireFichier(nom: string, octets: Uint8Array): Promise<Lecture> {
+/** `colonnesVcf` : les titres montrés pour une fiche contact (.vcf), dans la langue de la page. */
+export async function lireFichier(nom: string, octets: Uint8Array, colonnesVcf: string[] = COLONNES_VCF): Promise<Lecture> {
   const ext = (nom.split('.').pop() ?? '').toLowerCase()
   let lignes: string[][]
   let entete = true
   try {
-    if (ext === 'vcf' || ext === 'vcard') { lignes = [COLONNES_VCF, ...lireVcf(decoder(octets))] }
+    if (ext === 'vcf' || ext === 'vcard') { lignes = [colonnesVcf, ...lireVcf(decoder(octets))] }
     else if (octets[0] === 0x50 && octets[1] === 0x4b) lignes = await lireXlsx(octets)
     else if (ext === 'xls' || (octets[0] === 0xd0 && octets[1] === 0xcf)) return { ok: false, raison: 'xls' }
     else lignes = lireCsv(decoder(octets))

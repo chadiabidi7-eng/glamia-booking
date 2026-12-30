@@ -16,12 +16,12 @@ const MAX_OCTETS = 4 * 1024 * 1024      // 4 Mo max par photo (décodée)
 const DELAI_MAX_MS = 15 * 60 * 1000     // le RDV doit avoir été créé il y a moins de 15 min (anti-abus)
 
 
-// « mercredi 15 juillet à 14:30 » (les dates RDV sont stockées en heure murale, lues en UTC)
+// « mercredi 15 juillet à 14:30 », dans la langue de la pro (les dates RDV sont stockées en heure murale, lues en UTC)
 function formatRdvFr(iso: string, langue?: string | null): string {
   const d = new Date(iso)
   const jour = d.toLocaleDateString(etiquetteDe(langue), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
   const heure = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`
-  return `${jour} à ${heure}`
+  return traduireDans(langue, 'resa.momentRdv', { date: jour, heure })
 }
 
 // POST /api/inspirations — Photos d'inspiration de la cliente pour un RDV

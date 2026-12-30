@@ -187,7 +187,7 @@ export default function PageImporter() {
   async function choisir(f: File | undefined) {
     if (!f) return
     setEtat({ ecran: 'lecture' }); setErreur(null)
-    const r = await lireFichier(f.name, new Uint8Array(await f.arrayBuffer()))
+    const r = await lireFichier(f.name, new Uint8Array(await f.arrayBuffer()), [t('prenom'), t('nom'), t('telephone'), t('email'), t('notes')])
     if (champFichier.current) champFichier.current.value = ''
     if (!r.ok) { setEtat({ ecran: 'choisir', erreur: t(r.raison) }); return }
     setCorresp(devinerTout(r.tableau))

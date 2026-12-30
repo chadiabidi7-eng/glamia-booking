@@ -6,10 +6,13 @@
 // quelle que soit la langue de la pro. Nos contrôles vérifiaient que les
 // traductions existaient, pas qu'une phrase avait été écrite à côté.
 //
-// Deux choses sont refusées :
+// Trois choses sont refusées :
 //   1. à l'écran (JSX, alt, title, placeholder, aria-label…), tout texte qui ne
 //      vient pas de traduire() ;
-//   2. ailleurs, toute chaîne qui ressemble à une phrase française.
+//   2. ailleurs, toute chaîne qui ressemble à une phrase française, et tout mot
+//      français glissé entre deux choix (« .join(' ou ') ») ;
+//   3. toute clé demandée à traduire() qui n'existe pas dans fr.json : le texte
+//      de secours, en français, s'affichait à sa place.
 //
 //   node scripts/textes-en-dur.mjs            bloque s'il y a du nouveau
 //   node scripts/textes-en-dur.mjs --accepter ajoute le nouveau à la liste des
@@ -65,9 +68,24 @@ function technique(n) {
   return false
 }
 const trouves = []
+const FR = path.join(RACINE, 'locales/fr.json')
+const cles = fs.existsSync(FR) ? JSON.parse(fs.readFileSync(FR, 'utf8')) : null
+const existe = k => { const v = k.split('.').reduce((o, p) => o?.[p], cles); return v !== undefined }
+/** La clé d'un appel traduire('…') ou, chez Mia, t('…', 'secours'), si elle manque dans fr.json. */
+function cleManquante(n) {
+  if (n.expression?.getText() === 't' && !n.getSourceFile().fileName.includes('/lib/mia/')) return null
+  if (!cles || !ts.isCallExpression(n) || !/^(traduire|traduireDans|t)$/.test(n.expression.getText())) return null
+  const a = n.arguments[n.expression.getText() === 'traduireDans' ? 1 : 0]
+  return a && ts.isStringLiteral(a) && /^[a-z]\w*(\.\w+)+$/i.test(a.text) && !existe(a.text) ? a.text : null
+}
+const motDeLiaison = n => ts.isStringLiteral(n) && ts.isCallExpression(n.parent) && /\.join$/.test(n.parent.expression.getText()) && /^ *(ou|et|puis|avec) *$/.test(n.text)
 for (const f of DOSSIERS.flatMap(d => lister(path.join(RACINE, d)))) {
   const s = ts.createSourceFile(f, fs.readFileSync(f, 'utf8'), ts.ScriptTarget.Latest, true, f.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const visiter = n => {
+    const place = () => s.getLineAndCharacterOfPosition(n.getStart()).line + 1
+    const manque = cleManquante(n)
+    if (manque) trouves.push({ f: path.relative(RACINE, f), l: place(), t: `clé absente : ${manque}` })
+    if (motDeLiaison(n)) trouves.push({ f: path.relative(RACINE, f), l: place(), t: `mot de liaison : ${n.text.trim()}` })
     const brut = texteDe(n)
     if (brut) {
       const t = brut.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
