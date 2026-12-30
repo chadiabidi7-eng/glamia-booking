@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
 import { creneauReservable, minToTime, delaiEntreClientes } from '@/lib/creneaux'
-import { tenusCommeRdv } from '@/lib/equipe'
+import { tenusCommeRdv, refusTraduit } from '@/lib/equipe'
 import { CHAMPS_FORMULE, proActive } from '@/lib/formule'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
     if (!verdict.ok) {
       console.log('[verifier-creneau] refus', verdict.raison, pro_id, date, heure)
     }
-    return NextResponse.json(verdict)
+    return NextResponse.json(verdict.ok ? verdict : await refusTraduit(supabaseAdmin, pro_id, verdict))
   } catch (e) {
     console.error('[verifier-creneau] erreur', e)
     return NextResponse.json({ error: 'erreur_interne' }, { status: 500 })

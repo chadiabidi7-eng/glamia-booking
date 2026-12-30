@@ -161,7 +161,7 @@ function SectionInspirations({
           <img
             key={i}
             src={src}
-            alt={`Inspiration ${i + 1}`}
+            alt={traduire('resa.inspirationNumero', { n: i + 1 })}
             style={{ width: 72, height: 72, borderRadius: 12, objectFit: 'cover', border: '1.5px solid #e5e7eb', display: 'block', flexShrink: 0 }}
           />
         ))}
@@ -473,7 +473,6 @@ function ConfirmationPage() {
       <style>{`
         .glamia-btn-confirm {
           width: 100%;
-import { traduire } from '@/lib/i18n';
           padding: 16px;
           border-radius: 16px;
           border: none;

@@ -286,7 +286,7 @@ export async function generateMetadata(
         title,
         description,
         url: `/reserve/${slug}`,
-        locale: langue === 'en' ? 'en_GB' : langue === 'es' ? 'es_ES' : langue === 'it' ? 'it_IT' : 'fr_FR',
+        locale: langue === 'en' ? 'en_GB' : langue === 'es' ? 'es_ES' : langue === 'it' ? 'it_IT' : langue === 'de' ? 'de_DE' : langue === 'pt' ? 'pt_PT' : 'fr_FR',
         images: imageApercu === '/og-image.png'
           ? [{ url: '/og-image.png', width: 1024, height: 1024, alt: 'Glamia' }]
           : [{ url: imageApercu, alt: nom }],

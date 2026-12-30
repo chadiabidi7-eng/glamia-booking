@@ -65,6 +65,9 @@ export function poserLangue(langue: string | null | undefined) {
   i18n.locale = (LANGUES as readonly string[]).includes(langue ?? '')
     ? (langue as Langue)
     : 'fr';
+  // La page se déclarait en français dans toutes les langues : les navigateurs
+  // proposaient de la traduire, et les lecteurs d'écran la lisaient avec l'accent français.
+  if (typeof document !== 'undefined') document.documentElement.lang = i18n.locale;
 }
 
 /**

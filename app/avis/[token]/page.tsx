@@ -150,7 +150,7 @@ export default function PageAvis() {
     <Cadre>
       <h1 style={S.titre}>{traduire('avis.titre')}</h1>
       <p style={S.sousTitre}>
-        {etat.prestations ? `${soinsAffiches(etat.prestations)} · ` : ''}{jour}, {langueActuelle() === 'it' ? traduire('resa.avec', { prenom: etat.pro }) : `avec ${etat.pro}`}
+        {etat.prestations ? `${soinsAffiches(etat.prestations)} · ` : ''}{jour}, {traduire('resa.avec', { prenom: etat.pro })}
       </p>
 
       {/* ── LA NOTE ── le seul geste obligatoire. */}
@@ -159,7 +159,7 @@ export default function PageAvis() {
           <button
             key={i}
             type="button"
-            aria-label={`${i} étoile${i > 1 ? 's' : ''}`}
+            aria-label={traduire('resa.nbEtoiles', { count: i })}
             onPointerDown={() => { setNote(i); setSurvol(0) }}
             onPointerEnter={e => { if (e.pointerType === 'mouse') setSurvol(i) }}
             onPointerLeave={() => setSurvol(0)}

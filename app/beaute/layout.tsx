@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import PiedGlamia from '@/components/beaute/PiedGlamia'
 import { langueDuVisiteur } from '@/lib/beaute-langue'
+import type { Langue } from '@/lib/beaute-textes'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA RECHERCHE DES CLIENTES — un site, pas une story : la police du système,
@@ -9,9 +10,17 @@ import { langueDuVisiteur } from '@/lib/beaute-langue'
 // TikTok (Chadi, 27 sept. 2026).
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const metadata: Metadata = {
-  title: 'Glamia — Trouve ta pro beauté',
-  description: 'Les professionnelles de la beauté près de chez toi. Réserve en ligne en quelques secondes.',
+const META: Record<Langue, { title: string; description: string }> = {
+  fr: { title: 'Glamia — Trouve ta pro beauté', description: 'Les professionnelles de la beauté près de chez toi. Réserve en ligne en quelques secondes.' },
+  en: { title: 'Glamia — Find your beauty pro', description: 'Beauty professionals near you. Book online in seconds.' },
+  es: { title: 'Glamia — Encuentra a tu profesional de belleza', description: 'Las profesionales de la belleza cerca de ti. Reserva online en unos segundos.' },
+  it: { title: 'Glamia — Trova la tua professionista beauty', description: 'Le professioniste della bellezza vicino a te. Prenota online in pochi secondi.' },
+  de: { title: 'Glamia — Finde deine Beauty-Expertin', description: 'Beauty-Expertinnen in deiner Nähe. Buche online in wenigen Sekunden.' },
+  pt: { title: 'Glamia — Encontra a tua profissional de beleza', description: 'As profissionais de beleza perto de ti. Marca online em poucos segundos.' },
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return META[await langueDuVisiteur()]
   // Chaque page dit elle-même si elle entre dans Google (13 oct. 2026) :
   // l'accueil et les villes qui ont des pros, oui ; « Autour de moi » et les villes vides, non.
 }

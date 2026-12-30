@@ -1,5 +1,35 @@
 {
   "resa": {
+    "oui": "sim",
+    "non": "não",
+    "photoDe": "%{soin} — foto",
+    "momentRdv": "%{date} às %{heure}",
+    "modificationEnCours": "A alterar…",
+    "reprogrammationEnCours": "A mudar a marcação…",
+    "avisNumero": "Avaliação %{n}",
+    "inspirationNumero": "Inspiração %{n}",
+    "nbEtoiles": {
+      "one": "%{count} estrela",
+      "other": "%{count} estrelas"
+    },
+    "validerPhotos": {
+      "one": "Confirmar a minha foto",
+      "other": "Confirmar as minhas %{count} fotos"
+    },
+    "aucunSous3Mois": "Não há nenhum horário livre nos próximos 3 meses para esta duração. Percorre o calendário ou contacta-a diretamente.",
+    "creneauPerdu": "O horário das %{quand} acabou de ser ocupado. Escolhe outro.",
+    "inspiEnvoyees": "Inspirações enviadas! %{pro} foi avisada 💅",
+    "nouvellesPlusLongues": "Os teus novos serviços demoram mais (%{duree}) e já não cabem no teu horário atual. Escolhe um novo horário:",
+    "quantite": "Quantidade",
+    "toujoursReserve": "O teu horário continua reservado para ti. Tenta outro cartão ou volta daqui a pouco.",
+    "autresOffres": {
+      "one": "Ver a outra oferta",
+      "other": "Ver as outras %{count} ofertas"
+    },
+    "cartesCompletees": {
+      "one": "1 cartão completo",
+      "other": "%{count} cartões completos"
+    },
     "avisDeMesClientes": "Avaliações das minhas clientes",
     "bioDe": "A bio de",
     "lesSoins": "Os serviços",
@@ -410,6 +440,7 @@
     "dejaEnvoye": "Já enviada"
   },
   "stripe": {
+    "siRienNeSePasse": "Se nada acontecer,",
     "reprise": "Ligação a retomar",
     "repriseDetail": "O link expirou. Volta a abrir o ecrã «Sinais e pagamentos»",
     "repriseDetail2": "na Glamia para continuares onde ficaste.",

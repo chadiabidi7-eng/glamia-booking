@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
 import { autreRdvSurLHeure, creneauReservable, delaiEntreClientes, delaiDe } from '@/lib/creneaux'
-import { assistanteValide, dureeChezAssistante, profilHorairesPour, rdvExistantsDe } from '@/lib/equipe'
+import { assistanteValide, dureeChezAssistante, profilHorairesPour, rdvExistantsDe, refusTraduit } from '@/lib/equipe'
 import { prixReelDuPanier, remisesVerifiees } from '@/lib/prix-serveur'
 import { enregistrerParrainage, remiseParrainage } from '@/lib/parrainage-serveur'
 import { majorer } from '@/lib/majoration'
@@ -218,7 +218,7 @@ export async function POST(req: NextRequest) {
 
     if (!verdict.ok) {
       console.log('[rdv/creer] refus', verdict.raison, pro_id, date, heure, JSON.stringify({ paye: payeParLeServeur, duree, rdvExistants }))
-      return NextResponse.json({ ...verdict, ok: false }, { status: 409 })
+      return NextResponse.json({ ...(await refusTraduit(supabaseAdmin, pro_id, verdict)), ok: false }, { status: 409 })
     }
 
     // ── LE PRIX EST RECALCULÉ, JAMAIS RECOPIÉ ───────────────────────────────

@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "textes": "node scripts/textes-en-dur.mjs",
+    "prebuild": "node scripts/textes-en-dur.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

@@ -4,7 +4,7 @@ import { creneauReservable, delaiEntreClientes } from '@/lib/creneaux'
 import { normaliserTelephone } from '@/lib/telephone'
 import { delaiAvant } from '@/lib/heure-pro'
 import { jugerDeplacement, librePour, personnesDuRdv, techniquesPropres } from '@/lib/deplacement'
-import { assistanteValide, dureeChezAssistante, tenusCommeRdv } from '@/lib/equipe'
+import { assistanteValide, dureeChezAssistante, tenusCommeRdv, refusTraduit } from '@/lib/equipe'
 import { messageModification, prevenirDuDeplacement } from '@/lib/notif-deplacement'
 import { refusDelaiModif } from '@/lib/delai-modif'
 import { prixReelDuPanier } from '@/lib/prix-serveur'
@@ -265,5 +265,5 @@ async function creneauIndisponible(
     fuseau: (pro as any).timezone ?? undefined,
   })
 
-  return verdict.ok ? null : verdict.message
+  return verdict.ok ? null : (await refusTraduit(supabaseAdmin, proId, verdict)).message
 }

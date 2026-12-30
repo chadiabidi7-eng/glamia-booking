@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { creneauReservable, delaiDe, delaiEntreClientes } from '@/lib/creneaux'
-import { assistantesDe, assistanteValide, creneauxDe, dureeChezAssistante, fusionner, occupationsDe, profilHorairesPour, type SlotQui } from '@/lib/equipe'
+import { assistantesDe, assistanteValide, creneauxDe, dureeChezAssistante, fusionner, occupationsDe, profilHorairesPour, type SlotQui, refusTraduit } from '@/lib/equipe'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DÉPLACER UN RENDEZ-VOUS CHEZ UNE PRO QUI A UNE ASSISTANTE (29 oct. 2026).
@@ -96,7 +96,7 @@ export async function librePour(
   const profil = await profilHorairesPour(admin, proId, praticienneId)
   if (!profil) return { ok: false, raison: 'introuvable', message: '' }
   const occupations = await occupationsDe(admin, proId, praticienneId, date, date, exclureRdv)
-  return creneauReservable({
+  const verdict = creneauReservable({
     date, heure, duree,
     horaires: (profil.horaires ?? {}) as never,
     rdvExistants: occupations.get(date) ?? [],
@@ -109,6 +109,7 @@ export async function librePour(
     delai: delaiDe(profil as never),
     fuseau: profil.timezone ?? undefined,
   })
+  return verdict.ok ? verdict : refusTraduit(admin, proId, verdict)
 }
 
 export type VerdictDeplacement =

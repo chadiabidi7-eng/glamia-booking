@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
 import { creneauReservable, delaiEntreClientes, delaiDe } from '@/lib/creneaux'
-import { profilHorairesPour, rdvExistantsDe } from '@/lib/equipe'
+import { profilHorairesPour, rdvExistantsDe, refusTraduit } from '@/lib/equipe'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CE CRÉNEAU EST-IL ENCORE LIBRE ? — À DEMANDER AVANT DE DÉBITER LA CARTE.
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
     })
 
     if (!verdict.ok) console.log('[creneaux/verifier] refus avant paiement', verdict.raison, proId, date, heure)
-    return NextResponse.json(verdict)
+    return NextResponse.json(verdict.ok ? verdict : await refusTraduit(supabaseAdmin, proId, verdict))
   } catch (e) {
     // ── UNE PANNE ICI NE DOIT PAS BLOQUER UNE RÉSERVATION ────────────────────
     // Ce contrôle est un filet, pas un portier. S'il tombe, on répond « libre »

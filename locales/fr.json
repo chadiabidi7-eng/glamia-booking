@@ -1,5 +1,35 @@
 {
   "resa": {
+    "oui": "oui",
+    "non": "non",
+    "photoDe": "%{soin} — photo",
+    "momentRdv": "%{date} à %{heure}",
+    "modificationEnCours": "Modification…",
+    "reprogrammationEnCours": "Reprogrammation…",
+    "avisNumero": "Avis %{n}",
+    "inspirationNumero": "Inspiration %{n}",
+    "nbEtoiles": {
+      "one": "%{count} étoile",
+      "other": "%{count} étoiles"
+    },
+    "validerPhotos": {
+      "one": "Valider ma photo",
+      "other": "Valider mes %{count} photos"
+    },
+    "aucunSous3Mois": "Aucun créneau disponible dans les 3 prochains mois pour cette durée. Parcours le calendrier ou contacte-la directement.",
+    "creneauPerdu": "Le créneau de %{quand} vient d'être pris. Choisis-en un autre.",
+    "inspiEnvoyees": "Inspirations envoyées ! %{pro} a été prévenue 💅",
+    "nouvellesPlusLongues": "Tes nouvelles prestations durent plus longtemps (%{duree}) et ne rentrent plus dans ton créneau actuel. Choisis un nouvel horaire :",
+    "quantite": "Quantité",
+    "toujoursReserve": "Ton créneau est toujours réservé pour toi. Essaie une autre carte, ou reviens dans un moment.",
+    "autresOffres": {
+      "one": "Voir l'autre offre",
+      "other": "Voir les %{count} autres offres"
+    },
+    "cartesCompletees": {
+      "one": "1 carte complétée",
+      "other": "%{count} cartes complétées"
+    },
     "avisDeMesClientes": "Avis de mes clientes",
     "bioDe": "La bio de",
     "lesSoins": "Les soins",
@@ -410,6 +440,7 @@
     "dejaEnvoye": "Déjà envoyé"
   },
   "stripe": {
+    "siRienNeSePasse": "Si rien ne se passe,",
     "reprise": "Connexion à reprendre",
     "repriseDetail": "Le lien a expiré. Rouvre l’écran « Acomptes & paiements »",
     "repriseDetail2": "dans Glamia pour reprendre là où tu en étais.",

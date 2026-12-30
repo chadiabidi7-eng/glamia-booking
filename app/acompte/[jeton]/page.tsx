@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { AlertCircle, Calendar, CheckCircle, Clock, Loader, Lock } from 'lucide-react'
-import { poserLangue, traduire } from '@/lib/i18n'
+import { langueActuelle, poserLangue, traduire } from '@/lib/i18n'
 import { lisibleSurBlanc } from '@/lib/couleur-lisible'
 
 type Lien = {
@@ -25,7 +25,7 @@ type Lien = {
 }
 
 const ROSE = '#C2779E'
-const euros = (c: number) => `${(c / 100).toFixed(2).replace('.', ',').replace(',00', '')} €`
+const euros = (c: number) => `${(c / 100).toFixed(2).replace(/\.00$/, '').replace('.', langueActuelle() === 'en' ? '.' : ',')} €`
 const ESSAIS_MAX = 45
 const premiereMajuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 

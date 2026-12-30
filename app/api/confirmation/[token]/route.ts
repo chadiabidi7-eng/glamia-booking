@@ -7,7 +7,7 @@ import { traduireDans } from '@/lib/i18n'
 import { etiquetteDe } from '@/lib/heures-dates'
 import { adressePourEtape } from '@/lib/adresse-due'
 import { avecCanal } from '@/lib/canal-android'
-import { assistantesDe, type SlotQui, tenusCommeRdv } from '@/lib/equipe'
+import { assistantesDe, type SlotQui, tenusCommeRdv, refusTraduit } from '@/lib/equipe'
 import { creneauxFusionnes, jugerDeplacement, personnesDuRdv, selonChoix } from '@/lib/deplacement'
 import { messageDecalage, prevenirDuDeplacement } from '@/lib/notif-deplacement'
 import { delaiModifDepasse, infosDelaiModif, messageDelaiModif, refusDelaiModif } from '@/lib/delai-modif'
@@ -295,7 +295,7 @@ export async function POST(
 
       if (!verdict.ok) {
         return NextResponse.json(
-          { error: 'creneau_indisponible', raison: verdict.raison, message: verdict.message },
+          { error: 'creneau_indisponible', raison: verdict.raison, message: (await refusTraduit(supabaseAdmin, rdv.pro_id as string, verdict)).message },
           { status: 409 },
         )
       }

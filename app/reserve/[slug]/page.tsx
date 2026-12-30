@@ -216,7 +216,7 @@ type PropayInfo = {
 // lisait « 20 € » pour 20 francs. Le symbole vient du paiement lui-même —
 // c'est le serveur qui l'annonce, à partir de la caisse de la pro.
 const fmtCentimes = (c: number, sym = '€') =>
-  `${(c / 100).toFixed(2).replace('.', ',').replace(',00', '')} ${sym}`
+  `${(c / 100).toFixed(2).replace(/\.00$/, '').replace('.', langueActuelle() === 'en' ? '.' : ',')} ${sym}`
 
 // LES COULEURS DE LA PAGE. Rose Glamia par défaut ; la couleur choisie par une
 // pro Ultra les remplace dès que sa vitrine est chargée (voir teinterPage, en
@@ -344,6 +344,7 @@ function formatDuree(min: number) {
   // en espagnol et en italien (24 oct. 2026).
   const langue = langueActuelle()
   if (langue === 'en') return `${h}h ${m}m`
+  if (langue === 'de') return `${h} Std. ${m} Min.`
   if (langue === 'es' || langue === 'it') return `${h}h ${m}min`
   return `${h}h${String(m).padStart(2, '0')}`
 }
@@ -589,7 +590,7 @@ function OffresSection({
               fontSize: 13, fontWeight: 600, color: PINK_TEXTE,
             }}
           >
-            Voir les {offres.length - 3} autres offres
+            {traduire('resa.autresOffres', { count: offres.length - 3 })}
           </button>
         )}
         {showAll && offres.length > 3 && (
@@ -929,7 +930,7 @@ export default function ReservationPage() {
         }}>
           <span style={{ flex: 1, fontSize: 15, color: '#2D2D2D', lineHeight: 1.3 }}>{c.libelle}</span>
           <span
-            aria-label={c.oui ? 'oui' : 'non'}
+            aria-label={c.oui ? traduire('resa.oui') : traduire('resa.non')}
             style={{
               width: 9, height: 9, borderRadius: 4.5, flex: 'none',
               background: c.oui ? '#4CAF6D' : '#D0736B',
@@ -1038,7 +1039,7 @@ export default function ReservationPage() {
             <button
               key={i}
               onClick={() => setAvisMontre(i)}
-              aria-label={`Avis ${i + 1}`}
+              aria-label={traduire('resa.avisNumero', { n: i + 1 })}
               style={{
                 width: i === avisMontre ? 16 : 5, height: 5, borderRadius: 3, border: 'none', padding: 0,
                 background: i === avisMontre ? GLAMIA_PINK : '#E7DBE3', cursor: 'pointer',
@@ -3844,7 +3845,7 @@ export default function ReservationPage() {
                       empêchait les lignes de s'additionner au total. */}
                   {estDansPack(t)
                     ? formatDuree(dureeDe(t) * (t.quantite ?? 1))
-                    : <>{t.prix_type === 'a_partir_de' ? `A partir de ${formatPrix(t.prix * (t.quantite ?? 1), pro?.devise)}` : (t.prix > 0 ? formatPrix(t.prix * (t.quantite ?? 1), pro?.devise) : '—')} · {formatDuree(dureeDe(t) * (t.quantite ?? 1))}</>}
+                    : <>{t.prix_type === 'a_partir_de' ? traduire('resa.aPartirDe', { prix: formatPrix(t.prix * (t.quantite ?? 1), pro?.devise) }) : (t.prix > 0 ? formatPrix(t.prix * (t.quantite ?? 1), pro?.devise) : '—')} · {formatDuree(dureeDe(t) * (t.quantite ?? 1))}</>}
                 </span>
               </div>
             ))}
@@ -4527,7 +4528,7 @@ export default function ReservationPage() {
                               {inspiDone === rdv.id ? (
                                 <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: '#059669', display: 'flex', alignItems: 'center', gap: 6 }}>
                                   <CheckCircle size={15} color="#059669" />
-                                  Inspirations envoyées ! {pro?.prenom || traduire('resa.taPraticienne')} a été prévenue 💅
+                                  {traduire('resa.inspiEnvoyees', { pro: pro?.prenom || traduire('resa.taPraticienne') })}
                                 </p>
                               ) : (
                                 <p style={{ margin: '0 0 10px', fontSize: 12.5, color: '#6b7280', lineHeight: 1.4 }}>
@@ -4541,7 +4542,7 @@ export default function ReservationPage() {
                                   <img
                                     key={`e${i}`}
                                     src={src}
-                                    alt={`Inspiration ${i + 1}`}
+                                    alt={traduire('resa.inspirationNumero', { n: i + 1 })}
                                     style={{ width: 64, height: 64, borderRadius: 10, objectFit: 'cover', border: '1.5px solid #e5e7eb', display: 'block', flexShrink: 0 }}
                                   />
                                 ))}
@@ -4602,7 +4603,7 @@ export default function ReservationPage() {
                                     opacity: inspiEnvoi ? 0.6 : 1,
                                   }}
                                 >
-                                  {inspiEnvoi ? 'Envoi en cours…' : `Valider ${inspiNouvelles.length > 1 ? `mes ${inspiNouvelles.length} photos` : 'ma photo'}`}
+                                  {inspiEnvoi ? traduire('resa.envoiEnCours') : traduire('resa.validerPhotos', { count: Math.max(1, inspiNouvelles.length) })}
                                 </button>
                               )}
                             </div>
@@ -4758,7 +4759,7 @@ export default function ReservationPage() {
                                         background: PINK, color: '#fff', fontSize: 14, fontWeight: 700,
                                         cursor: 'pointer', opacity: (modifSaving || modifSelection.length === 0) ? 0.5 : 1,
                                       }}>
-                                      {modifSaving ? 'Modification...' : traduire('resa.confirmerModification')}
+                                      {modifSaving ? traduire('resa.modificationEnCours') : traduire('resa.confirmerModification')}
                                     </button>
                                   </div>
                                 )
@@ -4772,8 +4773,7 @@ export default function ReservationPage() {
                               {modifPendingTechs && (
                                 <div style={{ background: '#FFF8E1', border: '1.5px solid #F5C27A', borderRadius: 12, padding: '10px 12px', marginBottom: 12 }}>
                                   <p style={{ margin: 0, fontSize: 12, color: '#92400E', lineHeight: 1.5 }}>
-                                    Vos nouvelles prestations durent plus longtemps ({formatDuree(modifPendingTechs.reduce((s, t) => s + t.duree, 0))})
-                                    et ne rentrent plus dans votre créneau actuel. Choisissez un nouvel horaire :
+                                    {traduire('resa.nouvellesPlusLongues', { duree: formatDuree(modifPendingTechs.reduce((s, t) => s + t.duree, 0)) })}
                                   </p>
                                 </div>
                               )}
@@ -4872,7 +4872,7 @@ export default function ReservationPage() {
                                     <p style={{ textAlign: 'center', color: PINK_TEXTE, fontSize: 14, fontWeight: 600 }}>{traduire('commun.chargement')}</p>
                                   ) : reprogSlots.filter(s => s.disponible).length === 0 ? (
                                     <p style={{ textAlign: 'center', color: '#6b7280', fontSize: 14 }}>
-                                      Aucun créneau de {formatDuree(rdv.duree)} disponible ce jour.
+                                      {traduire('resa.aucunCreneauCeJour', { duree: formatDuree(rdv.duree) })}
                                     </p>
                                   ) : (
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
@@ -4912,7 +4912,7 @@ export default function ReservationPage() {
                                     opacity: reprogSaving ? 0.7 : 1, transition: 'opacity 0.15s',
                                   }}
                                 >
-                                  {reprogSaving ? (modifPendingTechs ? 'Modification...' : 'Reprogrammation...') : `${modifPendingTechs ? traduire('resa.confirmerPourLe') : traduire('resa.reprogrammerAu')} ${formatDateLong(reprogDate)} à ${reprogHeure}`}
+                                  {reprogSaving ? (modifPendingTechs ? traduire('resa.modificationEnCours') : traduire('resa.reprogrammationEnCours')) : `${modifPendingTechs ? traduire('resa.confirmerPourLe') : traduire('resa.reprogrammerAu')} ${traduire('resa.momentRdv', { date: formatDateLong(reprogDate), heure: reprogHeure })}`}
                                 </button>
                               )}
                             </div>
@@ -4951,7 +4951,7 @@ export default function ReservationPage() {
                         )}
                         {fideliteFiche && fideliteFiche.cartes_completees > 0 && (
                           <p style={{ fontSize: 10.5, fontWeight: 700, color: PINK_TEXTE, background: '#fff', borderRadius: 10, padding: '2px 8px', margin: '6px 0 0', display: 'inline-block' }}>
-                            {fideliteFiche.cartes_completees} carte{fideliteFiche.cartes_completees > 1 ? 's' : ''} complétée{fideliteFiche.cartes_completees > 1 ? 's' : ''}
+                            {traduire('resa.cartesCompletees', { count: fideliteFiche.cartes_completees })}
                           </p>
                         )}
                       </>}
@@ -5129,7 +5129,7 @@ export default function ReservationPage() {
                                   {photosTech.length > 0 && (
                                     <img
                                       src={photosTech[0]}
-                                      alt={`${nomSoinAffiche(t.nom, s.nom)} — photo`}
+                                      alt={traduire('resa.photoDe', { soin: nomSoinAffiche(t.nom, s.nom) })}
                                       loading="lazy"
                                       onClick={e => { e.stopPropagation(); setPhotoOverlay({ photos: photosTech, index: 0 }) }}
                                       style={{ width: 52, height: 52, borderRadius: 12, objectFit: 'cover', cursor: 'zoom-in', flexShrink: 0, background: '#f3f4f6' }}
@@ -5178,7 +5178,7 @@ export default function ReservationPage() {
                                 {selected && t.quantifiable && (
                                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '8px 12px 2px 44px' }}>
                                     <span style={{ fontSize: 13, color: '#6b7280' }}>
-                                      Quantité · {formatPrix(t.prix * quantite, pro?.devise)} · {formatDuree(t.duree * quantite)}
+                                      {traduire('resa.quantite')} · {formatPrix(t.prix * quantite, pro?.devise)} · {formatDuree(t.duree * quantite)}
                                     </span>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: PINK_LIGHT, borderRadius: 10, padding: '2px 6px' }}>
                                       <button type="button" onClick={() => ajusterQuantite(t.nom, s.nom, -1)} disabled={quantite <= 1}
@@ -5321,8 +5321,7 @@ export default function ReservationPage() {
                 border: '1.5px solid #f0e0b8',
               }}>
                 <p style={{ fontSize: 14, color: '#8a6d3b', fontWeight: 600, margin: 0, lineHeight: 1.5 }}>
-                  Aucun créneau disponible dans les 3 prochains mois pour cette durée.
-                  Parcourez le calendrier ou contactez-la directement.
+                  {traduire('resa.aucunSous3Mois')}
                 </p>
               </div>
             )}
@@ -5484,7 +5483,7 @@ export default function ReservationPage() {
               <div style={{ display: 'flex', gap: 9, alignItems: 'flex-start', background: '#FEF3F2', border: '1px solid #FECDCA', borderRadius: 12, padding: '11px 13px', marginBottom: 16, textAlign: 'left' }}>
                 <AlertCircle size={17} color="#B42318" style={{ flexShrink: 0, marginTop: 1 }} />
                 <p style={{ margin: 0, color: '#B42318', fontSize: 13.5, lineHeight: 1.45 }}>
-                  Le créneau de {creneauPerdu} vient d&apos;être pris. Choisissez-en un autre.
+                  {traduire('resa.creneauPerdu', { quand: creneauPerdu })}
                 </p>
               </div>
             )}
@@ -5747,7 +5746,7 @@ export default function ReservationPage() {
                 <div key={i} style={{ position: 'relative', width: 88, height: 88, flexShrink: 0 }}>
                   <img
                     src={src}
-                    alt={`Inspiration ${i + 1}`}
+                    alt={traduire('resa.inspirationNumero', { n: i + 1 })}
                     style={{ width: 88, height: 88, borderRadius: 12, objectFit: 'cover', border: '1.5px solid #e5e7eb', display: 'block' }}
                   />
                   <button
@@ -6096,8 +6095,7 @@ export default function ReservationPage() {
                 <div>
                   <p style={{ margin: 0, fontSize: 14, fontWeight: 600, color: PINK_TEXTE }}>{refusCarte}</p>
                   <p style={{ margin: '4px 0 0', fontSize: 13, color: '#6b7280', lineHeight: 1.55 }}>
-                    Ton créneau est toujours réservé pour toi. Essaie une autre carte,
-                    ou reviens dans un moment.
+                    {traduire('resa.toujoursReserve')}
                   </p>
                 </div>
               </div>
@@ -6127,7 +6125,7 @@ export default function ReservationPage() {
               }}
             >
               {submitting
-                ? 'Enregistrement...'
+                ? traduire('resa.enregistrementEnCours')
                 : acompteActif && propay === null
                   ? traduire('resa.unInstant')
                   : propay?.actif && propay.mollie
@@ -6171,7 +6169,7 @@ export default function ReservationPage() {
                     <span style={{ fontSize: 11, color: '#9ca3af' }}>{nomSpecialiteAffiche(t.categorie, pro?.categorie_autre_nom)}</span>
                   </div>
                   <span style={{ fontSize: 12, color: '#6b7280', marginLeft: 8, whiteSpace: 'nowrap', flexShrink: 0 }}>
-                    {t.prix_type === 'a_partir_de' ? `A partir de ${formatPrix(t.prix * (t.quantite ?? 1), pro?.devise)}` : (t.prix > 0 ? formatPrix(t.prix * (t.quantite ?? 1), pro?.devise) : '—')} · {formatDuree(dureeDe(t) * (t.quantite ?? 1))}
+                    {t.prix_type === 'a_partir_de' ? traduire('resa.aPartirDe', { prix: formatPrix(t.prix * (t.quantite ?? 1), pro?.devise) }) : (t.prix > 0 ? formatPrix(t.prix * (t.quantite ?? 1), pro?.devise) : '—')} · {formatDuree(dureeDe(t) * (t.quantite ?? 1))}
                   </span>
                 </div>
               ))}

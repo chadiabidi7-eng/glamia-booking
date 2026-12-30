@@ -11,12 +11,12 @@
 import { useEffect, useState } from 'react'
 import { AlertCircle, Calendar, CheckCircle, Clock, CreditCard } from 'lucide-react'
 import FleurPaiement, { APRES_COCHE } from './FleurPaiement'
-import { traduire } from '@/lib/i18n'
+import { langueActuelle, traduire } from '@/lib/i18n'
 
 type Recap = { type?: string; date: string | null; heure: string | null; prestations: string | null; acompte: number; frais: number; total: number; devise: string }
 type Etat = { etat: 'attente' | 'confirme' | 'echec' | 'refuse'; recap?: Recap }
 
-const euros = (c: number) => `${(c / 100).toFixed(2).replace('.', ',').replace(',00', '')} €`
+const euros = (c: number) => `${(c / 100).toFixed(2).replace(/\.00$/, '').replace('.', langueActuelle() === 'en' ? '.' : ',')} €`
 // Au-delà, Mollie n'a toujours pas tranché : on cesse d'attendre devant l'écran.
 const ESSAIS_MAX = 45
 

@@ -1,5 +1,35 @@
 {
   "resa": {
+    "oui": "ja",
+    "non": "nein",
+    "photoDe": "%{soin} — Foto",
+    "momentRdv": "%{date} um %{heure}",
+    "modificationEnCours": "Wird geändert…",
+    "reprogrammationEnCours": "Wird verschoben…",
+    "avisNumero": "Bewertung %{n}",
+    "inspirationNumero": "Inspiration %{n}",
+    "nbEtoiles": {
+      "one": "%{count} Stern",
+      "other": "%{count} Sterne"
+    },
+    "validerPhotos": {
+      "one": "Mein Foto bestätigen",
+      "other": "Meine %{count} Fotos bestätigen"
+    },
+    "aucunSous3Mois": "In den nächsten 3 Monaten ist für diese Dauer kein Termin frei. Schau in den Kalender oder schreib ihr direkt.",
+    "creneauPerdu": "Der Termin um %{quand} wurde gerade vergeben. Wähle einen anderen.",
+    "inspiEnvoyees": "Inspirationen gesendet! %{pro} wurde benachrichtigt 💅",
+    "nouvellesPlusLongues": "Deine neuen Behandlungen dauern länger (%{duree}) und passen nicht mehr in deinen aktuellen Termin. Wähle eine neue Uhrzeit:",
+    "quantite": "Anzahl",
+    "toujoursReserve": "Dein Termin ist weiterhin für dich reserviert. Versuch es mit einer anderen Karte oder komm gleich noch einmal zurück.",
+    "autresOffres": {
+      "one": "Das andere Angebot ansehen",
+      "other": "Die anderen %{count} Angebote ansehen"
+    },
+    "cartesCompletees": {
+      "one": "1 Karte vollständig",
+      "other": "%{count} Karten vollständig"
+    },
     "avisDeMesClientes": "Bewertungen meiner Kundinnen",
     "bioDe": "Die Bio von",
     "lesSoins": "Die Behandlungen",
@@ -410,6 +440,7 @@
     "dejaEnvoye": "Bereits gesendet"
   },
   "stripe": {
+    "siRienNeSePasse": "Falls nichts passiert,",
     "reprise": "Verbindung fortsetzen",
     "repriseDetail": "Der Link ist abgelaufen. Öffne wieder den Bereich „Anzahlungen & Zahlungen“",
     "repriseDetail2": "in Glamia, um dort weiterzumachen, wo du aufgehört hast.",

@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
-import { traduire } from '@/lib/i18n'
+import { poserLangueSansPro, traduire } from '@/lib/i18n'
 
 const APP_STORE_URL = 'https://apps.apple.com/app/id6760552102'
 
@@ -19,7 +19,12 @@ const DESTINATIONS: Record<string, string> = {
 export default function OuvrirApp() {
   const params = useParams<{ dest: string }>()
 
+  // Aucune pro connue ici : on suit la langue du téléphone.
+  const [, redessiner] = useState(false)
+
   useEffect(() => {
+    poserLangueSansPro()
+    redessiner(true)
     const dest = DESTINATIONS[params.dest ?? ''] ?? ''
     window.location.href = `glamia://${dest}`
     const t = setTimeout(() => {
@@ -38,7 +43,7 @@ export default function OuvrirApp() {
       <img src="/icon.png" alt="Glamia" width={72} height={72} style={{ borderRadius: 20 }} />
       <p style={{ fontSize: 16, fontWeight: 700, color: '#1f2937', margin: 0 }}>{traduire('stripe.ouvertureGlamia')}</p>
       <p style={{ fontSize: 13, color: '#9ca3af', margin: 0, textAlign: 'center' }}>
-        Si rien ne se passe,{' '}
+        {traduire('stripe.siRienNeSePasse')}{' '}
         <a href={APP_STORE_URL} style={{ color: '#C2779E', fontWeight: 600 }}>{traduire('stripe.telechargerApp')}</a>.
       </p>
     </main>

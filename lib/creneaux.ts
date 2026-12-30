@@ -1,4 +1,4 @@
-import { traduire } from '@/lib/i18n'
+import { traduireDans } from '@/lib/i18n'
 // ─────────────────────────────────────────────────────────────────────────────
 // Le calcul des créneaux, en un seul endroit.
 //
@@ -363,6 +363,22 @@ export function generateSlots(
   return slots
 }
 
+const CLE_REFUS: Record<string, string> = {
+  jour_bloque: 'creneaux.jourIndisponible', jour_ferme: 'creneaux.jourFerme',
+  hors_grille: 'creneaux.creneauRetire', occupe: 'creneaux.creneauPris',
+}
+
+/**
+ * La phrase d'un refus, dans la langue de la pro (30 déc. 2026).
+ *
+ * Le juge tourne sur le serveur, qui n'a pas de langue en cours : ces phrases,
+ * pourtant traduites, partaient toujours en français. Toute route qui renvoie
+ * un refus à une cliente passe par `refusTraduit` (lib/equipe.ts).
+ */
+export function messageRefus(raison: string, langue?: string | null): string {
+  return CLE_REFUS[raison] ? traduireDans(langue, CLE_REFUS[raison]) : ''
+}
+
 /**
  * Un créneau précis est-il réservable ? Répond en NOMMANT la cause du refus,
  * parce qu'une cliente devant « ce créneau n'est plus disponible » sans raison
@@ -389,10 +405,10 @@ export function creneauReservable(args: {
   const { date, heure, duree, horaires, rdvExistants, bloques = [], horairesSpec, planningVar, fuseau, aLaSuite, preparation, delai, joursDifferents } = args
 
   if (isDayBlocked(date, bloques)) {
-    return { ok: false, raison: 'jour_bloque', message: traduire('creneaux.jourIndisponible') }
+    return { ok: false, raison: 'jour_bloque', message: messageRefus('jour_bloque') }
   }
   if (!isDayWorking(date, horaires, horairesSpec, planningVar, joursDifferents)) {
-    return { ok: false, raison: 'jour_ferme', message: traduire('creneaux.jourFerme') }
+    return { ok: false, raison: 'jour_ferme', message: messageRefus('jour_ferme') }
   }
 
   const slots = generateSlots(date, duree, horaires, rdvExistants, bloques, horairesSpec, planningVar, fuseau, aLaSuite, preparation, delai, joursDifferents)
@@ -400,10 +416,10 @@ export function creneauReservable(args: {
 
   // Absent de la grille : hors horaires, trop proche, ou durée qui déborde.
   if (!slot) {
-    return { ok: false, raison: 'hors_grille', message: traduire('creneaux.creneauRetire') }
+    return { ok: false, raison: 'hors_grille', message: messageRefus('hors_grille') }
   }
   if (!slot.disponible) {
-    return { ok: false, raison: 'occupe', message: traduire('creneaux.creneauPris') }
+    return { ok: false, raison: 'occupe', message: messageRefus('occupe') }
   }
   return { ok: true }
 }
@@ -417,5 +433,5 @@ export function autreRdvSurLHeure(heure: string, duree: number, existants: { heu
     const d = rh * 60 + rm
     return debut < d + r.duree && fin > d
   })
-  return pris ? { ok: false, raison: 'occupe', message: 'Ce créneau vient d’être pris.' } : { ok: true }
+  return pris ? { ok: false, raison: 'occupe', message: messageRefus('occupe') } : { ok: true }
 }

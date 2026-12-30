@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { generateSlots, minToTime, delaiEntreClientes, delaiDe, type Slot } from '@/lib/creneaux'
+import { generateSlots, minToTime, delaiEntreClientes, delaiDe, type Slot, messageRefus } from '@/lib/creneaux'
 import { aPro, formuleDe, CHAMPS_FORMULE } from '@/lib/formule'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -239,4 +239,10 @@ export async function dureeChezAssistante(
 export function avecPrenom(langue: string | null | undefined, prenom: string): string {
   const mot = langue === 'en' ? 'with' : langue === 'es' || langue === 'it' ? 'con' : 'avec'
   return `${mot} ${prenom}`
+}
+
+/** Un refus de créneau, sa phrase remise dans la langue de la pro. Une seule lecture, et seulement en cas de refus. */
+export async function refusTraduit<T extends { ok: false; raison: string; message: string }>(admin: SupabaseClient, proId: string, refus: T): Promise<T> {
+  const { data } = await admin.from('profiles').select('langue').eq('id', proId).maybeSingle()
+  return { ...refus, message: messageRefus(refus.raison, data?.langue as string | null | undefined) || refus.message }
 }
