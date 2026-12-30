@@ -16,12 +16,12 @@
       "one": "Confirmar mi foto",
       "other": "Confirmar mis %{count} fotos"
     },
-    "aucunSous3Mois": "No hay ninguna hora libre en los próximos 3 meses para esta duración. Mira el calendario o escríbele directamente.",
-    "creneauPerdu": "La hora de las %{quand} acaba de ocuparse. Elige otra.",
+    "aucunSous3Mois": "No hay ningún hueco libre en los próximos 3 meses para esta duración. Mira el calendario o escríbele directamente.",
+    "creneauPerdu": "El hueco de las %{quand} acaba de reservarse. Elige otro.",
     "inspiEnvoyees": "¡Inspiraciones enviadas! Hemos avisado a %{pro} 💅",
-    "nouvellesPlusLongues": "Tus nuevos servicios duran más (%{duree}) y ya no caben en tu hora actual. Elige una nueva hora:",
+    "nouvellesPlusLongues": "Tus nuevos servicios duran más (%{duree}) y ya no caben en tu cita actual. Elige una nueva hora:",
     "quantite": "Cantidad",
-    "toujoursReserve": "Tu hora sigue reservada para ti. Prueba con otra tarjeta o vuelve en un momento.",
+    "toujoursReserve": "Tu cita sigue reservada para ti. Prueba con otra tarjeta o vuelve en un momento.",
     "autresOffres": {
       "one": "Ver la otra oferta",
       "other": "Ver las otras %{count} ofertas"
@@ -346,7 +346,7 @@
     "jourIndisponible": "Este día ya no está disponible. Elige otra fecha.",
     "jourFerme": "Este día ya no está abierto a reservas. Elige otra fecha.",
     "creneauRetire": "Este hueco ya no se ofrece. Elige otro.",
-    "creneauPris": "Este hueco lo acaban de coger 😔 Elige otro."
+    "creneauPris": "Este hueco acaba de reservarse 😔 Elige otro."
   },
   "meta": {
     "reserveDescription": "Reserva tu cita de belleza en línea",
