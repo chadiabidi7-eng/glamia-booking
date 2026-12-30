@@ -17,6 +17,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { nomSoinAffiche } from '@/lib/catalogue-affiche'
+import { ecrirePrix, symboleDevise, decimale } from '@/lib/devise';
 import { LigneGlamia } from '@/components/LienGlamia'
 
 type Prestation = { nom: string; prix: number | null; duree: number | null; aPartir: boolean }
@@ -86,7 +87,8 @@ export default function FicheServeur({ slug, nom, langue, metiers, ville, pays, 
   const M = MOTS[L]
   const liste = prestations(catalogue, langue)
   const monnaie = (devise || 'EUR').toUpperCase()
-  const format = new Intl.NumberFormat(L === 'en' ? 'en-GB' : L === 'es' ? 'es-ES' : L === 'it' ? 'it-IT' : L === 'de' ? 'de-DE' : L === 'pt' ? 'pt-PT' : 'fr-FR', { style: 'currency', currency: monnaie, maximumFractionDigits: 2 })
+  // Le prix comme dans le pays de la pro (jamais selon la langue).
+  const paysPrix = (pays ?? '').toUpperCase()
   const url = `https://booking.glamia.pro/reserve/${slug}`
 
   // Les données structurées : un salon de beauté, sa ville, sa note, ses prestations.
@@ -159,7 +161,7 @@ export default function FicheServeur({ slug, nom, langue, metiers, ville, pays, 
       <p style={{ margin: '10px 0 0' }}>
         {metiers ? `${nom} : ${L === 'en' || L === 'de' ? metiers : metiers.toLowerCase()}${ville ? ` ${M.a} ${ville}` : ''}. ` : ''}{M.intro}
       </p>
-      {note && <p style={{ margin: '6px 0 0' }}>★ {note.note.toFixed(1).replace('.', L === 'en' ? '.' : ',')} · {note.nombre} {M.avis}</p>}
+      {note && <p style={{ margin: '6px 0 0' }}>★ {decimale(note.note.toFixed(1), paysPrix)} · {note.nombre} {M.avis}</p>}
       {bio && <p style={{ margin: '12px 0 0', whiteSpace: 'pre-line' }}>{bio}</p>}
       {liste.length > 0 && (
         <>
@@ -171,7 +173,7 @@ export default function FicheServeur({ slug, nom, langue, metiers, ville, pays, 
                 {(p.duree != null || p.prix != null) && ' — '}
                 {p.duree != null && `${p.duree} ${M.min}`}
                 {p.duree != null && p.prix != null && ' · '}
-                {p.prix != null && `${p.aPartir ? `${M.aPartir} ` : ''}${format.format(p.prix)}`}
+                {p.prix != null && `${p.aPartir ? `${M.aPartir} ` : ''}${ecrirePrix(p.prix, symboleDevise(monnaie), false, paysPrix)}`}
               </li>
             ))}
           </ul>

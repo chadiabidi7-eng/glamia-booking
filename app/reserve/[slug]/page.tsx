@@ -14,7 +14,7 @@ import PiedProGlamia from '@/components/PiedProGlamia'
 import { EncartGlamia, LigneGlamia } from '@/components/LienGlamia'
 import { libelleCategorie } from '@/lib/categorie-autre'
 import { nomSoinAffiche, nomSpecialiteAffiche, soinsAffiches } from '@/lib/catalogue-affiche'
-import { ecrirePrix, formatPrix, symboleDevise } from '@/lib/devise';
+import { pourcent, ecrirePrix, formatPrix, symboleDevise } from '@/lib/devise';
 import { conditionsAffichees, quandLAdresse } from '@/lib/vitrine';
 import Vitrine, { EnTeteVitrine, TexteReplie } from '@/components/reserve/Vitrine';
 import CarteFidelite from '@/components/reserve/CarteFidelite';
@@ -1657,10 +1657,10 @@ export default function ReservationPage() {
   const majorationDuJour = regleDuJour?.pourcentage ?? 0
   // La raison, dite avec le montant : « Ce jour férié », « Le dimanche », « Sur cette période ».
   const phraseMajorationDuJour = !regleDuJour ? '' : regleDuJour.type === 'ferie'
-    ? traduire('majoration.ceJourFerie', { pct: majorationDuJour })
+    ? traduire('majoration.ceJourFerie', { pct: pourcent(majorationDuJour) })
     : regleDuJour.type === 'jours'
-      ? traduire('majoration.leJour', { pct: majorationDuJour, jour: new Date(`${date}T12:00:00Z`).toLocaleDateString(etiquette(), { weekday: 'long', timeZone: 'UTC' }) })
-      : traduire('majoration.cettePeriode', { pct: majorationDuJour })
+      ? traduire('majoration.leJour', { pct: pourcent(majorationDuJour), jour: new Date(`${date}T12:00:00Z`).toLocaleDateString(etiquette(), { weekday: 'long', timeZone: 'UTC' }) })
+      : traduire('majoration.cettePeriode', { pct: pourcent(majorationDuJour) })
   const libelleMajoration = (r: RegleResolue) =>
     r.type === 'apres' ? traduire('majoration.apresH', { heure: formatHeure(r.heure) })
       : r.type === 'avant' ? traduire('majoration.avantH', { heure: formatHeure(r.heure) })
@@ -3871,7 +3871,7 @@ export default function ReservationPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 0', borderBottom: '1px solid #f3f4f6' }}>
                 <span style={{ background: PINK, color: '#fff', borderRadius: 4, fontSize: 9, fontWeight: 700, padding: '1px 5px' }}>{traduire('resa.fidelite')}</span>
                 <span style={{ fontSize: 13, color: PINK_TEXTE, fontWeight: 600 }}>
-                  {recompenseFidelite.type === 'gratuit' ? traduire('resa.offert') : recompenseFidelite.type === 'euros' ? `-${formatPrix(recompenseFidelite.valeur, pro?.devise)}` : `-${recompenseFidelite.valeur}%`}
+                  {recompenseFidelite.type === 'gratuit' ? traduire('resa.offert') : recompenseFidelite.type === 'euros' ? `-${formatPrix(recompenseFidelite.valeur, pro?.devise)}` : `-${pourcent(recompenseFidelite.valeur)}`}
                 </span>
               </div>
             )}
@@ -3880,7 +3880,7 @@ export default function ReservationPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 0', borderBottom: '1px solid #f3f4f6' }}>
                 <span style={{ background: '#0E9E6E', color: '#fff', borderRadius: 4, fontSize: 9, fontWeight: 700, padding: '1px 5px' }}>{traduire('resa.reduction')}</span>
                 <span style={{ fontSize: 13, color: '#0E9E6E', fontWeight: 600 }}>
-                  {(recapFige ? recapFige.reduction : reductionCliente)!.type === 'euros' ? `-${formatPrix((recapFige ? recapFige.reduction : reductionCliente)!.valeur, pro?.devise)}` : `-${(recapFige ? recapFige.reduction : reductionCliente)!.valeur}%`}
+                  {(recapFige ? recapFige.reduction : reductionCliente)!.type === 'euros' ? `-${formatPrix((recapFige ? recapFige.reduction : reductionCliente)!.valeur, pro?.devise)}` : `-${pourcent((recapFige ? recapFige.reduction : reductionCliente)!.valeur)}`}
                 </span>
               </div>
             )}
@@ -4379,7 +4379,7 @@ export default function ReservationPage() {
                     <p style={{ margin: 0, fontSize: 14, color: '#1f2937', lineHeight: 1.5 }}>
                       {traduire('resa.reductionPersonnelle', {
                         pro: pro.pseudo || `${pro.prenom} ${pro.nom}`,
-                        valeur: reductionCliente.type === 'euros' ? `−${formatPrix(reductionCliente.valeur, pro?.devise)}` : `−${reductionCliente.valeur}${langueActuelle() === 'en' ? '%' : ' %'}`,
+                        valeur: reductionCliente.type === 'euros' ? `−${formatPrix(reductionCliente.valeur, pro?.devise)}` : `−${pourcent(reductionCliente.valeur)}`,
                       })}
                       {reductionCliente.restants == null
                         ? traduire('resa.reductionTousRdv')
@@ -4929,7 +4929,7 @@ export default function ReservationPage() {
                 {/* Carte de fidélité — le visuel de l'app (3.0) */}
                 {fideliteConfig?.active && (() => {
                   const tampons = fideliteFiche?.tampons ?? 0
-                  const libelle = (p: { type: string; valeur: number }) => p.type === 'gratuit' ? traduire('resa.offert') : p.type === 'euros' ? `-${formatPrix(p.valeur, pro?.devise)}` : `-${p.valeur}%`
+                  const libelle = (p: { type: string; valeur: number }) => p.type === 'gratuit' ? traduire('resa.offert') : p.type === 'euros' ? `-${formatPrix(p.valeur, pro?.devise)}` : `-${pourcent(p.valeur)}`
                   const prochaine = fideliteFiche?.recompense_disponible ?? fideliteConfig.paliers.find(p => p.position === tampons + 1) ?? null
                   const prochainPalier = fideliteConfig.paliers.filter(p => p.position > tampons).sort((a, b) => a.position - b.position)[0]
                   const n = prochainPalier ? prochainPalier.position - tampons : 0
@@ -5012,7 +5012,7 @@ export default function ReservationPage() {
                     nbRonds={fideliteConfig.nb_ronds}
                     paliers={fideliteConfig.paliers}
                     tampons={0}
-                    libelle={p => p.type === 'gratuit' ? traduire('resa.offert') : p.type === 'euros' ? `-${formatPrix(p.valeur, pro?.devise)}` : `-${p.valeur}%`}
+                    libelle={p => p.type === 'gratuit' ? traduire('resa.offert') : p.type === 'euros' ? `-${formatPrix(p.valeur, pro?.devise)}` : `-${pourcent(p.valeur)}`}
                     pied={fideliteConfig.paliers.length > 0
                       ? <p style={{ fontSize: 12, color: '#6b7280', margin: 0 }}>{traduire('resa.fideliteDetail')}</p>
                       : undefined}
@@ -5608,7 +5608,7 @@ export default function ReservationPage() {
                         ni grandir la case — il flotte à sa droite. */}
                     <span style={{ position: 'relative' }}>
                       {s.heure}
-                      {(() => { const m = pourcentageDuCreneau(pro?.majorations, date, s.heure); return m > majorationDuJour ? <span style={{ position: 'absolute', left: '100%', top: -5, marginLeft: 2, fontSize: 9.5, fontWeight: 600, whiteSpace: 'nowrap', color: heure === s.heure ? 'rgba(255,255,255,0.85)' : '#9ca3af' }}>+{m}%</span> : null })()}
+                      {(() => { const m = pourcentageDuCreneau(pro?.majorations, date, s.heure); return m > majorationDuJour ? <span style={{ position: 'absolute', left: '100%', top: -5, marginLeft: 2, fontSize: 9.5, fontWeight: 600, whiteSpace: 'nowrap', color: heure === s.heure ? 'rgba(255,255,255,0.85)' : '#9ca3af' }}>+{pourcent(m)}</span> : null })()}
                     </span>
                     {/* ÉQUIPE : ce créneau, seule l'assistante peut le tenir. */}
                     {s.qui ? <span style={{ display: 'block', fontSize: 10.5, fontWeight: 700, color: heure === s.heure ? '#fff' : '#5E44B5', marginTop: 2 }}>{traduire('resa.avec', { prenom: prenomDe(s.qui) })}</span> : null}
@@ -5692,7 +5692,7 @@ export default function ReservationPage() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 0', borderBottom: '1px solid #f3f4f6' }}>
                         <span style={{ background: PINK, color: '#fff', borderRadius: 4, fontSize: 9, fontWeight: 700, padding: '1px 5px' }}>{traduire('resa.fidelite')}</span>
                         <span style={{ fontSize: 13, color: PINK_TEXTE, fontWeight: 600 }}>
-                          {recompenseFidelite.type === 'gratuit' ? traduire('resa.offert') : recompenseFidelite.type === 'euros' ? `-${formatPrix(recompenseFidelite.valeur, pro?.devise)}` : `-${recompenseFidelite.valeur}%`}
+                          {recompenseFidelite.type === 'gratuit' ? traduire('resa.offert') : recompenseFidelite.type === 'euros' ? `-${formatPrix(recompenseFidelite.valeur, pro?.devise)}` : `-${pourcent(recompenseFidelite.valeur)}`}
                         </span>
                       </div>
                     )}

@@ -30,7 +30,7 @@ export const dynamic = 'force-dynamic'
 async function lirePro(slug: string) {
   if (!/^[A-Za-z0-9_.-]{1,80}$/.test(slug)) return null
   const { data } = await supabaseServer.from('profiles')
-    .select('id, slug, pseudo, prenom, nom, photo_url, instagram, langue, ville, ville_affichee, page_couleur, pro_pay_actif, abonnement_actif, trial_ends_at')
+    .select('id, slug, pseudo, prenom, nom, photo_url, instagram, langue, pays, ville, ville_affichee, page_couleur, pro_pay_actif, abonnement_actif, trial_ends_at')
     .eq('slug', slug).order('created_at', { ascending: true }).limit(1)
   return (data?.[0] ?? null) as Record<string, unknown> | null
 }
@@ -71,6 +71,7 @@ export default async function PageCadeau({ params }: { params: Promise<{ slug: s
     <CadeauClient
       slug={String(p.slug)}
       langue={langueCadeau(p.langue)}
+      pays={typeof p.pays === 'string' ? p.pays : null}
       pro={{
         nom: String(p.pseudo || `${p.prenom ?? ''} ${p.nom ?? ''}`).trim() || 'Glamia',
         photo: typeof p.photo_url === 'string' && p.photo_url ? p.photo_url : null,

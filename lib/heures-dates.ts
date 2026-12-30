@@ -33,6 +33,9 @@ export function poserPays(pays: string | null | undefined) {
   paysDeLaPro = pays ?? undefined;
 }
 
+/** Le pays de la pro (« FR »), '' s'il n'est pas connu : c'est lui qui dit comment s'écrit un prix. */
+export const paysPro = (): string => (paysDeLaPro ?? '').toUpperCase();
+
 /**
  * L'étiquette de langue quand on la connaît SANS contexte de page.
  *

@@ -881,9 +881,9 @@
     "avantH": "Avant %{heure}",
     "jours": "Ce jour de la semaine",
     "periode": "Cette période",
-    "ceJourFerie": "Ce jour férié, une majoration de %{pct} % s’applique.",
-    "leJour": "Le %{jour}, une majoration de %{pct} % s’applique.",
-    "cettePeriode": "Sur cette période, une majoration de %{pct} % s’applique."
+    "ceJourFerie": "Ce jour férié, une majoration de %{pct} s’applique.",
+    "leJour": "Le %{jour}, une majoration de %{pct} s’applique.",
+    "cettePeriode": "Sur cette période, une majoration de %{pct} s’applique."
   },
   "parrainage": {
     "tonCode": "Ton code de parrainage",

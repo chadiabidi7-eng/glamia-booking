@@ -15,6 +15,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { CalendarDays, Check, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Copy, Download, Lock, Mail, PenLine, Search, Store } from 'lucide-react'
 import CarteVisuelle, { COULEURS_CARTE, DEGRADES, MiniCarte, imageCarte } from './CarteVisuelle'
 import { dateCadeau, remplir, sommeCadeau, TEXTES_CADEAU, type CouleurCarte, type LangueCadeau } from '@/lib/cadeau-textes'
+import { poserPays } from '@/lib/heures-dates'
 import { lisibleSurBlanc } from '@/lib/couleur-lisible'
 import { pale } from '@/lib/teinte'
 
@@ -78,8 +79,9 @@ function useLarge(): boolean {
   return large
 }
 
-export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, montants, serif }: {
+export default function CadeauClient({ slug, langue, pays, pro, couleurPage, ouverte, montants, serif }: {
   slug: string
+  pays: string | null
   langue: LangueCadeau
   pro: Pro
   couleurPage: string | null
@@ -87,6 +89,8 @@ export default function CadeauClient({ slug, langue, pro, couleurPage, ouverte, 
   montants: Montant[]
   serif: string
 }) {
+  // Les montants s'écrivent comme dans le pays de la pro.
+  poserPays(pays)
   const t = TEXTES_CADEAU[langue]
   const ACCENT = couleurPage || ROSE_GLAMIA
   const ACCENT_TEXTE = lisibleSurBlanc(ACCENT)

@@ -881,9 +881,9 @@
     "avantH": "Prima delle %{heure}",
     "jours": "Questo giorno della settimana",
     "periode": "Questo periodo",
-    "ceJourFerie": "In questo giorno festivo si applica una maggiorazione del %{pct}%.",
-    "leJour": "Il %{jour} si applica una maggiorazione del %{pct}%.",
-    "cettePeriode": "In questo periodo si applica una maggiorazione del %{pct}%."
+    "ceJourFerie": "In questo giorno festivo si applica una maggiorazione del %{pct}.",
+    "leJour": "Il %{jour} si applica una maggiorazione del %{pct}.",
+    "cettePeriode": "In questo periodo si applica una maggiorazione del %{pct}."
   },
   "parrainage": {
     "tonCode": "Il tuo codice amica",

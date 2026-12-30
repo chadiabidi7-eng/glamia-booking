@@ -9,6 +9,8 @@
 // jamais le nom de Glamia à côté d'un montant de frais.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { ecrirePrix } from '@/lib/devise'
+
 export const LANGUES_CADEAU = ['fr', 'en', 'es', 'it', 'de', 'pt'] as const
 export type LangueCadeau = typeof LANGUES_CADEAU[number]
 export const langueCadeau = (l: unknown): LangueCadeau =>
@@ -592,11 +594,8 @@ export function remplir(modele: string, v: Record<string, string | number>): str
 const LOCALE: Record<LangueCadeau, string> = { fr: 'fr-FR', en: 'en-IE', es: 'es-ES', it: 'it-IT', de: 'de-DE', pt: 'pt-PT' }
 
 /** « 80 € » pour un entier, « 83,00 € » avec centimes. */
-export function sommeCadeau(centimes: number, langue: LangueCadeau, centimesToujours = false): string {
-  const entier = centimes % 100 === 0
-  const d = centimesToujours || !entier ? 2 : 0
-  return new Intl.NumberFormat(LOCALE[langue], { style: 'currency', currency: 'EUR', minimumFractionDigits: d, maximumFractionDigits: d })
-    .format(centimes / 100).replace(/[  ]/g, ' ')
+export function sommeCadeau(centimes: number, _langue: LangueCadeau, centimesToujours = false): string {
+  return ecrirePrix(centimes / 100, '€', centimesToujours)
 }
 
 export function dateCadeau(instant: Date | string, langue: LangueCadeau): string {

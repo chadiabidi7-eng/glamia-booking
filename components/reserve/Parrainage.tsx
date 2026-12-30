@@ -2,8 +2,8 @@
 
 import { useState } from 'react'
 import { Check, HeartHandshake, Send } from 'lucide-react'
-import { langueActuelle, traduire } from '@/lib/i18n'
-import { ecrirePrix } from '@/lib/devise'
+import { traduire } from '@/lib/i18n'
+import { pourcent, ecrirePrix } from '@/lib/devise'
 import { natureDuCode } from '@/lib/carte-cadeau-resa'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -21,7 +21,7 @@ import { natureDuCode } from '@/lib/carte-cadeau-resa'
 export type Gain = { type: 'pourcentage' | 'euros' | 'gratuit' | 'tampon'; valeur: number }
 
 export function texteGain(g: Gain, sym: string, pourElle = false): string {
-  if (g.type === 'pourcentage') return langueActuelle() === 'en' ? `−${g.valeur}%` : `−${g.valeur} %`
+  if (g.type === 'pourcentage') return `−${pourcent(g.valeur)}`
   if (g.type === 'euros') return `${pourElle ? '' : '−'}${ecrirePrix(g.valeur, sym)}`
   if (g.type === 'tampon') return traduire('parrainage.tamponOffert')
   return traduire('parrainage.soinOffert')

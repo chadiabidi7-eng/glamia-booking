@@ -881,9 +881,9 @@
     "avantH": "Vor %{heure}",
     "jours": "Dieser Wochentag",
     "periode": "Dieser Zeitraum",
-    "ceJourFerie": "An diesem Feiertag gilt ein Aufschlag von %{pct} %.",
-    "leJour": "Am %{jour} gilt ein Aufschlag von %{pct} %.",
-    "cettePeriode": "In diesem Zeitraum gilt ein Aufschlag von %{pct} %."
+    "ceJourFerie": "An diesem Feiertag gilt ein Aufschlag von %{pct}.",
+    "leJour": "Am %{jour} gilt ein Aufschlag von %{pct}.",
+    "cettePeriode": "In diesem Zeitraum gilt ein Aufschlag von %{pct}."
   },
   "parrainage": {
     "tonCode": "Dein Empfehlungscode",

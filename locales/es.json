@@ -884,9 +884,9 @@
     "avantH": "Antes de las %{heure}",
     "jours": "Este día de la semana",
     "periode": "Este periodo",
-    "ceJourFerie": "En este festivo se aplica un recargo del %{pct} %.",
-    "leJour": "Los %{jour} se aplica un recargo del %{pct} %.",
-    "cettePeriode": "En este periodo se aplica un recargo del %{pct} %."
+    "ceJourFerie": "En este festivo se aplica un recargo del %{pct}.",
+    "leJour": "Los %{jour} se aplica un recargo del %{pct}.",
+    "cettePeriode": "En este periodo se aplica un recargo del %{pct}."
   },
   "parrainage": {
     "tonCode": "Tu código de recomendación",

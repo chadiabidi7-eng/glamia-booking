@@ -881,9 +881,9 @@
     "avantH": "Antes das %{heure}",
     "jours": "Este dia da semana",
     "periode": "Este período",
-    "ceJourFerie": "Neste feriado, aplica-se um acréscimo de %{pct} %.",
-    "leJour": "Neste dia da semana (%{jour}), aplica-se um acréscimo de %{pct} %.",
-    "cettePeriode": "Neste período, aplica-se um acréscimo de %{pct} %."
+    "ceJourFerie": "Neste feriado, aplica-se um acréscimo de %{pct}.",
+    "leJour": "Neste dia da semana (%{jour}), aplica-se um acréscimo de %{pct}.",
+    "cettePeriode": "Neste período, aplica-se um acréscimo de %{pct}."
   },
   "parrainage": {
     "tonCode": "O teu código de recomendação",
