@@ -66,7 +66,7 @@ const fr: TextesContenu = (() => {
   const lieu = (c: Calcul) => (c.ici ? aVille(c.ville) : presDe(c.ville))
   const pros = (n: number) => TEXTES.fr.pros(n)
   const des = (c: Calcul) => (c.n === 1 ? 'de la pro' : `des ${c.n} pros`)
-  const reserver = 'En ligne, sur Glamia. Tu choisis ta pro, ta prestation et ton créneau, puis tu réserves en quelques secondes.'
+  const reserver = 'En ligne, sur Glamia. Vous choisissez votre pro, votre prestation et votre créneau, puis vous réservez en quelques secondes.'
   const dispo = (c: Calcul): FAQ => {
     const p = c.dispo.premiere
     if (!p) return []
@@ -84,10 +84,10 @@ const fr: TextesContenu = (() => {
         c.proches > 0 && `${c.proches === 1 ? '1 autre pro est' : `${c.proches} autres pros sont`} tout près, à moins de 10 km.`,
         c.prix && `Les prix commencent à ${c.prix}.`,
         c.note && `Note moyenne : ${c.note.moy}/5 sur ${c.note.nb} avis.`,
-        'Tu réserves en ligne, en quelques secondes.',
+        'Vous réservez en ligne, en quelques secondes.',
       )
-      const p2 = m ? `${MOTS_FR[m]} ${lieu(c)} : compare les prix et les disponibilités, puis choisis ta pro.`
-        : c.metiers.length ? `${cap(c.metiers.slice(0, 4).map(l => nomMetier(c, l.m)).join(', '))} ${lieu(c)} : compare les prix et les disponibilités, puis choisis ta pro.` : ''
+      const p2 = m ? `${MOTS_FR[m]} ${lieu(c)} : comparez les prix et les disponibilités, puis choisissez votre pro.`
+        : c.metiers.length ? `${cap(c.metiers.slice(0, 4).map(l => nomMetier(c, l.m)).join(', '))} ${lieu(c)} : comparez les prix et les disponibilités, puis choisissez votre pro.` : ''
       return [p1, p2].filter(Boolean)
     },
     faq: c => {
@@ -121,7 +121,7 @@ const fr: TextesContenu = (() => {
     seoDescription: (c, v, metiers) => {
       const ou = c.ici ? aVille(v) : presDe(v)
       const tete = c.metier ? `${MOTS_FR[c.metier]} ${ou}` : `Pros beauté ${ou}${metiers ? ` : ${metiers.toLowerCase()}` : ''}`
-      return `${tete}. ${cap(pros(c.n))}${c.prix ? `, dès ${c.prix}` : ''}. Compare les disponibilités${c.note ? ' et les avis' : ''}, puis réserve en ligne en quelques secondes.`
+      return `${tete}. ${cap(pros(c.n))}${c.prix ? `, dès ${c.prix}` : ''}. Comparez les disponibilités${c.note ? ' et les avis' : ''}, puis réservez en ligne en quelques secondes.`
     },
   }
 })()

@@ -11,7 +11,7 @@ import type { Langue } from '@/lib/beaute-textes'
 // ─────────────────────────────────────────────────────────────────────────────
 
 const META: Record<Langue, { title: string; description: string }> = {
-  fr: { title: 'Glamia — Trouve ta pro beauté', description: 'Les professionnelles de la beauté près de chez toi. Réserve en ligne en quelques secondes.' },
+  fr: { title: 'Glamia — Trouvez votre pro beauté', description: 'Les professionnelles de la beauté près de chez vous. Réservez en ligne en quelques secondes.' },
   en: { title: 'Glamia — Find your beauty pro', description: 'Beauty professionals near you. Book online in seconds.' },
   es: { title: 'Glamia — Encuentra a tu profesional de belleza', description: 'Las profesionales de la belleza cerca de ti. Reserva online en unos segundos.' },
   it: { title: 'Glamia — Trova la tua professionista beauty', description: 'Le professioniste della bellezza vicino a te. Prenota online in pochi secondi.' },
