@@ -1,5 +1,19 @@
 {
   "resa": {
+    "aucunSous3Mois": "Nessun orario libero nei prossimi 3 mesi per questa durata. Scorri il calendario o contattala direttamente.",
+    "creneauPerdu": "L'orario delle %{quand} è appena stato preso. Scegline un altro.",
+    "inspiEnvoyees": "Ispirazioni inviate! %{pro} è stata avvisata 💅",
+    "nouvellesPlusLongues": "I nuovi servizi durano di più (%{duree}) e non rientrano più nel tuo orario attuale. Scegli un nuovo orario:",
+    "quantite": "Quantità",
+    "toujoursReserve": "Il tuo orario è ancora riservato per te. Prova un'altra carta o torna tra un momento.",
+    "autresOffres": {
+      "one": "Vedi l'altra offerta",
+      "other": "Vedi le altre %{count} offerte"
+    },
+    "cartesCompletees": {
+      "one": "1 tessera completata",
+      "other": "%{count} tessere completate"
+    },
     "avisDeMesClientes": "Recensioni delle mie clienti",
     "bioDe": "La bio di",
     "lesSoins": "I servizi",

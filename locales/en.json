@@ -1,5 +1,19 @@
 {
   "resa": {
+    "aucunSous3Mois": "No slot available in the next 3 months for this duration. Browse the calendar or contact her directly.",
+    "creneauPerdu": "The %{quand} slot has just been taken. Choose another one.",
+    "inspiEnvoyees": "Inspiration sent! %{pro} has been notified 💅",
+    "nouvellesPlusLongues": "Your new services take longer (%{duree}) and no longer fit your current slot. Choose a new time:",
+    "quantite": "Quantity",
+    "toujoursReserve": "Your slot is still held for you. Try another card, or come back in a moment.",
+    "autresOffres": {
+      "one": "See the other offer",
+      "other": "See the %{count} other offers"
+    },
+    "cartesCompletees": {
+      "one": "1 card completed",
+      "other": "%{count} cards completed"
+    },
     "avisDeMesClientes": "My clients’ reviews",
     "bioDe": "About",
     "lesSoins": "Services",

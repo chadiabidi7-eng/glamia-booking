@@ -589,7 +589,7 @@ function OffresSection({
               fontSize: 13, fontWeight: 600, color: PINK_TEXTE,
             }}
           >
-            Voir les {offres.length - 3} autres offres
+            {traduire('resa.autresOffres', { count: offres.length - 3 })}
           </button>
         )}
         {showAll && offres.length > 3 && (
@@ -4527,7 +4527,7 @@ export default function ReservationPage() {
                               {inspiDone === rdv.id ? (
                                 <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: '#059669', display: 'flex', alignItems: 'center', gap: 6 }}>
                                   <CheckCircle size={15} color="#059669" />
-                                  Inspirations envoyées ! {pro?.prenom || traduire('resa.taPraticienne')} a été prévenue 💅
+                                  {traduire('resa.inspiEnvoyees', { pro: pro?.prenom || traduire('resa.taPraticienne') })}
                                 </p>
                               ) : (
                                 <p style={{ margin: '0 0 10px', fontSize: 12.5, color: '#6b7280', lineHeight: 1.4 }}>
@@ -4772,8 +4772,7 @@ export default function ReservationPage() {
                               {modifPendingTechs && (
                                 <div style={{ background: '#FFF8E1', border: '1.5px solid #F5C27A', borderRadius: 12, padding: '10px 12px', marginBottom: 12 }}>
                                   <p style={{ margin: 0, fontSize: 12, color: '#92400E', lineHeight: 1.5 }}>
-                                    Vos nouvelles prestations durent plus longtemps ({formatDuree(modifPendingTechs.reduce((s, t) => s + t.duree, 0))})
-                                    et ne rentrent plus dans votre créneau actuel. Choisissez un nouvel horaire :
+                                    {traduire('resa.nouvellesPlusLongues', { duree: formatDuree(modifPendingTechs.reduce((s, t) => s + t.duree, 0)) })}
                                   </p>
                                 </div>
                               )}
@@ -4872,7 +4871,7 @@ export default function ReservationPage() {
                                     <p style={{ textAlign: 'center', color: PINK_TEXTE, fontSize: 14, fontWeight: 600 }}>{traduire('commun.chargement')}</p>
                                   ) : reprogSlots.filter(s => s.disponible).length === 0 ? (
                                     <p style={{ textAlign: 'center', color: '#6b7280', fontSize: 14 }}>
-                                      Aucun créneau de {formatDuree(rdv.duree)} disponible ce jour.
+                                      {traduire('resa.aucunCreneauCeJour', { duree: formatDuree(rdv.duree) })}
                                     </p>
                                   ) : (
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
@@ -4951,7 +4950,7 @@ export default function ReservationPage() {
                         )}
                         {fideliteFiche && fideliteFiche.cartes_completees > 0 && (
                           <p style={{ fontSize: 10.5, fontWeight: 700, color: PINK_TEXTE, background: '#fff', borderRadius: 10, padding: '2px 8px', margin: '6px 0 0', display: 'inline-block' }}>
-                            {fideliteFiche.cartes_completees} carte{fideliteFiche.cartes_completees > 1 ? 's' : ''} complétée{fideliteFiche.cartes_completees > 1 ? 's' : ''}
+                            {traduire('resa.cartesCompletees', { count: fideliteFiche.cartes_completees })}
                           </p>
                         )}
                       </>}
@@ -5178,7 +5177,7 @@ export default function ReservationPage() {
                                 {selected && t.quantifiable && (
                                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '8px 12px 2px 44px' }}>
                                     <span style={{ fontSize: 13, color: '#6b7280' }}>
-                                      Quantité · {formatPrix(t.prix * quantite, pro?.devise)} · {formatDuree(t.duree * quantite)}
+                                      {traduire('resa.quantite')} · {formatPrix(t.prix * quantite, pro?.devise)} · {formatDuree(t.duree * quantite)}
                                     </span>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: PINK_LIGHT, borderRadius: 10, padding: '2px 6px' }}>
                                       <button type="button" onClick={() => ajusterQuantite(t.nom, s.nom, -1)} disabled={quantite <= 1}
@@ -5321,8 +5320,7 @@ export default function ReservationPage() {
                 border: '1.5px solid #f0e0b8',
               }}>
                 <p style={{ fontSize: 14, color: '#8a6d3b', fontWeight: 600, margin: 0, lineHeight: 1.5 }}>
-                  Aucun créneau disponible dans les 3 prochains mois pour cette durée.
-                  Parcourez le calendrier ou contactez-la directement.
+                  {traduire('resa.aucunSous3Mois')}
                 </p>
               </div>
             )}
@@ -5484,7 +5482,7 @@ export default function ReservationPage() {
               <div style={{ display: 'flex', gap: 9, alignItems: 'flex-start', background: '#FEF3F2', border: '1px solid #FECDCA', borderRadius: 12, padding: '11px 13px', marginBottom: 16, textAlign: 'left' }}>
                 <AlertCircle size={17} color="#B42318" style={{ flexShrink: 0, marginTop: 1 }} />
                 <p style={{ margin: 0, color: '#B42318', fontSize: 13.5, lineHeight: 1.45 }}>
-                  Le créneau de {creneauPerdu} vient d&apos;être pris. Choisissez-en un autre.
+                  {traduire('resa.creneauPerdu', { quand: creneauPerdu })}
                 </p>
               </div>
             )}
@@ -6096,8 +6094,7 @@ export default function ReservationPage() {
                 <div>
                   <p style={{ margin: 0, fontSize: 14, fontWeight: 600, color: PINK_TEXTE }}>{refusCarte}</p>
                   <p style={{ margin: '4px 0 0', fontSize: 13, color: '#6b7280', lineHeight: 1.55 }}>
-                    Ton créneau est toujours réservé pour toi. Essaie une autre carte,
-                    ou reviens dans un moment.
+                    {traduire('resa.toujoursReserve')}
                   </p>
                 </div>
               </div>
