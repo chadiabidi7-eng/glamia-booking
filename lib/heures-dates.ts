@@ -211,8 +211,9 @@ export function moisLongs(): string[] {
  * L'italien écrit « venerdì 23 ottobre » : seule la première lettre de la ligne
  * prend une capitale. Les autres langues gardent leur affichage, inchangé.
  */
-export const casseDate = (): 'capitalize' | 'none' => (langueActuelle() === 'it' || langueActuelle() === 'pt' ? 'none' : 'capitalize');
+export const casseDate = (): 'capitalize' | 'none' => (langueActuelle() === 'it' || langueActuelle() === 'pt' || langueActuelle() === 'es' ? 'none' : 'capitalize');
+// Espagnol (30 déc. 2026) : « jueves, 31 de diciembre » — « De » en capitale était une faute ; capitale de tête seulement, comme l'italien.
 // Portugais du Portugal : le jour s'écrit toujours en minuscule (« quarta-feira, 9 de dezembro »),
 // même en tête de ligne (relevé le 9 déc. 2026). La capitale de tête reste pour l'italien seul.
 export const premiereCapitale = (t: string) =>
-  (langueActuelle() === 'it' && t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+  ((langueActuelle() === 'it' || langueActuelle() === 'es') && t ? t.charAt(0).toUpperCase() + t.slice(1) : t);

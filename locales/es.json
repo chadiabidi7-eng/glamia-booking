@@ -45,13 +45,13 @@
     "avisImporte": "importada",
     "reglement": "Normas",
     "refusDefaut": "No puedo atenderte para esta petición.",
-    "ecrivezLui": "Escríbele y lo habláis directamente:",
-    "modifierReponses": "Modificar mis respuestas",
+    "ecrivezLui": "Escríbele para hablarlo directamente:",
+    "modifierReponses": "Editar mis respuestas",
     "repondreFormulaire": "Responder al formulario",
     "facultatif": " · opcional",
     "pageIntrouvable": "Página no encontrada",
     "pageIntrouvableDetail": "Este enlace de reserva no existe o se ha desactivado.",
-    "indisponible": "La reserva de citas en línea no está disponible por ahora.",
+    "indisponible": "La reserva de citas online no está disponible por ahora.",
     "contactez": "Contacta con",
     "surSesReseaux": "en sus redes sociales.",
     "rdvEnregistre": "Tu cita ha quedado registrada",
@@ -65,7 +65,7 @@
     "verifiezSpams": "Si no recibes el correo, mira en la carpeta de spam.",
     "aBientot": "¡Hasta pronto!",
     "signatureGlamia": "Glamia, la app de las independientes de la belleza",
-    "reservationEnLigne": "Reserva en línea",
+    "reservationEnLigne": "Reserva online",
     "bonjour": "¡Hola!",
     "entrezNumero": "Escribe tu número para empezar.",
     "telephone": "Teléfono",
@@ -77,7 +77,7 @@
     "vosRdv": "Tus próximas citas",
     "rdvReprogramme": "¡Cita cambiada de fecha!",
     "prestationsModifiees": "¡Servicios modificados!",
-    "modifierPrestations": "Modificar los servicios",
+    "modifierPrestations": "Editar los servicios",
     "prendre": "Reservar",
     "vosPrestations": "Tus servicios",
     "fermer": "✕ Cerrar",
@@ -115,9 +115,9 @@
     "recapitulatif": "Resumen",
     "tesInspirations": "Tus inspiraciones 💅",
     "unInstant": "Un momento…",
-    "regleeMaintenant": "Pagado ahora, no tienes que pagar nada en el momento.",
+    "regleeMaintenant": "Pagado ahora, no tienes que pagar nada en el salón.",
     "payeMaintenant": "Pagado ahora, se descuenta del precio de tu servicio.",
-    "fraisCouvrent": "Cubren el servicio de reserva en línea:",
+    "fraisCouvrent": "Cubren el servicio de reserva online:",
     "fraisRappels": "los recordatorios automáticos antes de tu cita",
     "fraisDecaler": "cambiar la fecha, modificar o cancelar tú misma, sin llamar",
     "fraisInspirations": "enviar tus fotos de inspiración a tu profesional",
@@ -129,7 +129,7 @@
     "proAccroche": "¿Tú también eres profesional de la belleza? 💅",
     "proRejoindre": "Únete a Glamia",
     "proPourLesPros": "Para profesionales",
-    "proBaseline": "Tu agenda, tus anticipos, tus recordatorios",
+    "proBaseline": "Tu agenda, tus prepagos, tus recordatorios",
     "proBadgeLigne1": "Consíguelo en el",
     "questionAuDessus": "Te espera una pregunta justo arriba",
     "lectureImpossible": "No se ha podido leer el archivo",
@@ -151,7 +151,7 @@
     "contacteeAvant": "¿Quieres que te contacten antes de tu cita?",
     "contacteeAvantPar": "¿Quieres que %{pro} te contacte antes de tu cita?",
     "tonPaiement": "tu pago",
-    "tonAcompte": "tu anticipo",
+    "tonAcompte": "tu prepago",
     "confirmerReservation": "Confirmar mi reserva",
     "repondsQuestion": "Responde a la pregunta de arriba",
     "glisserDefiler": "Desliza para ver · toca para cerrar",
@@ -160,9 +160,9 @@
     "retirerPhoto": "Quitar esta foto",
     "supprimerPhoto": "Eliminar esta foto",
     "photoPrestation": "Foto del servicio",
-    "cocheAcompte": "Marca la casilla de aceptación del anticipo antes de pagar.",
+    "cocheAcompte": "Marca la casilla de aceptación del prepago antes de pagar.",
     "cochePaiement": "Marca la casilla de aceptación del pago antes de pagar.",
-    "paiementInjoignable": "El pago no está disponible por un momento. Vuelve a intentarlo en un instante — tu hueco no se pierde.",
+    "paiementInjoignable": "El pago no está disponible temporalmente. Vuelve a intentarlo en un instante — tu hueco no se pierde.",
     "cocheEmpreinte": "Marca la casilla de autorización de retención en tarjeta antes de pagar.",
     "photosTransmises": {
       "one": "Tu foto de inspiración se ha enviado",
@@ -192,14 +192,14 @@
     "prendrePhoto": "Cámara",
     "annulTardEmpreinte": "Cancelas con menos de %{delai} h de antelación: se podrán cobrar %{somme} de tu tarjeta.",
     "annulTotEmpreinte": "Cancelas con más de %{delai} h: no se cobrará nada, tu retención queda liberada.",
-    "annulTardAcompte": "Cancelas con menos de %{delai} h de antelación: no se te devolverán tus %{somme}.",
-    "annulTotAcompte": "Cancelas con más de %{delai} h: se te devolverán tus %{somme}.",
+    "annulTardAcompte": "Cancelas con menos de %{delai} h de antelación: no se te reembolsarán tus %{somme}.",
+    "annulTotAcompte": "Cancelas con más de %{delai} h: se te reembolsarán tus %{somme}.",
     "confirmerAnnulation": "¿Cancelar tu cita del %{date} a las %{heure} (%{prestation})?%{avertissement}",
     "paiementAnnule": "Tu pago acaba de anularse.",
     "annulationImpossible": "No se ha podido cancelar esta cita.",
     "modificationImpossible": "No se ha podido modificar esta cita.",
     "troisDecalages": "Esta cita ya se ha cambiado de fecha 3 veces. Para otro cambio, habla directamente con tu profesional.",
-    "decalageTropTard": "Con menos de 24 h de antelación ya no se puede cambiar la fecha en línea. Habla directamente con tu profesional.",
+    "decalageTropTard": "Con menos de 24 h de antelación ya no se puede cambiar la fecha online. Habla directamente con tu profesional.",
     "delaiModifInstagram": "Menos de %{heures} h antes de tu cita: escribe a %{pro} por Instagram",
     "delaiModifDirect": "Menos de %{heures} h antes de tu cita: contacta directamente con %{pro}",
     "annulerRdv": "Cancelar",
@@ -211,7 +211,7 @@
       "one": "Una foto no se ha podido añadir. Prueba con otra imagen.",
       "other": "%{count} fotos no se han podido añadir. Prueba con otras imágenes."
     },
-    "cocheAcompteResa": "Marca la casilla de aceptación del anticipo para reservar.",
+    "cocheAcompteResa": "Marca la casilla de aceptación del prepago para reservar.",
     "cocheEmpreinteResa": "Marca la casilla de autorización de retención en tarjeta para reservar.",
     "tropDeResaPaye": "Demasiadas reservas desde este dispositivo en poco tiempo. Tu pago acaba de anularse — inténtalo dentro de una hora, o llama directamente a tu profesional.",
     "tropDeResa": "Demasiadas reservas desde este dispositivo en poco tiempo. Inténtalo dentro de una hora, o llama directamente a tu profesional.",
@@ -241,16 +241,16 @@
     "condEmpreinteTitre": "Cancelación gratuita hasta %{delai} h antes de la cita",
     "condEmpreinteSuite": " — pasado ese plazo, o si no acudes, se podrán cobrar %{total} (%{empreinte} de retención + %{frais} de gastos).",
     "condPaiementRembourse": "Pago reembolsado",
-    "condAcompteRembourse": "Anticipo reembolsado",
+    "condAcompteRembourse": "Prepago reembolsado",
     "condRembourseTitre": "%{quoi} al 100 % hasta %{delai} h antes de la cita",
-    "condRembourseSuite": " — ¿te cambian los planes? Cancela con más de %{delai} h y %{leTien} de %{somme} te vuelve íntegro (los gastos de reserva no se devuelven). Con menos de %{delai} h, tu profesional se queda con el importe.",
+    "condRembourseSuite": " — ¿te cambian los planes? Cancela con más de %{delai} h y %{leTien} de %{somme} se te reembolsa íntegro (los gastos de reserva no se reembolsan). Con menos de %{delai} h, tu profesional se queda con el importe.",
     "consentEmpreinte": "Autorizo el cobro de %{somme} si no acudo o si cancelo con menos de %{delai} h.",
     "consentPaiement": "Acepto pagar %{somme} ahora, importe que se conserva si no acudo o si cancelo con menos de %{delai} h.",
     "adresseALaReservation": "La dirección exacta se te comunicará en cuanto reserves.",
     "adresseALaConfirmation": "La dirección exacta se te comunicará al confirmar tu asistencia, la víspera.",
     "adressePorLaPro": "La dirección exacta te la enviará directamente tu profesional.",
     "blocPrestation": "Servicio",
-    "blocAcompte": "Anticipo",
+    "blocAcompte": "Prepago",
     "blocEmpreinte": "Retención en tarjeta",
     "rienDebiteAujourdhui": "Hoy no se cobra nada — solo si no acudes o si cancelas con menos de %{delai} h.",
     "prochaineDispo": "Próximo hueco el %{date} a las %{heure}",
@@ -259,7 +259,7 @@
       "other": "%{pro} tiene %{count} preguntas antes de fijar tu cita."
     },
     "etapeSur": "Paso %{n}/%{total} — %{nom}",
-    "ongletAccueil": "Bienvenida",
+    "ongletAccueil": "Inicio",
     "ongletAvis": "Reseñas",
     "ongletAdresse": "Dirección",
     "reponseOui": "Sí",
@@ -274,20 +274,20 @@
     "aPartirDe": "Desde %{prix}",
     "empreinteBancaire": "Retención en tarjeta",
     "prestationReglee": "Servicio pagado",
-    "acompteVerse": "Anticipo pagado",
+    "acompteVerse": "Prepago pagado",
     "deduitDuPrix": "Se descuenta del precio de tu servicio. Quedan %{reste} por pagar en el salón.",
     "aucunCreneauCeJour": "Ningún hueco de %{duree} disponible ese día.",
     "messageDe": "Mensaje de %{pro}",
     "vousAvezRepondu": "%{question} — has respondido «%{reponse}»",
     "exemplePrenom": "Lucía",
     "exempleNom": "García",
-    "ligneAcompte": "Anticipo",
+    "ligneAcompte": "Prepago",
     "ligneSolde": "Resto",
     "lignePrestation": "Servicio",
     "erreurConfirmation": "No se ha podido guardar tu reserva. No se te ha cobrado nada. Vuelve a intentarlo o escribe a tu profesional.",
     "nouvellesFermees": "%{pro} no acepta nuevas clientas por el momento 🌸",
     "suivreInsta": "Síguela en Instagram para enterarte",
-    "numeroIndisponible": "La reserva en línea no está disponible para este número. Puedes contactar directamente con tu profesional.",
+    "numeroIndisponible": "La reserva online no está disponible para este número. Puedes contactar directamente con tu profesional.",
     "avec": "con %{prenom}",
     "avecQui": "¿Con quién?",
     "peuImporte": "Me da igual",
@@ -315,10 +315,10 @@
     "offreRetirerPack": "Elegir otro servicio",
     "paiementSecuriseMollie": "Pago seguro con Mollie: el dinero va directamente a tu profesional, Glamia nunca guarda los fondos.",
     "redirigeeMollie": "Vas a pagar en la página segura de Mollie (tarjeta, Apple Pay, Google Pay) y luego volverás aquí.",
-    "consentMollie": "Acepto pagar %{somme} a %{pro} (%{acompte} de señal + %{frais} de gastos de reserva) y las %{conditions}. Cancelación con más de %{delai} h de antelación: señal reembolsada, gastos no reembolsados. Cancelación con menos de %{delai} h o ausencia: señal conservada.",
+    "consentMollie": "Acepto pagar %{somme} a %{pro} (%{acompte} de prepago + %{frais} de gastos de reserva) y las %{conditions}. Cancelación con más de %{delai} h de antelación: prepago reembolsado, gastos no reembolsados. Cancelación con menos de %{delai} h o inasistencia: prepago conservado.",
     "payerAcompte": "Pagar %{somme}",
     "emailPourPaiement": "Tu correo, para recibir la confirmación del pago",
-    "identitePaiement": "Para pagar la señal, necesitamos tu nombre, apellido y un correo válido.",
+    "identitePaiement": "Para pagar el prepago, necesitamos tu nombre, apellido y un correo válido.",
     "horizonMessage": "%{pro} acepta citas con hasta %{duree} de antelación, no más: fechas abiertas hasta el %{date}.",
     "horizonDuree": {
       "14": "2 semanas",
@@ -332,7 +332,7 @@
     "paiementProMollie": "Pago abonado directamente a %{pro}, que te reembolsa según sus reglas de cancelación, protegido por Mollie (tarjeta, Apple Pay, Google Pay). Glamia nunca guarda tu dinero.",
     "conditionsClientes": "condiciones para clientas",
     "condMollieTitre": "Cancelación gratuita hasta %{delai} h antes",
-    "condMollieTexte": ": se te devuelve la señal de %{somme} (los gastos de reserva no). Después, o si no acudes, se conserva.",
+    "condMollieTexte": ": se te reembolsa el prepago de %{somme} (los gastos de reserva no). Después, o si no acudes, se conserva.",
     "emailPourContinuer": "Indica tu correo para continuar",
     "paiementJourMollie": "Pago abonado directamente a %{pro}, protegido por Mollie (tarjeta, Apple Pay, Google Pay). Glamia nunca guarda tu dinero.",
     "consentJourMollie": "Acepto pagar %{somme} a %{pro} por mi servicio del %{date} (%{montant} + %{frais} de gastos de reserva) y las %{conditions}."
@@ -349,12 +349,12 @@
     "creneauPris": "Este hueco acaba de reservarse 😔 Elige otro."
   },
   "meta": {
-    "reserveDescription": "Reserva tu cita de belleza en línea",
-    "siteDescription": "Reserva en línea con tu profesional de la belleza",
+    "reserveDescription": "Reserva tu cita de belleza online",
+    "siteDescription": "Reserva online con tu profesional de la belleza",
     "titrePro": "%{pro} — %{metiers}",
     "titreProVille": "%{pro} — %{metiers} en %{ville}",
-    "descriptionPro": "%{prestations} — %{pro}. Reserva en línea.",
-    "descriptionProVille": "%{prestations} — %{pro}, %{ville}. Reserva en línea."
+    "descriptionPro": "%{prestations} — %{pro}. Reserva online.",
+    "descriptionProVille": "%{prestations} — %{pro}, %{ville}. Reserva online."
   },
   "confirmation": {
     "lienExpire": "Enlace caducado",
@@ -394,7 +394,7 @@
       "one": "Enseña lo que tienes en mente: añade hasta %{count} foto (opcional).",
       "other": "Enseña lo que tienes en mente: añade hasta %{count} fotos (opcional)."
     },
-    "prendrePhoto": "Hacer",
+    "prendrePhoto": "Cámara",
     "importerPhoto": "Subir",
     "confirmationEnCours": "Confirmando...",
     "annulationEnCours": "Cancelando..."
@@ -427,7 +427,7 @@
     "securise": "Asegura tu cita.",
     "rienDebite": "Hoy no se cobra nada. Si no acudes o cancelas tarde, se podrán cobrar %{total}.",
     "enregistrerCarte": "Guardar mi tarjeta",
-    "acompteRegle": "Señal pagada",
+    "acompteRegle": "Prepago pagado",
     "empreinteEnregistree": "Tarjeta guardada",
     "rdvSecurise": "Tu cita está asegurada. ¡Hasta pronto! 💅"
   },
@@ -456,7 +456,7 @@
   "stripe": {
     "siRienNeSePasse": "Si no pasa nada,",
     "reprise": "Conexión por retomar",
-    "repriseDetail": "El enlace ha caducado. Vuelve a abrir la pantalla «Anticipos y pagos»",
+    "repriseDetail": "El enlace ha caducado. Vuelve a abrir la pantalla «Prepagos y pagos»",
     "repriseDetail2": "en Glamia para seguir donde lo dejaste.",
     "ouvrirGlamia": "Abrir Glamia",
     "compteValide": "¡Cuenta validada!",
@@ -483,11 +483,11 @@
     "virementRate": "Tu banco ha rechazado la transferencia. Comprueba tu IBAN en tus Cobros — tu dinero sigue ahí.",
     "compteBloque": "Tu cuenta de Stripe ya no acepta pagos. Regularízala en tus Cobros para seguir cobrando.",
     "caissePreteTitre": "Tu caja está lista 🎉",
-    "caissePrete": "Tus clientas pueden pagar en línea. Abre tu caja para ver tus ajustes.",
+    "caissePrete": "Tus clientas pueden pagar online. Abre tu caja para ver tus ajustes.",
     "pieceRequiseTitre": "Se necesita un documento de identidad",
     "pieceRequise": "Stripe no pudo verificar tu identidad automáticamente. Añade un documento de identidad para activar tus cobros.",
     "compteBloqueTitre": "Cuenta de Stripe por regularizar",
-    "litigeTitre": "Anticipo reclamado ⚠️",
+    "litigeTitre": "Prepago reclamado ⚠️",
     "taCliente": "Tu clienta",
     "inspirationsTitre": "Nuevas inspiraciones 💅",
     "inspirations": {
@@ -510,7 +510,7 @@
     "nouvelleClienteContactTitre": "🌸 Nueva clienta · 📞 Quiere que la llames",
     "nouveauRdvTitre": "🌸 Nueva cita",
     "nouveauRdvContactTitre": "🌸 Nueva cita · 📞 Quiere que la llames",
-    "souhaiteEtreContactee": "📞 ¡%{prenom} quiere que te pongas en contacto!"
+    "souhaiteEtreContactee": "📞 ¡%{prenom} quiere que la contactes!"
   },
   "aide": {
     "titre": "Ayuda y asistencia",
@@ -534,10 +534,10 @@
     "essaiTitre": "¿Cómo funciona la prueba gratuita?",
     "essaiSuite": "Al terminar la prueba puedes quedarte en la versión gratuita o pasar a Glamia Pro para tener clientas ilimitadas y estadísticas avanzadas. No se cobra nada hasta que elijas una suscripción.",
     "payTitre": "Pagos: ¿cómo cobro?",
-    "payTexte": "Desde la app puedes pedir un anticipo al reservar. Todo queda registrado en tus cobros de Glamia. Si un pago o una devolución te plantea dudas, escríbenos y lo miramos contigo.",
+    "payTexte": "Desde la app puedes pedir un prepago al reservar. Todo queda registrado en tus cobros de Glamia. Si un pago o un reembolso te plantea dudas, escríbenos y lo miramos contigo.",
     "bugTexte": "Cierra la aplicación del todo y vuelve a abrirla; si el problema sigue, cierra la sesión y vuelve a entrar. Si aun así no se arregla, escríbenos a contact@glamia.pro contándonos qué pasa (y una captura de pantalla si puedes): te respondemos enseguida.",
     "supprimerCompteTexte": "Puedes pedir que eliminemos tu cuenta y todos tus datos para siempre cuando quieras, escribiendo a contact@glamia.pro desde el correo de tu cuenta. La eliminación se hace en unos días, conforme a la normativa de protección de datos.",
-    "clienteTexte": "Para cambiar o cancelar una cita, usa el enlace de reservas que te ha pasado tu profesional, o habla con ella directamente. Si tienes un problema técnico con la reserva en línea, escríbenos a contact@glamia.pro."
+    "clienteTexte": "Para cambiar o cancelar una cita, usa el enlace de reserva que te ha pasado tu profesional, o habla con ella directamente. Si tienes un problema técnico con la reserva online, escríbenos a contact@glamia.pro."
   },
   "cgu": {
     "titre": "Condiciones Generales de Uso",
@@ -591,14 +591,14 @@
       {
         "titre": "6. Los pagos",
         "paragraphes": [
-          "Glamia te permite pedir un anticipo en el momento de la reserva, enviar un enlace de anticipo para una cita ya reservada y enviar un enlace de pago el día de la cita. Estos pagos los procesa Mollie B.V., Keizersgracht 126, 1015 CW Ámsterdam, Países Bajos, entidad de pago autorizada y supervisada por De Nederlandsche Bank.",
+          "Glamia te permite pedir un prepago en el momento de la reserva, enviar un enlace de prepago para una cita ya reservada y enviar un enlace de pago el día de la cita. Estos pagos los procesa Mollie B.V., Keizersgracht 126, 1015 CW Ámsterdam, Países Bajos, entidad de pago autorizada y supervisada por De Nederlandsche Bank.",
           "Para cobrar, abres desde la aplicación tu propia cuenta Mollie, a tu nombre. Esa cuenta se rige por el contrato que celebras directamente con Mollie. Glamia no es un banco y nunca tiene tu dinero: cada pago llega directamente a tu cuenta Mollie, y eres tú quien gestiona las transferencias a tu cuenta bancaria.",
-          "Al activar los pagos, autorizas a Glamia a actuar por ti en tu cuenta Mollie, dentro de lo que aceptaste en la aplicación: consultar los pagos de tus citas, cobrar la parte de Glamia de los gastos de reserva y reembolsar a tus clientas según la política de cancelación que fijaste y que ellas aceptaron. Puedes retirar esta autorización en cualquier momento desde tu cuenta Mollie; los pagos en línea se detienen entonces.",
-          "Tus clientas pagan unos gastos de reserva además del anticipo, y tú recibes el anticipo íntegro. Mollie descuenta de tu saldo sus propias comisiones, en particular por cada reembolso y por ciertas tarjetas (tarjetas de empresa o emitidas fuera de Europa), según los importes indicados en la aplicación. Las comisiones de Mollie ya descontadas de un pago no se devuelven en caso de reembolso.",
-          "Cuando se debe un reembolso a una clienta (cancelación dentro del plazo de tu política, cancelación por tu parte o franja ya ocupada en el momento del pago), Glamia lo inicia desde tu cuenta Mollie, para lo cual tu saldo debe cubrirlo. Glamia te recomienda mantener en tu cuenta las cantidades necesarias para los próximos reembolsos. Si tu saldo no basta, el reembolso espera a que recargues tu cuenta, y los nuevos anticipos se pausan hasta que se haya realizado.",
-          "Sigues siendo responsable de los precios que fijas, de las condiciones de cancelación y de ausencia que muestras a tus clientas, de las devoluciones que debas hacer y de tus obligaciones fiscales y contables.",
+          "Al activar los pagos, autorizas a Glamia a actuar por ti en tu cuenta Mollie, dentro de lo que aceptaste en la aplicación: consultar los pagos de tus citas, cobrar la parte de Glamia de los gastos de reserva y reembolsar a tus clientas según la política de cancelación que fijaste y que ellas aceptaron. Puedes retirar esta autorización en cualquier momento desde tu cuenta Mollie; los pagos online se detienen entonces.",
+          "Tus clientas pagan unos gastos de reserva además del prepago, y tú recibes el prepago íntegro. Mollie descuenta de tu saldo sus propias comisiones, en particular por cada reembolso y por ciertas tarjetas (tarjetas de empresa o emitidas fuera de Europa), según los importes indicados en la aplicación. Las comisiones de Mollie ya descontadas de un pago no se devuelven en caso de reembolso.",
+          "Cuando se debe un reembolso a una clienta (cancelación dentro del plazo de tu política, cancelación por tu parte o franja ya ocupada en el momento del pago), Glamia lo inicia desde tu cuenta Mollie, para lo cual tu saldo debe cubrirlo. Glamia te recomienda mantener en tu cuenta las cantidades necesarias para los próximos reembolsos. Si tu saldo no basta, el reembolso espera a que recargues tu cuenta, y los nuevos prepagos se pausan hasta que se haya realizado.",
+          "Sigues siendo responsable de los precios que fijas, de las condiciones de cancelación y de inasistencia que muestras a tus clientas, de los reembolsos que debas hacer y de tus obligaciones fiscales y contables.",
           "Los ingresos que cobras a través de Glamia están sujetos a impuestos y deben declararse. En Francia, debes declararlos a la administración tributaria (impots.gouv.fr) y declarar tus cotizaciones sociales a la Urssaf (urssaf.fr; para microempresarios: autoentrepreneur.urssaf.fr). Si ejerces fuera de Francia, estos trámites se realizan ante las administraciones de tu país. De conformidad con el artículo 242 bis del Código General de Impuestos francés, te recordamos estas obligaciones y, cuando la ley lo exige (artículos 1649 ter A y siguientes del mismo código), comunicamos a la administración tributaria los importes que has percibido a través de Glamia.",
-          "Las disputas bancarias son entre tu clienta y tú. Glamia te entrega las pruebas de que dispone, en particular las condiciones aceptadas por tu clienta con su fecha y hora, para ayudarte a responder. En caso de disputas repetidas, los anticipos pueden pausarse en tu página de reservas.",
+          "Las disputas bancarias son entre tu clienta y tú. Glamia te entrega las pruebas de que dispone, en particular las condiciones aceptadas por tu clienta con su fecha y hora, para ayudarte a responder. En caso de disputas repetidas, los prepagos pueden pausarse en tu página de reservas.",
           "Si, a raíz de un reembolso o de una disputa sobre un pago cobrado en tu cuenta Mollie a través de Glamia, Glamia tiene que pagar una cantidad a Mollie porque tu saldo no la cubría, te comprometes a devolver esa cantidad a Glamia en un plazo de 30 días."
         ]
       },
@@ -606,25 +606,25 @@
         "titre": "7. Las tarjetas regalo",
         "paragraphes": [
           "### 7.1 Qué es una tarjeta regalo",
-          "Glamia te permite vender tarjetas regalo en tu página de reserva. La tarjeta regalo la emites tú: tú la vendes, tú cobras su precio y te comprometes a aceptarla. Solo puede usarse contigo. Glamia proporciona la herramienta (página de compra, tarjeta, correos, seguimiento del saldo), pero no es parte de la venta de la tarjeta. La función está reservada a las cuentas Ultra cuya cuenta Mollie está abierta.",
+          "Glamia te permite vender tarjetas regalo en tu página de reservas. La tarjeta regalo la emites tú: tú la vendes, tú cobras su precio y te comprometes a aceptarla. Solo puede usarse contigo. Glamia proporciona la herramienta (página de compra, tarjeta, correos, seguimiento del saldo), pero no es parte de la venta de la tarjeta. La función está reservada a las cuentas Ultra cuya cuenta Mollie está abierta.",
           "### 7.2 Activación y compromiso de un año",
           "Las tarjetas regalo están desactivadas por defecto. Las activas tú misma desde la aplicación, aceptando el siguiente compromiso: aceptar cada tarjeta vendida durante un año a partir de su compra. Glamia guarda constancia de esta aceptación (texto leído, fecha y hora). Puedes desactivar las tarjetas en cualquier momento: la venta se detiene enseguida, y las tarjetas ya vendidas deben seguir aceptándose hasta su fecha de fin.",
           "### 7.3 El dinero de la tarjeta",
           "El pago de la tarjeta lo procesa Mollie y llega a tu cuenta Mollie en el momento de la compra. Glamia nunca posee esos fondos. La compradora paga unos gastos de servicio además del importe de la tarjeta: tú recibes el importe de la tarjeta íntegro. La venta aparece en tu caja; los descuentos que se hagan después en el salón solo cambian el saldo de la tarjeta.",
           "### 7.4 Importes y duración",
-          "Una tarjeta vale 50, 80, 100 o 200 euros y es válida durante un año a partir de su compra. Su fecha de fin figura en la tarjeta, en la página de compra y en los correos. No puedes acortar esta duración ni cambiar el valor de una tarjeta vendida. Una tarjeta no está ligada a un tratamiento concreto: sigues siendo libre de fijar tus precios, y es el precio del día el que se descuenta de la tarjeta.",
+          "Una tarjeta vale 50, 80, 100 o 200 euros y es válida durante un año a partir de su compra. Su fecha de fin figura en la tarjeta, en la página de compra y en los correos. No puedes acortar esta duración ni cambiar el valor de una tarjeta vendida. Una tarjeta no está ligada a un servicio concreto: sigues siendo libre de fijar tus precios, y es el precio del día el que se descuenta de la tarjeta.",
           "### 7.5 Uso en el salón",
-          "Cuando una cita reservada con una tarjeta pasa a «Validada», su precio se descuenta automáticamente del saldo. Puedes modificar o anular este descuento. Si el tratamiento cuesta más que el saldo, tu clienta te paga la diferencia directamente. El saldo de una tarjeta nunca baja de cero. Si una clienta ha olvidado su código, encuentras la tarjeta en la aplicación y haces el descuento tú misma.",
-          "### 7.6 Ausencia y cancelación tardía",
-          "Si la clienta no se presenta, o cancela demasiado tarde según tu regla de anticipo, puedes descontar de la tarjeta el importe del anticipo previsto por esa regla, igual que te quedarías con un anticipo. Si no tienes regla de anticipo, no se puede descontar nada por una ausencia.",
+          "Cuando una cita reservada con una tarjeta pasa a «Validada», su precio se descuenta automáticamente del saldo. Puedes modificar o anular este descuento. Si el servicio cuesta más que el saldo, tu clienta te paga la diferencia directamente. El saldo de una tarjeta nunca baja de cero. Si una clienta ha olvidado su código, encuentras la tarjeta en la aplicación y haces el descuento tú misma.",
+          "### 7.6 Inasistencia y cancelación tardía",
+          "Si la clienta no se presenta, o cancela demasiado tarde según tu regla de prepago, puedes descontar de la tarjeta el importe del prepago previsto por esa regla, igual que te quedarías con un prepago. Si no tienes regla de prepago, no se puede descontar nada por una inasistencia.",
           "### 7.7 Desistimiento en 14 días",
-          "La compradora puede cambiar de opinión durante 14 días después de la compra, siempre que la tarjeta no se haya usado nunca. Una tarjeta se ha usado en cuanto su saldo es inferior a su importe; un descuento anulado no cuenta. La compradora se pone en contacto contigo, y eres tú quien le devuelve el dinero desde la aplicación, a más tardar 14 días después de su solicitud. El reembolso es íntegro: importe de la tarjeta y gastos de servicio. Sale de tu cuenta Mollie, cuyo saldo debe cubrirlo. Los gastos de servicio así reembolsados se te devuelven después. Las comisiones que Mollie cobra por un reembolso (0,25 € actualmente) corren de tu cuenta. Una vez reembolsada, la tarjeta ya no puede usarse.",
+          "La compradora puede cambiar de opinión durante 14 días después de la compra, siempre que la tarjeta no se haya usado nunca. Una tarjeta se ha usado en cuanto su saldo es inferior a su importe; un descuento anulado no cuenta. La compradora se pone en contacto contigo, y eres tú quien le hace el reembolso desde la aplicación, a más tardar 14 días después de su solicitud. El reembolso es íntegro: importe de la tarjeta y gastos de servicio. Sale de tu cuenta Mollie, cuyo saldo debe cubrirlo. Los gastos de servicio así reembolsados se te devuelven después. Las comisiones que Mollie cobra por un reembolso (0,25 € actualmente) corren por tu cuenta. Una vez reembolsada, la tarjeta ya no puede usarse.",
           "### 7.8 Pasados 14 días, y al final de la tarjeta",
           "Pasados 14 días, o en cuanto la tarjeta se ha usado, ya no estás obligada a reembolsarla. El saldo que no se haya usado en la fecha de fin queda para ti.",
           "### 7.9 Dejar Glamia o desconectar Mollie",
           "Antes de eliminar tu cuenta o de retirar a Glamia el acceso a tu cuenta Mollie mientras haya tarjetas en curso, reembolsas los saldos pendientes a las personas que las recibieron. La aplicación te muestra lo que sigue en curso y te pide que lo confirmes. La venta de tarjetas se detiene en ese mismo momento.",
           "### 7.10 Suspensión de la venta",
-          "Glamia puede suspender la venta de tarjetas en tu página cuando los pagos en línea estén desactivados, cuando tus anticipos estén en pausa o cuando tu cuenta Mollie ya no permita cobrar. Las tarjetas ya vendidas siguen siendo utilizables y deben aceptarse.",
+          "Glamia puede suspender la venta de tarjetas en tu página cuando los pagos online estén desactivados, cuando tus prepagos estén en pausa o cuando tu cuenta Mollie ya no permita cobrar. Las tarjetas ya vendidas siguen siendo utilizables y deben aceptarse.",
           "### 7.11 Tu responsabilidad frente a las compradoras",
           "Como emisora de la tarjeta, respondes ante la compradora y ante la persona que la recibe de lo que la tarjeta promete: aceptarla hasta su fecha de fin y reembolsar en los casos previstos arriba. La parte 11 («Lo que tú nos garantizas») se aplica a las tarjetas regalo."
         ]
@@ -632,7 +632,7 @@
       {
         "titre": "8. Suscripción y facturación",
         "paragraphes": [
-          "Las suscripciones de pago las vende la App Store y las factura Apple. Las renovaciones, bajas y devoluciones siguen las reglas de Apple y los ajustes de tu cuenta de la App Store, no los nuestros.",
+          "Las suscripciones de pago las vende la App Store y las factura Apple. Las renovaciones, bajas y reembolsos siguen las reglas de Apple y los ajustes de tu cuenta de la App Store, no los nuestros.",
           "Si tu suscripción se interrumpe, tu cuenta pasa a modo restringido: tus datos se conservan, pero algunas funciones se paran. Te avisamos antes."
         ]
       },
@@ -719,7 +719,7 @@
       {
         "titre": "2. Qué recogemos",
         "paragraphes": [
-          "Al pedir cita en línea, recogemos:"
+          "Al pedir cita online, recogemos:"
         ],
         "liste": [
           "nombre y apellidos;",
@@ -736,15 +736,15 @@
       {
         "titre": "3. Los pagos",
         "paragraphes": [
-          "Si pagas en línea una señal o un pago, registramos el importe, el tipo y la fecha de la operación, así como los identificadores técnicos del pago.",
+          "Si pagas online un prepago o un pago, registramos el importe, el tipo y la fecha de la operación, así como los identificadores técnicos del pago.",
           "Los datos de tu tarjeta los introduces y los trata directamente Mollie B.V., entidad de pago autorizada y supervisada por De Nederlandsche Bank, certificada conforme a la norma PCI-DSS. No pasan por Glamia y nunca se guardan en nuestros servidores.",
-          "Cuando aceptas las condiciones de un pago en línea, conservamos la prueba de esa aceptación: los textos mostrados, la fecha y la hora, tu dirección IP y el tipo de dispositivo utilizado. Esta prueba sirve únicamente para responder a una posible impugnación del pago (interés legítimo, artículo 6.1.f del RGPD) y se conserva 18 meses después de la cita."
+          "Cuando aceptas las condiciones de un pago online, conservamos la prueba de esa aceptación: los textos mostrados, la fecha y la hora, tu dirección IP y el tipo de dispositivo utilizado. Esta prueba sirve únicamente para responder a una posible impugnación del pago (interés legítimo, artículo 6.1.f del RGPD) y se conserva 18 meses después de la cita."
         ]
       },
       {
         "titre": "4. Para qué, y con qué base legal",
         "paragraphes": [
-          "Tus datos solo sirven para que la reserva funcione: gestionar tu cita, enviar confirmaciones y recordatorios, tratar pagos y devoluciones, y permitir que tu profesional y tú habléis sobre la cita.",
+          "Tus datos solo sirven para que la reserva funcione: gestionar tu cita, enviar confirmaciones y recordatorios, tratar pagos y reembolsos, y permitir que tu profesional y tú habléis sobre la cita.",
           "Nuestras bases legales son la ejecución del servicio que has solicitado (artículo 6.1.b del RGPD), nuestras obligaciones legales y contables para los registros de pago (artículo 6.1.c) y nuestro interés legítimo en mantener el servicio seguro y operativo (artículo 6.1.f). En México, el tratamiento se basa en tu consentimiento y en la relación jurídica que da origen a la cita, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares; en Colombia, en tu autorización previa conforme a la Ley 1581 de 2012.",
           "Estos datos solo sirven para que la tarjeta funcione: enviarla, mostrarla, seguir su saldo, usarla al reservar, enviar los correos de saldo y de recordatorio, reembolsarla y responder a una reclamación. Nunca se usan para publicidad. Bases legales: la ejecución de la compra para la compradora (RGPD, art. 6.1.b); nuestro interés legítimo y el de la profesional en entregar la tarjeta a la persona elegida y seguir su uso (art. 6.1.f); nuestras obligaciones contables para los registros de pago (art. 6.1.c). Para limitar los abusos (compras en ráfaga, códigos adivinados), guardamos una huella cifrada de la dirección IP y del correo electrónico, nunca la dirección en sí (art. 6.1.f)."
         ]
@@ -837,15 +837,15 @@
         "titre": "1. Desde la app, en tres gestos",
         "paragraphes": [
           "La eliminación se hace dentro de Glamia, la app de gestión de citas para profesionales de la belleza, editada por Bloom Studio.",
-          "Abre la app, ve a la pestaña Ajustes, baja hasta « Eliminar mi cuenta » y confirma.",
-          "No necesitas a nadie: la eliminación sale de inmediato, sin pasar por nosotros."
+          "Abre la app, ve a la pestaña Ajustes, baja hasta «Eliminar mi cuenta» y confirma.",
+          "No necesitas a nadie: la eliminación se hace al instante, sin pasar por nosotros."
         ]
       },
       {
         "titre": "2. Lo que se elimina, en el acto",
         "paragraphes": [
           "Tu cuenta y tus datos de acceso.",
-          "Tu ficha profesional: nombre, alias, dirección, horarios, foto, mensaje de bienvenida, enlace de reservas.",
+          "Tu ficha profesional: nombre, alias, dirección, horarios, foto, mensaje de bienvenida, enlace de reserva.",
           "Todas tus clientas, con sus datos, sus notas, sus fotos y su historial.",
           "Todas tus citas, pasadas y futuras.",
           "Todos tus servicios y tus precios.",
@@ -872,7 +872,7 @@
         "titre": "5. Si ya no puedes abrir la app",
         "paragraphes": [
           "Escríbenos desde el correo de tu cuenta de Glamia pidiendo la eliminación. Comprobamos que eres tú y lo eliminamos todo, en treinta días.",
-          "Si eres clienta y quieres que te borren del fichero de una profesional, dírigete primero a ella: es ella quien decide lo que guarda sobre ti. Podemos intervenir si no responde."
+          "Si eres clienta y quieres que te borren del fichero de una profesional, dirígete primero a ella: es ella quien decide lo que guarda sobre ti. Podemos intervenir si no responde."
         ]
       }
     ]
@@ -884,19 +884,19 @@
     "avantH": "Antes de las %{heure}",
     "jours": "Este día de la semana",
     "periode": "Este periodo",
-    "ceJourFerie": "Este festivo se aplica un recargo del %{pct} %.",
+    "ceJourFerie": "En este festivo se aplica un recargo del %{pct} %.",
     "leJour": "Los %{jour} se aplica un recargo del %{pct} %.",
     "cettePeriode": "En este periodo se aplica un recargo del %{pct} %."
   },
   "parrainage": {
-    "tonCode": "Tu código amiga",
+    "tonCode": "Tu código de recomendación",
     "pourTonAmie": "%{gain} para tu amiga",
     "pourToi": "%{gain} para ti",
     "explication": "Compártelo: tu amiga recibe su regalo en su primera visita, y tú tu recompensa cuando haya venido.",
     "partager": "Compartir mi código",
-    "copie": "Mensaje copiado, pégalo a tu amiga",
+    "copie": "Mensaje copiado, envíaselo a tu amiga",
     "message": "Te recomiendo a %{pro} ✨ Con mi código %{code}, tienes %{gain} en tu primera cita: %{lien}",
-    "champ": "¿Tienes un código amiga?",
+    "champ": "¿Tienes un código de recomendación?",
     "champExemple": "SARAH-4K7",
     "champDetail": "Si una amiga te dio su código, escríbelo aquí.",
     "offertPar": "%{gain} regalado por %{prenom} 🎁",
@@ -920,34 +920,34 @@
     "echecTexte": "No se ha cobrado nada y tu cita no está reservada.",
     "recommencer": "Volver a reservar",
     "refuseTitre": "Este horario acaba de ocuparse",
-    "refuseTexte": "Alguien ha reservado este horario mientras pagabas. Tu pago se te devolverá íntegro, gastos incluidos.",
+    "refuseTexte": "Alguien ha reservado este horario mientras pagabas. Se te reembolsará el pago íntegro, gastos incluidos.",
     "autreCreneau": "Elegir otro horario",
     "longTitre": "Tu pago se está procesando",
     "longTexte": "Tu banco aún no ha respondido. Si el pago se completa, tu cita queda reservada y recibirás un correo de confirmación. Si no, no se cobra nada.",
-    "acompteDeduit": "La señal se descuenta del precio de tu servicio. También recibirás un correo de confirmación.",
+    "acompteDeduit": "El prepago se descuenta del precio de tu servicio. También recibirás un correo de confirmación.",
     "payeTitre": "Pago recibido",
     "paye": "Pagado",
     "merciPaiement": "Gracias, tu pago ha llegado a tu profesional."
   },
   "lienAcompte": {
-    "titre": "Tu señal para tu cita",
+    "titre": "Tu prepago para tu cita",
     "bonjour": "Hola %{prenom}:",
     "chez": "Con %{pro}",
-    "acompte": "Señal",
+    "acompte": "Prepago",
     "frais": "Gastos de reserva",
     "total": "A pagar ahora",
     "valable": "Enlace válido hasta el %{date}",
     "payer": "Pagar %{somme}",
     "case": "Marca la casilla para continuar",
     "paiementInjoignable": "No se pudo abrir el pago. Inténtalo de nuevo en un momento.",
-    "payeTitre": "Tu señal está pagada",
+    "payeTitre": "Tu prepago está pagado",
     "payeTexte": "Tu cita está confirmada. Recibirás la confirmación del pago por correo.",
     "expireTitre": "Este enlace ya no es válido",
     "expireTexte": "Pide un nuevo enlace a %{pro}.",
     "annuleTitre": "Esta cita ha sido cancelada",
     "annuleTexte": "Ya no hay nada que pagar.",
-    "fermeTitre": "El pago en línea no está disponible",
-    "fermeTexte": "Contacta con %{pro} para pagar tu señal.",
+    "fermeTitre": "El pago online no está disponible",
+    "fermeTexte": "Contacta con %{pro} para pagar tu prepago.",
     "inconnuTitre": "Enlace no encontrado",
     "inconnuTexte": "Comprueba el enlace recibido o pide uno nuevo.",
     "verification": "Comprobamos tu pago",
@@ -965,14 +965,14 @@
       {
         "titre": "1. Objeto y función de cada parte",
         "paragraphes": [
-          "Las presentes condiciones se aplican a toda reserva que usted realice en una página de reserva de Glamia. La reserva se celebra directamente entre usted y la profesional de la belleza independiente cuyo nombre figura en la página de reserva (la «profesional»). La profesional vende la prestación, fija su precio y sus condiciones, y la realiza.",
-          "Glamia proporciona la herramienta de reserva en línea: la página de reserva, los recordatorios y, cuando la profesional lo ofrece, el pago en línea. Glamia no es parte del contrato de prestación y no vende la prestación."
+          "Las presentes condiciones se aplican a toda reserva que usted realice en una página de reservas de Glamia. La reserva se celebra directamente entre usted y la profesional de la belleza independiente cuyo nombre figura en la página de reservas (la «profesional»). La profesional vende el servicio, fija su precio y sus condiciones, y lo realiza.",
+          "Glamia proporciona la herramienta de reserva online: la página de reservas, los recordatorios y, cuando la profesional lo ofrece, el pago online. Glamia no es parte del contrato de servicio y no vende el servicio."
         ]
       },
       {
         "titre": "2. Pago",
         "paragraphes": [
-          "Cuando la profesional solicita una señal o un pago en línea, usted paga directamente a la profesional. El pago lo procesa Mollie B.V., Keizersgracht 126, 1015 CW Ámsterdam, Países Bajos, entidad de pago autorizada y supervisada por De Nederlandsche Bank. Los fondos se abonan en la cuenta de la profesional: Glamia no posee en ningún momento sus fondos.",
+          "Cuando la profesional solicita un prepago o un pago online, usted paga directamente a la profesional. El pago lo procesa Mollie B.V., Keizersgracht 126, 1015 CW Ámsterdam, Países Bajos, entidad de pago autorizada y supervisada por De Nederlandsche Bank. Los fondos se abonan en la cuenta de la profesional: Glamia no posee en ningún momento sus fondos.",
           "Pueden añadirse gastos de reserva al importe pagado. Su importe se le indica antes del pago."
         ]
       },
@@ -987,28 +987,28 @@
         "titre": "4. Tarjetas regalo",
         "paragraphes": [
           "### 4.1 Quién vende la tarjeta y dónde sirve",
-          "La tarjeta regalo la vende y la emite la profesional cuyo nombre figura en la tarjeta. Solo puede usarse con ella, para sus prestaciones. Glamia proporciona la herramienta de compra y de seguimiento, pero no es parte de la venta. La tarjeta no puede canjearse por dinero, ni total ni parcialmente, salvo en caso de desistimiento (punto 4.5).",
+          "La tarjeta regalo la vende y la emite la profesional cuyo nombre figura en la tarjeta. Solo puede usarse con ella, para sus servicios. Glamia proporciona la herramienta de compra y de seguimiento, pero no es parte de la venta. La tarjeta no puede canjearse por dinero, ni total ni parcialmente, salvo en caso de desistimiento (punto 4.5).",
           "### 4.2 La compra",
           "La tarjeta vale 50, 80, 100 o 200 euros. Se le añaden unos gastos de servicio, a cargo de la compradora. Su importe y el total se indican antes del pago. Usted paga directamente a la profesional: el pago lo procesa Mollie B.V. y se abona en la cuenta de la profesional, y Glamia no posee en ningún momento sus fondos. Al pagar, usted solicita que la tarjeta se envíe y pueda usarse de inmediato. Tras el pago, la tarjeta se envía por correo electrónico a la beneficiaria, con su mensaje si lo hay, y se le envía a usted una copia.",
           "### 4.3 Validez",
           "La tarjeta es válida durante un año a partir de su compra. Su fecha de fin figura en la tarjeta y en los correos. La beneficiaria recibe un recordatorio un mes antes de esa fecha si queda saldo. El saldo que no se haya usado en la fecha de fin se pierde y no puede reembolsarse.",
           "### 4.4 Usar la tarjeta",
-          "La beneficiaria reserva en la página de la profesional e introduce su código. El precio de la prestación se descuenta de la tarjeta en el salón. La tarjeta puede usarse en varias veces. Si la prestación cuesta más que el saldo, la diferencia se paga directamente a la profesional. Si la profesional pide una señal y la tarjeta la cubre, no hay nada que pagar al reservar. Si el saldo no cubre toda la señal, la diferencia se paga en línea.",
+          "La beneficiaria reserva en la página de la profesional e introduce su código. El precio del servicio se descuenta de la tarjeta en el salón. La tarjeta puede usarse en varias veces. Si el servicio cuesta más que el saldo, la diferencia se paga directamente a la profesional. Si la profesional pide un prepago y la tarjeta lo cubre, no hay nada que pagar al reservar. Si el saldo no cubre todo el prepago, la diferencia se paga online.",
           "### 4.5 Cambiar de opinión",
           "La compradora puede desistir de la tarjeta durante 14 días a partir de su compra, siempre que no se haya usado nunca. Una tarjeta se ha usado en cuanto su saldo es inferior a su importe. Para ello, se pone en contacto con la profesional (por ejemplo en Instagram o en el teléfono indicado en su página) y le comunica su decisión de forma inequívoca; también puede usar el formulario que figura a continuación. La profesional le reembolsa la totalidad de lo que pagó, gastos de servicio incluidos, en el medio de pago utilizado, a más tardar 14 días después de su solicitud. La tarjeta ya no puede usarse después. Pasados estos 14 días, o en cuanto la tarjeta se ha usado, deja de ser reembolsable.",
           "Formulario de desistimiento (para enviar a la profesional):",
           "«A la atención de [nombre de la profesional]: por la presente le comunico que desisto del contrato de venta de la tarjeta regalo indicada a continuación. Código de la tarjeta: … Pedida el: … Nombre de la compradora: … Correo electrónico de la compradora: … Fecha: …»",
           "### 4.6 El saldo y el código",
           "El saldo puede consultarse en cualquier momento, sin cuenta, introduciendo el código en la página de la tarjeta. La beneficiaria recibe un correo cada vez que cambia. El código basta por sí solo para usar la tarjeta: guárdelo como si fuera dinero en efectivo. La profesional no es responsable del uso que haga una persona que haya obtenido el código. En caso de pérdida, póngase en contacto con la profesional: puede reenviar la tarjeta a la dirección de correo indicada en la compra.",
-          "### 4.7 Ausencia y cancelación tardía",
-          "Si la beneficiaria no acude a una cita reservada con la tarjeta, o la cancela demasiado tarde, la profesional puede descontar de la tarjeta el importe de la señal previsto en sus condiciones de cancelación, mostradas antes de la reserva. Si la profesional no pide señal, no se descuenta nada."
+          "### 4.7 Inasistencia y cancelación tardía",
+          "Si la beneficiaria no acude a una cita reservada con la tarjeta, o la cancela demasiado tarde, la profesional puede descontar de la tarjeta el importe del prepago previsto en sus condiciones de cancelación, mostradas antes de la reserva. Si la profesional no pide prepago, no se descuenta nada."
         ]
       },
       {
         "titre": "5. Reclamaciones",
         "paragraphes": [
-          "Cualquier cuestión relativa a su cita, a un retraso, a la prestación o a un reembolso debe dirigirse en primer lugar a la profesional, cuyos datos de contacto figuran en su página de reserva y en los correos que usted ha recibido. Lo mismo se aplica a una tarjeta regalo: su saldo, su uso o su reembolso.",
-          "Para cualquier dificultad relacionada con el funcionamiento de la página de reserva, puede contactar con Glamia.",
+          "Cualquier cuestión relativa a su cita, a un retraso, al servicio o a un reembolso debe dirigirse en primer lugar a la profesional, cuyos datos de contacto figuran en su página de reservas y en los correos que usted ha recibido. Lo mismo se aplica a una tarjeta regalo: su saldo, su uso o su reembolso.",
+          "Para cualquier dificultad relacionada con el funcionamiento de la página de reservas, puede contactar con Glamia.",
           "{contact}"
         ]
       },
@@ -1019,7 +1019,7 @@
         ]
       }
     ],
-    "pour": "Estas condiciones están dirigidas a las clientas que reservan una cita con una profesional de la belleza en una página de reserva de Glamia. Las profesionales que utilizan Glamia están sujetas a las condiciones generales de uso de Glamia."
+    "pour": "Estas condiciones están dirigidas a las clientas que reservan una cita con una profesional de la belleza en una página de reservas de Glamia. Las profesionales que utilizan Glamia están sujetas a las condiciones generales de uso de Glamia."
   },
   "pageLegale": {
     "editeur": {
@@ -1037,7 +1037,7 @@
   "lienJour": {
     "titre": "Paga tu servicio",
     "prestation": "Servicio",
-    "dejaRegle": "Ya pagado (señal)",
+    "dejaRegle": "Ya pagado (prepago)",
     "frais": "Gastos de reserva",
     "total": "Total",
     "valable": "Enlace válido hasta la medianoche del %{date}.",
