@@ -1889,7 +1889,7 @@ export default function ReservationPage() {
       // cliente : c'est sa vitrine, dans la langue de son marché. Voir
       // lib/i18n.ts pour le raisonnement complet.
       poserLangue(found.langue)
-      poserPays(found.pays)
+      poserPays(found.pays, found.devise)
       setPro({
         id:               found.id,
         prenom:           found.prenom,

@@ -88,7 +88,7 @@ export default function FicheServeur({ slug, nom, langue, metiers, ville, pays, 
   const liste = prestations(catalogue, langue)
   const monnaie = (devise || 'EUR').toUpperCase()
   // Le prix comme dans le pays de la pro (jamais selon la langue).
-  const paysPrix = (pays ?? '').toUpperCase()
+  const paysPrix = (pays ?? '').toUpperCase() || (monnaie === 'MXN' ? 'MX' : monnaie === 'USD' ? 'US' : '')
   const url = `https://booking.glamia.pro/reserve/${slug}`
 
   // Les données structurées : un salon de beauté, sa ville, sa note, ses prestations.

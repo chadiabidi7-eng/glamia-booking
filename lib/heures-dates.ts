@@ -27,14 +27,19 @@ import { langueActuelle } from '@/lib/i18n';
 // ─────────────────────────────────────────────────────────────────────────────
 
 let paysDeLaPro: string | undefined;
+// Pays non indiqué mais monnaie choisie : ses prix s'écrivent comme là-bas, « $40 » (Chadi, 30 déc. 2026).
+// Les prix seulement : les dates et les heures ne devinent rien.
+let monnaieDeLaPro: string | undefined;
+const PAYS_DE_LA_MONNAIE: Record<string, string> = { MXN: 'MX', USD: 'US' };
 
 /** Appelé en même temps que la langue, une fois le profil de la pro chargé. */
-export function poserPays(pays: string | null | undefined) {
+export function poserPays(pays: string | null | undefined, monnaie?: string | null) {
   paysDeLaPro = pays ?? undefined;
+  monnaieDeLaPro = monnaie ?? undefined;
 }
 
 /** Le pays de la pro (« FR »), '' s'il n'est pas connu : c'est lui qui dit comment s'écrit un prix. */
-export const paysPro = (): string => (paysDeLaPro ?? '').toUpperCase();
+export const paysPro = (): string => (paysDeLaPro ?? '').toUpperCase() || (PAYS_DE_LA_MONNAIE[(monnaieDeLaPro ?? '').toUpperCase()] ?? '');
 
 /**
  * L'étiquette de langue quand on la connaît SANS contexte de page.

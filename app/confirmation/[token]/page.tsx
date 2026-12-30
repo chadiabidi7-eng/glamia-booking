@@ -308,7 +308,7 @@ function ConfirmationPage() {
 
         const info: RdvInfo = await res.json()
         poserLangue((info as { pro_langue?: string }).pro_langue)
-        poserPays((info as { pro_pays?: string }).pro_pays)
+        poserPays((info as { pro_pays?: string }).pro_pays, info.pro_devise)
         setRdv(info)
         console.log('[confirmation] RDV chargé:', info.id, 'statut:', info.statut)
 
