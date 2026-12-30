@@ -83,7 +83,7 @@ export const TEXTES_CADEAU: Record<LangueCadeau, T> = {
     securise: 'Paiement sécurisé par Mollie, versé à {pro}',
     securiseCourt: 'Paiement sécurisé par Mollie',
     voirSoldeLien: "Voir le solde d'une carte",
-    errPrenom: 'Écris un prénom.',
+    errPrenom: 'Écrivez un prénom.',
     errMail: "Cette adresse e-mail n'a pas l'air complète.",
     errMot: '200 caractères au plus.',
     errVenteFermee: "{pro} ne vend pas de cartes cadeaux en ce moment. Rien n'a été débité.",
